@@ -1,0 +1,2 @@
+gate: no build is active in /home/user/testtt (no .taste-skill/build.json); begin one with: node "/root/.claude/plugins/synced/c19ff5c8-2244-4120-86b6-6b6968bb6918_72287a4a-6084-4d23-861c-eaf6e5d3ca95/taste-skill/scripts/gate.mjs" --start index.html
+GATE: OFF (no build active)

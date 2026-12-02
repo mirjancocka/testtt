@@ -1,0 +1,633 @@
+{
+ "start": "2026-12-02T21:35:13.522Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-02T22:10:50.158Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 4,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T22:15:29.397Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 3,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T22:17:59.979Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "service",
+  "category": "ecommerce SEO and AEO agency",
+  "primary": "Request a free audit",
+  "rounds": 3,
+  "start": "2026-12-02T21:35:13.522Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "c94d2598153f9446:4506a9d9",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "c94d2598153f9446",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#request \"Request a free SEO audit\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#request \"Request a free SEO audit\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#difference / section#process",
+    "msg": "497px between these sections, +68% against the median 297px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#difference / section#process"
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#audit \"Start with a free SEO audit\"",
+    "msg": "pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#audit \"Start with a free SEO audit\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#request / footer#contact",
+    "msg": "596px between these sections, +112% against the median 281px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#request / footer#contact"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "overlap-text",
+    "where": "div.stage.stage--fade-b > div.at-corner.to-edge > div.ui.ui-doc > aside.ui-doc__note.ui-panel \"High impact Noindex price and size filte\"",
+    "msg": "inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line (\"Google has indexed 1,180 filte\") (and 1 more like it: \"Noindex price and size f\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(4) > span.ui-win__sub \"Product reviews markup\"",
+    "msg": "shortened with an ellipsis (and 1 more like it: \"LCP on product pages\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(1) > span.c \"{% comment %} Product schema {% endcomme\"",
+    "msg": "cut 13px at the right by the overflow of div.wrap > div.grid > article.card.card--row:nth-of-type(1) > div.panel: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#process \"One team owns your organic growth 1. We \"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#process > div.wrap.mo-pc__grid \"One team owns your organic growth 1. We \"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#audit \"Start with a free SEO audit\"",
+    "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Questions\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "dark-ground",
+    "where": "section#process > div.wrap.mo-pc__grid > div.mo-pc__visuals.frame",
+    "msg": "the ground behind the UI is nearly as light as the UI on it (white on near-white) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#process \"One team owns your organic growth\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.at-rise.to-edge > div.ui.ui-panel > div.ui-chat__input > span.ui-chat__ph \"Ask anything\"",
+    "msg": "2 lines of text in drawn mocks read under 4.5:1 (2 colour pairs), the worst \"Ask anything\" in #6a7086 on #c3d7e5 at 3.32:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#ai-answers",
+    "msg": "178px between these sections, -37% against the median 283px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#ai-answers / section#platforms",
+    "msg": "367px between these sections, +30% against the median 283px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#platforms / section#difference",
+    "msg": "uneven space at the edge of a band: 200px outside its edge, 114px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(2) > a \"Contact\"",
+    "msg": "\"Contact\" goes to #contact, the block it already sits in",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Process\"",
+    "msg": "\"Process\" opens a section headed \"One team owns your organic growth\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"Crawlwright\"",
+    "msg": "\"Crawlwright\" opens a section headed \"SEO and AEO for Shopify and Magento stores\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Request a free audit\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 1 more like it: \"Request a free audit\")",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui-win__body > div.ui-win__main > div.ui-win__cols > span:nth-of-type(4) \"Age\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Age\"): drawn at a fraction of #6a7086 on #f8ffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--split",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.wrap > div.grid > article.card.card--row:nth-of-type(3) > p \"Rendering, route metadata and structured\"",
+    "msg": "a caption-like line of 16px sits 24px over the diagram: \"Rendering, route metadata and structured...\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.ui.ui-panel > ul.ui-checks__list > li.ui-check:nth-of-type(5) > span.ui-check__label \"Cut LCP on collection pages\"",
+    "msg": "a muted 13px line of 1 row sits 0px under the drawing (svg): it reads as a caption: \"Cut LCP on collection pages\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"See where your store stands in search\"",
+    "msg": "39% of the section is empty: 272px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"request a free audit\"",
+    "msg": "\"request a free audit\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-send",
+    "where": "div.wrap > div.grid > div.form-panel.span-6:nth-of-type(2) > form.form \"mailto:audit@crawlwright.example\"",
+    "msg": "the form opens a mail to audit@crawlwright.example: a stand-in until the client gives its form address; list it in the report",
+    "fix": "send the form to the client's address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"1. We plan where to compete Keyword, ent\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"2. We build and ship the pages C\", \"3. We measure and adjust We meas\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__body > div.ui-win__main > div.ui-win__cols > span:nth-of-type(2) \"Page or fix\"",
+    "msg": "cut 45px at the right by the overflow of section.hero.hero--split > div.wrap > div.hero-text.grid > div.hero__media.span-6: a fragment run out through its panel's edge (and 4 more like it: \"Merino base layers\", \"Noindex price filters\", \"Softshell vs hardshell\", \"Product reviews markup\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(4) > span.ui-note__text > span.ui-note__body \"“merino vs synthetic base layer”\"",
+    "msg": "cut 3px at the bottom by the overflow of section#difference > div.wrap > div.grid > div.frame.frame--split: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(1) > span.ui-search__t \"buy merino base layer online\"",
+    "msg": "shortened with an ellipsis (inside a held section or scroll scene, whose motion --quick does not check) (and 2 more like it: \"best merino base layer f\", \"merino vs synthetic base\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ul.ui-search__list > li.ui-search__row:nth-of-type(3) > span.ui-search__t > b:nth-of-type(2) \"base layer\"",
+    "msg": "cut 42px at the right by the overflow of div.ui.ui-panel > ul.ui-search__list > li.ui-search__row:nth-of-type(3) > span.ui-search__t (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > div.ui-stat__head > div.ui-stat__top > span.ui-stat__label \"Clicks from organic search\"",
+    "msg": "cut 7px at the top by the overflow of div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual.mo-pc__visual--lit: a fragment run out through its panel's edge (inside a held section or scroll scene, whose motion --quick does not check) (and 1 more like it: \"Last 14 days\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > div.ui-stat__chart > div.ui-stat__axis > span:nth-of-type(1) \"Nov 18\"",
+    "msg": "cut 15px at the bottom by the overflow of div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual.mo-pc__visual--lit: a fragment run out through its panel's edge (inside a held section or scroll scene, whose motion --quick does not check) (and 2 more like it: \"Nov 25\", \"Today\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#platforms \"SEO built for your platform. With engine\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#audit \"Start with a free SEO audit\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#difference / section#process",
+    "msg": "205px between these sections, -27% against the median 281px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#process / section#faq",
+    "msg": "438px between these sections, +56% against the median 281px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "div.form-panel.span-6 > form.form > div.btn-row > button.btn.btn--primary \"Request a free audit\"",
+    "msg": "its label sits 18px off-centre (64px of room at the left, 82px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel > div.ui-code__tabs > span.ui-code__tab:nth-of-type(1) > i.ui-code__lang \"LQ\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"LQ\"): drawn at a fraction of #4a5068 on #e6edf3, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(7) > span.k \"script\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"script\"): drawn at a fraction of #141414 on #f8ffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "ul.ui-toggles__list > li.ui-tg:nth-of-type(3) > span.ui-tg__text > span.ui-tg__label \"Canonical to category\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Canonical to category\"): drawn at a fraction of #141414 on #f8ffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "li.ui-note:nth-of-type(3) > span.ui-note__text > span.ui-note__title > time \"1h\"",
+    "msg": "a line of div.ui.ui-notify fades out under its edge (\"1h\"): drawn at a fraction of #697086 on #f7ffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel > div.ui-stat__head > div.ui-stat__line > span.ui-stat__sub \"vs. the 14 days before\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"vs. the 14 days before\"): drawn at a fraction of #4a5068 on #c3d7e5, half-erased (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.ui.ui-panel > div.ui-stat__chart > div.ui-stat__axis > span:nth-of-type(1) \"Nov 18\"",
+    "msg": "a muted 13px line of 1 row sits 8px under the drawing (svg): it reads as a caption: \"Nov 18\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 129,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#audit \"Start with a free SEO audit\"",
+   "msg": "pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#audit \"Start with a free SEO audit\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "no-visual",
+   "where": "section#request \"Request a free SEO audit\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#request \"Request a free SEO audit\""
+   ],
+   "reason": "the booking-form section is one of the picture-less sections sections.md allows (a price list, an FAQ, a specs table, a booking form); its neighbours (the audit section and the footer close) carry visuals"
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#difference / section#process",
+   "msg": "497px between these sections, +68% against the median 297px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#difference / section#process"
+   ],
+   "reason": "section#process is the dealt pinned-chapters moment: live, its sticky stage centres the steps in the screen, so the gap above its h2 is set by the moment's own layout, not the page's padding"
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#request / footer#contact",
+   "msg": "596px between these sections, +112% against the median 281px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#request / footer#contact"
+   ],
+   "reason": "on a phone the request form needs two whole screens (--hm: 2, the one-section-per-screen rule); the remainder of its second screen is the gap, and cutting fields would drop below what the audit request needs"
+  }
+ ],
+ "warnCount": 42,
+ "at": "2026-12-02T22:17:59.979Z",
+ "openTold": true
+}

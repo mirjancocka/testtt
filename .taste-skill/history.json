@@ -1,0 +1,46 @@
+{
+  "palettes": [
+    "swap-pastels",
+    "swap-pastels",
+    "swap-pastels"
+  ],
+  "types": [
+    "red-hat",
+    "figtree",
+    "work-sans"
+  ],
+  "dealt": [
+    "red-hat",
+    "figtree",
+    "work-sans"
+  ],
+  "moments": [
+    {
+      "id": "picture-develops",
+      "at": "2026-12-02T21:35:13.678Z",
+      "seed": "81d74f76"
+    },
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-02T21:36:20.508Z",
+      "seed": "13f09a1a"
+    }
+  ],
+  "photos": [
+    {
+      "trade": "office",
+      "lead": null,
+      "ids": [
+        "d183",
+        "c877"
+      ],
+      "sections": [
+        "desk",
+        "notebook",
+        "paper"
+      ],
+      "seed": "sfi40a",
+      "at": "2026-12-02T21:36:20.452Z"
+    }
+  ]
+}

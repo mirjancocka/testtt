@@ -1,0 +1,5 @@
+[
+ { "check": "no-visual", "target": "section#request", "reason": "the booking-form section is one of the picture-less sections sections.md allows (a price list, an FAQ, a specs table, a booking form); its neighbours (the audit section and the footer close) carry visuals" },
+ { "check": "section-gaps", "target": "section#difference / section#process", "reason": "section#process is the dealt pinned-chapters moment: live, its sticky stage centres the steps in the screen, so the gap above its h2 is set by the moment's own layout, not the page's padding" },
+ { "check": "section-gaps", "target": "section#request / footer#contact", "reason": "on a phone the request form needs two whole screens (--hm: 2, the one-section-per-screen rule); the remainder of its second screen is the gap, and cutting fields would drop below what the audit request needs" }
+]

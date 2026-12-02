@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crawlwright: SEO and AEO agency for Shopify and Magento stores</title>
+<meta name="description" content="We research, build and ship the pages and technical fixes that get online stores found on Google and cited by ChatGPT, Gemini and Perplexity.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crawlwright: SEO and AEO agency for Shopify and Magento stores">
+<meta property="og:description" content="Rankings and AI citations for ecommerce, run end to end by one team. Start with a free audit.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#c3d7e5">
+<!-- <link rel="canonical" href="https://[the agency's domain]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #c3d7e5; --p-surface: #d0e0eb; --p-ink: #141414; --p-muted: #4a5068;
+  --p-accent: #0f5257; --p-accent-ink: #ffffff; --p-action: #0f5257; --p-action-ink: #ffffff;
+  --p-inv-bg: #141414; --p-inv-surface: #1e1f20; --p-inv-ink: #c3d7e5; --p-inv-muted: #808b94;
+  --p-inv-accent: #c3d7e5; --p-inv-accent-ink: #141414; --p-inv-action: #c3d7e5; --p-inv-action-ink: #141414;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+  /* page CSS: inside visuals only, and one --p-h per card group */
+  #platforms .panel { --p-h: 320px; }
+  html { --ground-bg: #d6e4ee; --ground-surface: #e3edf4; --ground-ink: #141414; --ground-muted: #4a5068; --ground-accent: #0f5257; }
+  #difference .frame, #ai-answers .frame { --ratio: 84%; }
+  .stack-6 > .expect__rows { margin-top: var(--s-7); }
+  .card > p.plan__price { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-stat); line-height: 1.1; letter-spacing: var(--display-tracking); }
+  @media (max-width: 639px) { #audit .frame { order: -1; --ratio: 90%; } }
+  #platforms .dg, #platforms .dg * { transition: none !important; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #platforms { --h: 2 } }
+  @media (min-width: 640px) and (max-width: 1023px) { #audit .frame { --ratio: 56%; } }
+  .hero--split .hero__media .stage { position: absolute; inset: 0; }
+  .plan__list { margin-bottom: 0; display: grid; gap: var(--s-3); }
+  .plan__list li { padding-left: var(--s-4); border-left: 2px solid var(--accent); }
+  .expect__rows { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .expect__rows li { border-bottom: 1px solid var(--line); padding-bottom: var(--s-5); }
+  .expect__rows h3, .request__steps h3, .card--plan h3 { margin: 0 0 var(--s-2); font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); letter-spacing: 0; }
+  .expect__rows p { margin: 0; }
+  .request__steps { margin: var(--s-6) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-5); }
+  .request__steps p { margin: 0; }
+  #request textarea { min-height: 176px; }
+  .form-panel { background: var(--g-alt, var(--surface)); border-radius: var(--r-lg); padding: var(--s-7); }
+  @media (min-width: 640px) and (max-width: 1023px) { #platforms { --h: 2 } }
+  #process .mo-pc__visual--lit { background: var(--surface); }
+  @media (max-width: 639px) { main > #process[data-moment]:not(.is-live) { min-height: calc(2 * 100lvh); } }
+  @media (min-width: 640px) and (max-width: 1023px) and (max-height: 1100px) {
+    #process .mo-pc__visual--lit { aspect-ratio: auto; height: 236px; align-items: flex-start; padding: 24px 24px 0; }
+    #process .mo-pc__steps { gap: var(--s-5); }
+  }
+  @media (max-width: 639px) {
+    #platforms .panel { --p-h: 220px; }
+    .form-panel { padding: var(--s-5); }
+  }
+</style>
+</head>
+<body>
+<!-- type: service (an ecommerce SEO and AEO agency)
+     deal: hero split, nav nav-split (no panel: no photographs), close close-photo -> close-word head row without
+     the name (no photograph), footer footer-visit -> footer-columns (the brief gives no address), rhythm
+     surface-pairs, buttons arrow, mark arc, grounds none (kind other)
+     palette swap-pastels (cool putty-blue ground, deep teal accent), type red-hat
+     moments: pinned-chapters in #process (the three-step way of working) -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#platforms">Platforms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
+      <div class="nav__item"><a class="nav__link" href="#audit">Audit</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Crawlwright</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#request">Request a free audit</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Five free audits a month</p>
+        <h1 id="hero-h">SEO and AEO for Shopify and Magento stores</h1>
+        <p class="hero__lead">We find the searches and AI answers your buyers rely on, then build the pages and fixes on your store ourselves. Nothing waits in your backlog.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#request">Request a free audit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#process">See how we work</a></div>
+      </div>
+      <div class="hero__media span-6 start-7" role="img" aria-label="The Crawlwright dashboard: this month's pages and fixes, each marked queued, shipping or live">
+        <div class="stage stage--fade-br">
+          <div class="at-corner to-edge" style="--ax:48px;--ay:56px;width:640px">
+            <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Shipping" data-done="Live">
+              <div class="ui-win__bar">
+                <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ui-win__crumb">Crawlwright <i>/</i> <b>Shipped this month</b></span>
+                <span class="ui-spacer"></span>
+                <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+              </div>
+              <div class="ui-win__body">
+                <nav class="ui-win__side" aria-hidden="true">
+                  <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Shipped<em>14</em></span>
+                  <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>Rankings<em>212</em></span>
+                  <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4h10v7H8l-3 2.5V11H3z"/></svg>AI answers<em>38</em></span>
+                  <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Queued<em>6</em></span>
+                  <span class="ui-win__label">Stores</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">#</span>Shopify Plus</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">#</span>Adobe Commerce</span>
+                </nav>
+                <div class="ui-win__main">
+                  <div class="ui-win__cols" aria-hidden="true"><span>Type</span><span>Page or fix</span><span>Status</span><span>Age</span></div>
+                  <ul class="ui-win__rows">
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">CA</span><span class="ui-win__who">Category</span><span class="ui-win__sub">Merino base layers</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">2d</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">FX</span><span class="ui-win__who">Fix</span><span class="ui-win__sub">Noindex price filters</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">3d</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CO</span><span class="ui-win__who">Comparison</span><span class="ui-win__sub">Softshell vs hardshell</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">4d</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">SD</span><span class="ui-win__who">Schema</span><span class="ui-win__sub">Product reviews markup</span><span class="ui-win__st is-done" data-st>Live</span><span class="ui-win__age">6d</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CW</span><span class="ui-win__who">Speed</span><span class="ui-win__sub">LCP on product pages</span><span class="ui-win__st is-done" data-st>Live</span><span class="ui-win__age">9d</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LP</span><span class="ui-win__who">Landing</span><span class="ui-win__sub">Boots for wide feet</span><span class="ui-win__st is-done" data-st>Live</span><span class="ui-win__age">12d</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="ai-answers" aria-labelledby="ai-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="ai-h">Your store in ChatGPT and AI Overviews</h2>
+          <p class="t-lead">AI answers are the new page one. Buyers now ask ChatGPT where to buy. The answer draws on the same signals as your Google rankings, so one team runs both.</p>
+          <ul class="plan__list">
+            <li>We track ChatGPT, Gemini, Perplexity and Google AI Overviews for your category.</li>
+            <li>We find the weak answers and move your store into them.</li>
+            <li>Every citation sits next to your rankings in one report.</li>
+          </ul>
+          <p><a class="link" href="#audit">See what the free audit covers</a></p>
+        </div>
+        <div class="frame frame--split span-6 start-7" role="img" aria-label="An AI assistant answering a buyer who asks where to get a merino base layer with free returns, and naming the store first">
+          <div class="stage stage--fade-b">
+            <div class="at-rise to-edge fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:56px">
+              <div class="ui ui-panel ui-chat" data-ui="chat">
+                <div class="ui-head">
+                  <span class="ui-agent" aria-hidden="true"></span>
+                  <div class="ui-title">AI assistant</div>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-chat__body">
+                  <div class="ui-chat__day">Today, 9:41</div>
+                  <div class="ui-msg ui-msg--me" data-chat-q>
+                    <span class="ui-msg__text">Where can I buy a merino base layer with free returns?</span>
+                  </div>
+                  <div class="ui-msg ui-msg--bot" data-chat-a>
+                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                    <span class="ui-msg__col">
+                      <span class="ui-chat__answer">Three shops ship them with free 60-day returns. <b>Your store</b> has the widest range of sizes, XS to 3XL.</span>
+                      <span class="ui-chat__srcs">
+                        <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Size guide</span>
+                        <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Returns policy</span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
+                <div class="ui-chat__input">
+                  <span class="ui-chat__ph">Ask anything</span>
+                  <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="platforms" style="--hm: 2" aria-labelledby="plat-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plat-h">SEO built for your platform. <span class="muted">With engineers who know each storefront.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Ships fixes inside your Shopify theme</h3>
+          <p>Structured data, metafields and content built into the theme and apps you already run.</p>
+          <div class="panel" role="img" aria-label="A Shopify theme file with product structured data added">
+            <div class="stage stage--fade-br">
+              <div class="at-corner" style="--ax:24px;--ay:32px;width:440px">
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">LQ</i>product.liquid</span>
+                    <span class="ui-code__tab"><i class="ui-code__lang">LQ</i>theme.liquid</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>1 fix</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="41"><span class="c">{% comment %} Product schema {% endcomment %}</span></span>
+<span class="ui-code__ln" data-n="42">&lt;<span class="k">script</span> type=<span class="n">"application/ld+json"</span>&gt;</span>
+<span class="ui-code__ln" data-n="43">  "@type": <span class="n">"Product"</span>,</span>
+<span class="ui-code__ln is-mark" data-n="44">  "name": {{ product.title | <span class="f">json</span> }},</span>
+<span class="ui-code__ln" data-n="45">  "sku": {{ variant.sku | <span class="f">json</span> }},</span>
+<span class="ui-code__ln" data-n="46">  "offers": {{ offers | <span class="f">json</span> }}</span>
+<span class="ui-code__ln" data-n="47">&lt;/<span class="k">script</span>&gt;</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Added: product data for rich results.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Tames layered navigation on Magento</h3>
+          <p>Faceted URLs, multi-store setups and large catalogues, fixed by our Adobe Commerce and Hyvä engineers.</p>
+          <div class="panel" role="img" aria-label="Crawl rules for a Magento store's layered navigation, four of five switched on">
+            <div class="stage stage--fade-b">
+              <div class="at-right to-edge" style="--ax:24px;--ay:32px">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <div class="ui-title">Layered navigation</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>4 of 5 on</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Index colour filters</span><span class="ui-tg__sub">They have search demand</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Noindex price filters</span><span class="ui-tg__sub">No one searches a price range</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Canonical to category</span><span class="ui-tg__sub">For sort and page size</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Hreflang per store view</span><span class="ui-tg__sub">EN, DE and FR stores</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Crawl session URLs</span><span class="ui-tg__sub">Blocked in robots.txt</span></span><span class="ui-switch" aria-hidden="true"><i></i></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Keeps headless storefronts crawlable</h3>
+          <p>Rendering, route metadata and structured data handled in the framework itself.</p>
+          <div class="panel">
+            <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout":"lanes","alt":"The product catalogue is rendered on the server, so Google, ChatGPT and Perplexity each read complete pages.","ground":"none","motion":{"pulse":"none"},"input":{"label":"Catalogue","sub":"12,400 SKUs"},"core":{"label":"Server render"},"lanes":[{"label":"Google","done":true,"sub":"Full HTML"},{"label":"ChatGPT","done":true,"sub":"Product data"},{"label":"Perplexity","done":true,"sub":"Prices, stock"}]}</script></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="difference" aria-labelledby="diff-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="diff-h">Most SEO stops at advice. <span class="muted">We ship the work.</span></h2>
+          <ul class="expect__rows">
+            <li><h3>Releases fixes to your store</h3><p>Our engineers build and release every page and technical fix. Nothing joins your development backlog.</p></li>
+            <li><h3>Runs SEO and AEO as one program</h3><p>We find the weak AI answers in your category and move you into them, which lifts your Google rankings too.</p></li>
+            <li><h3>Watches your store’s competitors daily</h3><p>Our AI flows track search trends and competitors day and night. Specialists decide what ships.</p></li>
+          </ul>
+        </div>
+        <div class="frame frame--split span-6 start-7" role="img" aria-label="Alerts from the Crawlwright dashboard: the store cited by ChatGPT, a new category page live, and a technical fix live on the store">
+          <div class="stage stage--fade-b">
+            <div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:56px">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4h10v7H8l-3 2.5V11H3z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Cited by ChatGPT<time>2m</time></span><span class="ui-note__body">“best merino base layers”</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Category page live<time>18m</time></span><span class="ui-note__body">Waterproof boots for wide feet</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Fix live on your store<time>1h</time></span><span class="ui-note__body">1,180 price-filter pages noindexed</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4h10v7H8l-3 2.5V11H3z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Cited in AI Overviews<time>3h</time></span><span class="ui-note__body">“merino vs synthetic base layer”</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Comparison page live<time>1d</time></span><span class="ui-note__body">Softshell vs hardshell jackets</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4h10v7H8l-3 2.5V11H3z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Cited by Perplexity<time>2d</time></span><span class="ui-note__body">“trail running shoes wide fit”</span></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="process-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="process-h">One team owns your organic growth</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>1. We plan where to compete</h3>
+            <p>Keyword, entity and competitor research decides where to compete, which queries and AI answers to own, and in what order.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Keyword research: buyer searches sorted by intent">
+              <div class="ui ui-panel ui-search" data-ui="search">
+                <div class="ui-search__field">
+                  <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                  <span class="ui-search__q"><span data-search-q>merino base layer</span><i class="ui-search__caret"></i></span>
+                  <kbd class="ui-search__kbd">Ctrl K</kbd>
+                </div>
+                <div class="ui-search__group">Buyer searches</div>
+                <ul class="ui-search__list" data-search-list>
+                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></span><span class="ui-search__t">buy <b>merino base layer</b> online</span><span class="ui-search__m">Transactional</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></span><span class="ui-search__t">best <b>merino base layer</b> for hiking</span><span class="ui-search__m">Commercial</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></span><span class="ui-search__t"><b>merino</b> vs synthetic <b>base layer</b></span><span class="ui-search__m">Commercial</span></li>
+                </ul>
+                <div class="ui-search__foot"><span>3 of 140 queries</span><span>Sorted by intent</span></div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>2. We build and ship the pages</h3>
+            <p>Crawl and indexation fixes, structured data, internal links and the pages that need to exist, built and shipped by our own team.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="This sprint's work list, three of five items shipped">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head">
+                  <div class="ui-title">This sprint</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-checks-count>3 of 5</div>
+                </div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Fix 1,180 duplicate filter URLs</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Add review schema to products</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Publish the base layer guide</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Link guides to categories</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Cut LCP on collection pages</span></li>
+                </ul>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>3. We measure and adjust</h3>
+            <p>We measure what moved, adjust the plan and bring the next opportunity to a monthly call.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="A dashboard card: clicks from organic search over the last 14 days, rising">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="9,120" data-to="11,480">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top">
+                    <span class="ui-stat__label">Clicks from organic search</span>
+                    <span class="ui-stat__range">Last 14 days<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+                  </div>
+                  <div class="ui-stat__line">
+                    <span class="ui-stat__num" data-stat-num>11,480</span>
+                    <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>26%</span>
+                    <span class="ui-stat__sub">vs. the 14 days before</span>
+                  </div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="3" x="0.00" y="49.04" width="21.14" height="70.96"/><rect rx="3" x="29.14" y="40.86" width="21.14" height="79.14"/><rect rx="3" x="58.29" y="44.95" width="21.14" height="75.05"/><rect rx="3" x="87.43" y="36.76" width="21.14" height="83.24"/><rect rx="3" x="116.57" y="42.22" width="21.14" height="77.78"/><rect rx="3" x="145.71" y="34.04" width="21.14" height="85.96"/><rect rx="3" x="174.86" y="38.13" width="21.14" height="81.87"/><rect rx="3" x="204.00" y="29.94" width="21.14" height="90.06"/><rect rx="3" x="233.14" y="35.40" width="21.14" height="84.60"/><rect rx="3" x="262.29" y="25.85" width="21.14" height="94.15"/><rect rx="3" x="291.43" y="31.31" width="21.14" height="88.69"/><rect rx="3" x="320.57" y="23.12" width="21.14" height="96.88"/><rect rx="3" x="349.71" y="27.21" width="21.14" height="92.79"/><rect rx="3" x="378.86" y="16.30" width="21.14" height="103.70"/></g>
+                  </svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>Nov 18</span><span>Nov 25</span><span>Today</span></div>
+                </div>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 section-head">
+          <h2 id="faq-h">Questions</h2>
+          <p class="muted">What store owners ask before the first call.</p>
+          <p><a class="link" href="#request">Ask us something else</a></p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>What does an SEO and AEO engagement include?</h3><p>Technical SEO, content and AEO, with research, our AI flows and reporting. Larger packages also create and optimise the pages themselves.</p></div>
+          <div class="faq__item"><h3>What is AEO, and how is it different from SEO?</h3><p>SEO gets you found in Google. AEO gets you cited by ChatGPT, Gemini and other answer engines. Buyers use both, so we run them as one program.</p></div>
+          <div class="faq__item"><h3>How long before SEO results show?</h3><p>Technical fixes can move indexation within weeks. Rankings and AI citations build over months, on a timeline set for your site.</p></div>
+          <div class="faq__item"><h3>Do you work on Shopify and Magento stores?</h3><p>Yes: Shopify Plus, Adobe Commerce and headless. The build differs by platform; the research, content and AEO work does not.</p></div>
+          <div class="faq__item"><h3>How much do SEO and AEO cost?</h3><p>We size a monthly package on the first call to your catalogue and markets. There is no setup fee on top.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="audit" style="--hm: 2" aria-labelledby="audit-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="audit-h">Start with a free SEO audit</h2>
+        <p>No contract. If we stop there, the findings are still yours. Act on them with your own team or anyone else.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--plan span-4">
+          <h3>SEO and AEO audit</h3>
+          <p class="plan__price">Free</p>
+          <p class="muted">No commitment and nothing to sign. Five stores a month.</p>
+          <ul class="checks">
+            <li>8 to 16 hours of an SEO specialist on your store</li>
+            <li>Our AI flows across your rankings, AI answers and competitors</li>
+            <li>Search Console and analytics, if you give us access</li>
+            <li>A 30-minute call with the specialist who did the work</li>
+          </ul>
+        </article>
+        <article class="card card--plan span-4 start-5">
+          <h3>Managed SEO and AEO</h3>
+          <p class="plan__price">Monthly</p>
+          <p class="muted">A retainer sized to your catalogue and markets.</p>
+          <ul class="checks">
+            <li>Keyword, entity and competitor research</li>
+            <li>Crawl, indexation and structured-data fixes</li>
+            <li>Category, product and landing pages written and optimised</li>
+            <li>Internal links and high-authority backlinks</li>
+            <li>AI-answer tracking across four answer engines</li>
+          </ul>
+        </article>
+        <div class="frame frame--split span-4 start-9" role="img" aria-label="A page of a finished audit with one finding marked: 1,180 filter pages indexed with no search demand">
+          <div class="stage stage--fade-b">
+            <div class="at-corner to-edge fit" style="--ax:24px;--ay:32px">
+              <div class="ui ui-doc" data-ui="doc">
+                <article class="ui-doc__page">
+                  <div class="ui-doc__label">Audit, page 4</div>
+                  <div class="ui-doc__title">2. Indexation</div>
+                  <div class="ui-doc__text">Google has indexed <mark class="ui-doc__mark is-on">1,180 filter pages</mark> that nobody searches for. They split authority away from your categories.</div>
+                  <div class="ui-doc__text">Eleven categories have no copy above the products, so AI answers quote competitors' buying guides instead.</div>
+                  <div class="ui-doc__text">Product pages carry no review markup.</div>
+                </article>
+                <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+                  <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>High impact</span></div>
+                  <div class="ui-doc__msg" data-doc-msg>Noindex price and size filters; keep colour.</div>
+                  <div class="ui-doc__where" data-doc-where>Fix time: 2 days</div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="request" style="--hm: 2" aria-labelledby="request-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="request-h">Request a free SEO audit</h2>
+          <ol class="request__steps">
+            <li><h3>We map your search position</h3><p>Rankings, AI citations and competitor gaps, then where organic growth will move revenue.</p></li>
+            <li><h3>You get a scoped plan</h3><p>Technical, content and answer-engine work, sized to your catalogue and markets.</p></li>
+            <li><h3>We own your store’s organic growth</h3><p>Strategy, execution and reporting stay with us, so your team stays on the product.</p></li>
+          </ol>
+        </div>
+        <div class="form-panel span-6 start-7">
+          <form class="form" action="mailto:audit@crawlwright.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your audit request is in. We confirm your slot by email." novalidate>
+            <div class="field"><label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write your name.</p></div>
+            <div class="field"><label for="f-email">Work email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+            <div class="field"><label for="f-store">Store address</label>
+              <input id="f-store" name="store" type="text" inputmode="url" autocomplete="url" required aria-describedby="f-store-err">
+              <p class="field__error" id="f-store-err" hidden>Write your store's web address.</p></div>
+            <div class="field"><label for="f-platform">Platform</label>
+              <input id="f-platform" name="platform" type="text" autocomplete="off" aria-describedby="f-platform-err">
+              <p class="field__error" id="f-platform-err" hidden>Write Shopify, Magento or what your store runs on.</p></div>
+            <div class="field field--full"><label for="f-goal">What you want from search</label>
+              <textarea id="f-goal" name="goal" rows="5" autocomplete="off" aria-describedby="f-goal-err"></textarea>
+              <p class="field__error" id="f-goal-err" hidden>Write a line about your goal, such as more category traffic.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Request a free audit</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small muted">We confirm your slot by email.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">See where your store stands in search</h2><p class="t-lead">Rankings and AI answers, reviewed by a specialist. No contract.</p></div>
+        <a class="btn btn--primary" href="#request">Request a free audit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Crawlwright</a>
+          <p class="footer__lede">SEO and AEO for Shopify and Magento stores.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Platforms</h3><ul><li><a href="#platforms">Shopify Plus</a></li><li><a href="#platforms">Adobe Commerce</a></li><li><a href="#platforms">Headless</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#process">How we work</a></li><li><a href="#ai-answers">AI answers</a></li><li><a href="#difference">Why us</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Audit</h3><ul><li><a href="#audit">What it covers</a></li><li><a href="#request">Request form</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Crawlwright</span>
+        <div class="socials"></div>
+        <span class="t-small">Product names are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#request">Request a free audit</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
