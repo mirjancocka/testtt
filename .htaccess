@@ -1,0 +1,11 @@
+# Redirect every request to https://www.<your-domain>
+# Works for any domain - no need to edit.
+RewriteEngine On
+
+# 1) Add "www." if it is missing
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [L,R=301]
+
+# 2) Force HTTPS on the www address
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
