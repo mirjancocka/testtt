@@ -14,7 +14,7 @@ function watch(page: Page) {
 
 test("new visitor: landing → solve → locked → sign-up → paywall → checkout → app → account", async ({ page }, info) => {
   const errors = watch(page);
-  const shot = (n: string) => page.screenshot({ path: `shots/e2e-${info.project.name}-${n}.png` });
+  const shot = async (n: string) => (await page.waitForTimeout(900), page.screenshot({ path: `shots/e2e-${info.project.name}-${n}.png` }));
 
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("homework");
