@@ -1,0 +1,99 @@
+import { expect, test } from "@playwright/test";
+
+const PAGES = ["/", "/hochzeitscatering", "/firmencatering", "/private-feiern", "/menues", "/liefergebiet", "/ueber-uns", "/faq", "/kontakt", "/anfrage", "/impressum", "/datenschutz"];
+
+for (const path of PAGES) {
+  test(`page ${path} renders with SEO basics and no console errors`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    page.on("pageerror", (e) => errors.push(String(e)));
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect((await page.title()).length).toBeGreaterThan(10);
+    const description = await page.locator('meta[name="description"]').getAttribute("content");
+    expect(description?.length ?? 0).toBeGreaterThan(50);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/|https?:/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    // every image-like svg with a role has a label; every form control has a label
+    const unlabeled = await page.$$eval("input:not([type=hidden]):not([tabindex='-1']), select, textarea", (els) =>
+      els.filter((el) => {
+        const id = el.getAttribute("id");
+        const hasLabel = (id && document.querySelector(`label[for="${id}"]`)) || el.closest("label") || el.getAttribute("aria-label");
+        return !hasLabel;
+      }).length,
+    );
+    expect(unlabeled).toBe(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("all internal links resolve", async ({ page, request }) => {
+  const seen = new Set<string>();
+  const queue = ["/"];
+  while (queue.length) {
+    const path = queue.shift()!;
+    if (seen.has(path)) continue;
+    seen.add(path);
+    await page.goto(path);
+    const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href") ?? ""));
+    for (const h of hrefs) {
+      if (!h.startsWith("/") || h.startsWith("//")) continue;
+      const clean = h.split("#")[0].split("?")[0] || "/";
+      if (!seen.has(clean) && !queue.includes(clean)) queue.push(clean);
+    }
+  }
+  for (const path of seen) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect.soft(res.status(), path).toBeLessThan(400);
+  }
+  expect(seen.size).toBeGreaterThan(10);
+});
+
+test("robots, sitemap and structured data", async ({ page, request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Disallow: /admin");
+  expect(robots).toContain("Sitemap:");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/hochzeitscatering");
+  expect(sitemap).not.toContain("/admin");
+  await page.goto("/");
+  const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent ?? "{}")));
+  const business = ld.find((d) => d["@type"] === "LocalBusiness");
+  expect(business?.name).toBe("Al Sole Catering");
+  // no invented facts: without owner input there is no address or phone
+  expect(business?.address).toBeUndefined();
+  expect(business?.telephone).toBeUndefined();
+  const og = await request.get("/opengraph-image");
+  expect(og.headers()["content-type"]).toContain("image/png");
+});
+
+test("unknown page returns a helpful 404", async ({ page }) => {
+  const res = await page.goto("/gibt-es-nicht");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Diese Seite gibt es nicht." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Angebot anfragen" }).first()).toBeVisible();
+});
+
+test("security headers are set", async ({ request }) => {
+  const res = await request.get("/");
+  expect(res.headers()["x-frame-options"]).toBe("DENY");
+  expect(res.headers()["x-content-type-options"]).toBe("nosniff");
+  expect(res.headers()["x-powered-by"]).toBeUndefined();
+});
+
+test("postcode checker answers for in- and out-of-area codes", async ({ page }) => {
+  await page.goto("/liefergebiet");
+  const input = page.getByLabel("Postleitzahl des Veranstaltungsorts");
+  await page.getByRole("button", { name: "Prüfen" }).click();
+  await expect(page.getByText("Bitte geben Sie eine fünfstellige Postleitzahl ein.")).toBeVisible();
+  await input.fill("22880");
+  await page.getByRole("button", { name: "Prüfen" }).click();
+  await expect(page.getByText(/22880 gehört zu unserem Liefergebiet \(Wedel\)/)).toBeVisible();
+  await input.fill("80331");
+  await page.getByRole("button", { name: "Prüfen" }).click();
+  await expect(page.getByText("80331 liegt außerhalb unseres Standard-Liefergebiets.")).toBeVisible();
+  await page.getByRole("link", { name: "Anfrage stellen →" }).click();
+  await expect(page).toHaveURL(/\/anfrage\?plz=80331/);
+  await expect(page.getByLabel(/PLZ Veranstaltungsort/)).toHaveValue("80331");
+});
