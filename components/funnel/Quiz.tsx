@@ -9,18 +9,18 @@ export type Question = { key: string; title: string; options: QOption[]; multi?:
 
 function useTyped(text: string) {
   const reduce = useReducedMotion();
-  const [n, setN] = useState(reduce ? text.length : 0);
+  const [typed, setTyped] = useState({ text, n: 0 });
   useEffect(() => {
-    if (reduce) return setN(text.length);
-    setN(0);
+    if (reduce) return;
     let i = 0;
     const t = setInterval(() => {
       i++;
-      setN(i);
+      setTyped({ text, n: i });
       if (i >= text.length) clearInterval(t);
     }, 18);
     return () => clearInterval(t);
   }, [text, reduce]);
+  const n = reduce ? text.length : typed.text === text ? typed.n : 0;
   return [text.slice(0, n), n >= text.length] as const;
 }
 

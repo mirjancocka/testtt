@@ -44,3 +44,4 @@ next-env.d.ts
 KWOP-BUILD.md
 !.env.example
 shots/
+test-results/

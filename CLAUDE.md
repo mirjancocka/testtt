@@ -28,7 +28,7 @@ the detailed steps are what is locked. That matches Kwop's try-first funnel exac
   1. Landing hero → photo picked.
   2. Solving (≥3 s, real Gemini call): scan line over their photo, points on the detected exercise, progress ring 0→99 %.
      Steps tick: "Reading your exercise" → "Spotting the subject" → "Picking the method" → "Working it out" → "Checking the answer".
-  3. Teaser (in place on the landing page): their photo + subject chip in clear; **the final answer highlighted in clear**
+  3. Teaser (in place on the landing page): their photo + subject chip in clear; the final answer is shown blurred under a lock (never sent to the browser before paying)
      (one insight: "Topic: solving a quadratic · 5 steps"); step 1 in clear; steps 2…n blurred under a lock.
   4. "Show me every step" → sign-up sheet "Save your solution" (Google first, email+password).
   5. Right after sign-up: 2 quick one-tap questions «To make it yours: …» (grade level; what you need: understand / check / cram for a test).
@@ -67,5 +67,12 @@ Helper `lib/kwop.ts` (`getPlan` cached 60 s). Never hardcode prices or plan ids.
 After each feature: run it, Playwright screenshots at 390×844 and 1440×900 (`scripts/shot.mjs`), look at them,
 zero console errors, fix, 3 passes, commit. E2E: `tests/e2e.spec.ts`.
 
+## Decisions
+- Next 16: `proxy.ts` (not middleware), `cacheComponents: false`; the "/"→"/solve" redirect for logged-in users lives in proxy.ts.
+- Paid content never reaches the browser: column grants on `solves` + `toView(row, unlocked)` strips steps 2..n and the answer.
+- Quotas counted server-side with `bump_usage` / `bump_anon` (security definer, execute only for service role).
+- E2E `tests/e2e.spec.ts` (phone + desktop): landing → example solve → sign-up → quiz → paywall → Whop embed visible.
+
 ## Environment notes
 - Built in a Claude Code cloud session; work is committed to branch `claude/epic-cerf-4whm9t` of the git repo.
+- Dev server in the cloud container needs `NODE_USE_ENV_PROXY=1 npm run dev` (Node fetch through the proxy).

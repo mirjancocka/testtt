@@ -87,6 +87,8 @@ export function TryFlow({
   }, [initial, variant]);
 
   useEffect(() => {
+    // setPlans runs after the fetch resolves, not synchronously.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (phase === "result") loadPlans();
   }, [phase, loadPlans]);
 
