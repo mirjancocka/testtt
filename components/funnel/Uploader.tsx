@@ -1,4 +1,5 @@
 "use client";
+import { haptic, isNative, nativePhoto } from "@/lib/native";
 import { Camera, FlaskConical, ImageUp, Sigma, Gauge } from "lucide-react";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -42,14 +43,25 @@ export function Uploader({
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
 
+  // Store app: the native camera sheet. Website: the file input (camera on phones).
+  async function pick() {
+    if (isNative()) {
+      haptic();
+      const f = await nativePhoto();
+      if (f) onFile(f);
+      return;
+    }
+    input.current?.click();
+  }
+
   return (
     <div className="w-full">
       <div
         role="button"
         tabIndex={0}
         data-testid="dropzone"
-        onClick={() => !disabled && input.current?.click()}
-        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && input.current?.click()}
+        onClick={() => !disabled && pick()}
+        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && pick()}
         onDragOver={(e) => {
           e.preventDefault();
           setOver(true);

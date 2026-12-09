@@ -71,7 +71,7 @@ export function Sheet({ open, onClose, children, mode = "bottom", width = 480, l
                 : "left-1/2 top-1/2 max-h-[90dvh] rounded-[24px] border border-rule",
               className,
             )}
-            style={phone ? undefined : { width, x: "-50%", y: "-50%" }}
+            style={phone ? (full ? { paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" } : { paddingBottom: "env(safe-area-inset-bottom)" }) : { width, x: "-50%", y: "-50%" }}
             initial={phone ? { y: "100%" } : { opacity: 0, scale: 0.96, x: "-50%", y: "-46%" }}
             animate={phone ? { y: 0 } : { opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
             exit={phone ? { y: "100%" } : { opacity: 0, scale: 0.97, x: "-50%", y: "-47%" }}
@@ -97,6 +97,7 @@ export function Sheet({ open, onClose, children, mode = "bottom", width = 480, l
                 closeSide === "left" ? "left-3" : "right-3",
                 phone && !full && "top-4",
               )}
+              style={full ? { top: "calc(12px + env(safe-area-inset-top))" } : undefined}
             >
               <X className="h-5 w-5" />
             </button>

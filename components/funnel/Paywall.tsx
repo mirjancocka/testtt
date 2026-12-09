@@ -85,6 +85,7 @@ export function Paywall({
   busy,
   note,
   defaultPlanName,
+  defaultPeriod,
 }: {
   plans: KwopPlan[];
   answers?: Answers;
@@ -93,6 +94,7 @@ export function Paywall({
   busy?: boolean;
   note?: string | null;
   defaultPlanName?: string | null;
+  defaultPeriod?: "month" | "year";
 }) {
   const recommended = useMemo(() => plans.find((p) => tierOfName(p.name) === "pro")?.id ?? plans[Math.floor(plans.length / 2)]?.id ?? null, [plans]);
   const initial = useMemo(() => {
@@ -100,7 +102,7 @@ export function Paywall({
     return want?.id ?? recommended ?? plans[0]?.id;
   }, [plans, recommended, defaultPlanName]);
   const [selected, setSelected] = useState<number>(initial);
-  const [period, setPeriod] = useState<"month" | "year">("month");
+  const [period, setPeriod] = useState<"month" | "year">(defaultPeriod ?? "month");
   const [open, setOpen] = useState<number | null>(null);
   const hasYearly = plans.some((p) => p.yearly);
   const plan = plans.find((p) => p.id === selected) ?? plans[0];

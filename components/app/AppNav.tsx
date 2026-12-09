@@ -43,7 +43,7 @@ export function AppNav({ planLabel }: { planLabel: string }) {
           </Link>
         </div>
       </aside>
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-rule bg-paper/85 px-4 backdrop-blur-xl lg:hidden">
+      <header style={{ paddingTop: "env(safe-area-inset-top)", height: "calc(3.5rem + env(safe-area-inset-top))" }} className="sticky top-0 z-30 flex items-center justify-between border-b border-rule bg-paper/85 px-4 backdrop-blur-xl lg:hidden">
         <Logo href="/solve" />
         <span className="rounded-full bg-card px-3 py-1 text-[12.5px] font-semibold ring-1 ring-rule">{planLabel}</span>
       </header>

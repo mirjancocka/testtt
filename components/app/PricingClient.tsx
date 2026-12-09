@@ -6,8 +6,9 @@ import { CheckoutPanel } from "@/components/funnel/Checkout";
 import { UnlockFilm } from "@/components/funnel/UnlockFilm";
 import { Sheet } from "@/components/ui/Sheet";
 import { shortName, type Answers, type KwopPlan } from "@/components/funnel/types";
+import { checkoutInBrowser, isNative, onResume } from "@/lib/native";
 
-export function PricingClient({ answers, subject, currentPlanId, intended }: { answers: Answers; subject?: string; currentPlanId: number | null; intended: string | null }) {
+export function PricingClient({ answers, subject, currentPlanId, intended, period = "month" }: { answers: Answers; subject?: string; currentPlanId: number | null; intended: string | null; period?: "month" | "year" }) {
   const router = useRouter();
   const [plans, setPlans] = useState<KwopPlan[] | null>(null);
   const [err, setErr] = useState(false);
@@ -16,12 +17,25 @@ export function PricingClient({ answers, subject, currentPlanId, intended }: { a
   const [film, setFilm] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/plans")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+    // one silent retry: Kwop can be slow on a cold start
+    const load = () => fetch("/api/plans").then((r) => (r.ok ? r.json() : Promise.reject()));
+    load()
+      .catch(() => new Promise((ok) => setTimeout(ok, 1200)).then(load))
       .then((d) => setPlans(d.plans))
       .catch(() => setErr(true));
     fetch("/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "paywall_view" }) }).catch(() => null);
   }, []);
+
+  // In the store app, subscribing happens on the website (opened logged in).
+  async function startCheckout(plan: KwopPlan, period: "month" | "year") {
+    if (isNative() && (await checkoutInBrowser(shortName(plan.name), period))) return;
+    setChoice({ plan, period });
+  }
+  useEffect(() => {
+    let off: (() => void) | undefined;
+    onResume(() => router.refresh()).then((f) => (off = f));
+    return () => off?.();
+  }, [router]);
 
   async function paid(ref: string) {
     setChoice(null);
@@ -55,7 +69,7 @@ export function PricingClient({ answers, subject, currentPlanId, intended }: { a
         </div>
       ) : (
         <div className="-mx-5 sm:mx-0">
-          <Paywall plans={available} answers={answers} subject={subject} note={note} defaultPlanName={intended} onContinue={(plan, period) => setChoice({ plan, period })} />
+          <Paywall plans={available} answers={answers} subject={subject} note={note} defaultPlanName={intended} defaultPeriod={period} onContinue={(plan, per) => startCheckout(plan, per)} />
         </div>
       )}
       <Sheet open={!!choice} onClose={() => setChoice(null)} label="Checkout" width={500} testId="checkout-sheet">

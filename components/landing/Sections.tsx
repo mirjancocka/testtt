@@ -19,7 +19,7 @@ export function TopBar() {
     return () => window.removeEventListener("scroll", f);
   }, []);
   return (
-    <div className="fixed inset-x-0 top-[14px] z-40 px-3">
+    <div className="fixed inset-x-0 z-40 px-3" style={{ top: "calc(14px + env(safe-area-inset-top))" }}>
       <nav
         className={cn(
           "mx-auto flex h-[60px] max-w-[980px] items-center justify-between rounded-[24px] border px-3 pl-4 transition-all duration-300",

@@ -18,6 +18,7 @@ const Paywall = dynamic(() => import("./Paywall").then((m) => m.Paywall));
 const Quiz = dynamic(() => import("./Quiz").then((m) => m.Quiz));
 const UnlockFilm = dynamic(() => import("./UnlockFilm").then((m) => m.UnlockFilm));
 
+import { checkoutInBrowser, haptic, isNative, nativePhoto, onResume } from "@/lib/native";
 import { shortName, tierOfName, type Answers, type KwopPlan, type SolveView, type Tier, type Viewer } from "./types";
 
 type Overlay = null | "signup" | "quiz" | "paywall" | "checkout" | "upgrade";
@@ -208,6 +209,36 @@ export function TryFlow({
     fetch("/api/profile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ [key]: value }) }).catch(() => null);
   }
 
+  // Website: Whop checkout embedded in a sheet. Store app: the website opens in the
+  // browser, logged in, on the plans page; when the app comes back we re-check the plan.
+  async function openCheckout(plan: KwopPlan, period: "month" | "year") {
+    if (isNative() && (await checkoutInBrowser(shortName(plan.name), period))) {
+      setOverlay(null);
+      return;
+    }
+    setChoice({ plan, period });
+    setOverlay("checkout");
+  }
+
+  const viewRef = useRef(view);
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
+  useEffect(() => {
+    let off: (() => void) | undefined;
+    onResume(async () => {
+      const me = await fetch("/api/me?fresh=1").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (!me?.email || me.tier === "free") return;
+      setViewer({ email: me.email, tier: me.tier, planId: me.planId ?? null });
+      const v = viewRef.current;
+      if (v && !v.unlocked) {
+        haptic("success");
+        setFilm(me.planName ? shortName(me.planName) : "your plan");
+      }
+    }).then((f) => (off = f));
+    return () => off?.();
+  }, []);
+
   async function paid(ref: string) {
     setOverlay(null);
     const r = await fetch("/api/checkout/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref }) }).catch(() => null);
@@ -389,10 +420,7 @@ export function TryFlow({
             answers={answers}
             subject={view?.subject}
             note={note}
-            onContinue={(plan, period) => {
-              setChoice({ plan, period });
-              setOverlay("checkout");
-            }}
+            onContinue={(plan, period) => openCheckout(plan, period)}
           />
         ) : (
           <div className="grid h-[60vh] place-items-center px-6 text-center text-[15px] text-muted">Plans are loading. Try again in a moment.</div>
@@ -416,10 +444,7 @@ export function TryFlow({
               {upgradePlan.per_day} <span className="text-[15px] font-medium text-muted">/ day</span>
             </p>
             <button
-              onClick={() => {
-                setChoice({ plan: upgradePlan, period: "month" });
-                setOverlay("checkout");
-              }}
+              onClick={() => openCheckout(upgradePlan, "month")}
               className="cta mt-4 flex h-[58px] w-full items-center justify-center rounded-full bg-ink text-[16px] font-semibold text-paper"
             >
               Continue with {shortName(upgradePlan.name)}
