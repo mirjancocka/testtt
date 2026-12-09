@@ -56,7 +56,7 @@ Prices are read from `GET KWOP_API` at runtime — never hardcoded. Ids: Basic 2
 Free (no plan): 3 solves/day per device & IP without account (teaser only; steps 2..n locked).
 
 ## AI
-`lib/ai.ts` → Gemini `gemini-3.8-flash` (newest Flash available to the key, tested Dec 2026), low thinking for speed.
+`lib/ai.ts` → Gemini `gemini-3.8-flash`, hedged: if it has not answered in 4 s, `gemini-3.5-flash` starts too and the first answer wins (3.8 often hangs under load on Vercel); `gemini-3.5-flash-lite` is the last resort. Low thinking for speed.
 Key in `.env.local` (`GEMINI_API_KEY`), never committed.
 
 ## Kwop API (server only, `KWOP_API` env var)

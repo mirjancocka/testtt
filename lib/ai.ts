@@ -76,7 +76,7 @@ Math: ALL math (in problem, answer, titles, explanations) is LaTeX between singl
 Each step: a short title (3-6 words), an explanation (1-3 sentences) that says WHAT you do and WHY.
 Use 3 to 8 steps. Never skip a step a student would get stuck on. Get the answer right: double-check arithmetic.`;
 
-async function call(parts: unknown[], schema: unknown, timeoutMs = 55000): Promise<unknown> {
+async function call(parts: unknown[], schema: unknown, timeoutMs = 52000): Promise<unknown> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY missing");
   const body = {
@@ -88,31 +88,59 @@ async function call(parts: unknown[], schema: unknown, timeoutMs = 55000): Promi
       thinkingConfig: { thinkingLevel: "low" },
     },
   };
-  let lastErr: unknown;
-  const tries = [MODELS[0], MODELS[1], MODELS[1], MODELS[2]];
   const started = Date.now();
-  for (const model of tries) {
-    if (Date.now() - started > timeoutMs) break;
+  const attempt = async (model: string, cap: number, signal?: AbortSignal) => {
+    const t0 = Date.now();
     try {
       const res = await fetch(`${URL_BASE}/${model}:generateContent`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(Math.max(5000, timeoutMs - (Date.now() - started))),
+        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(cap)]) : AbortSignal.timeout(cap),
       });
-      if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 200)}`);
       const data = await res.json();
       const text: string | undefined = data?.candidates?.[0]?.content?.parts
         ?.filter((p: { text?: string; thought?: boolean }) => p.text && !p.thought)
         .map((p: { text: string }) => p.text)
         .join("");
       if (!text) throw new Error("Gemini returned no text");
-      return JSON.parse(text);
+      const out = JSON.parse(text);
+      console.log(`[ai] ${model} ok in ${Date.now() - t0} ms`);
+      return out as unknown;
     } catch (e) {
-      lastErr = e;
+      console.warn(`[ai] ${model} failed after ${Date.now() - t0} ms:`, e instanceof Error ? e.message.slice(0, 160) : e);
+      throw e;
     }
+  };
+
+  // Hedged call: the newest model starts first; if it has not answered after
+  // 4 s (busy models often hang instead of refusing), the stable one starts too.
+  // The first good answer wins and the other request is cancelled.
+  const stop = new AbortController();
+  const hedge = new Promise<void>((resolve) => {
+    const t = setTimeout(resolve, 4000);
+    stop.signal.addEventListener("abort", () => clearTimeout(t));
+  });
+  let primaryFailed: () => void = () => {};
+  const primaryDown = new Promise<void>((r) => (primaryFailed = r));
+  try {
+    const out = await Promise.any([
+      attempt(MODELS[0], 30000, stop.signal).catch((e) => {
+        primaryFailed();
+        throw e;
+      }),
+      Promise.race([hedge, primaryDown]).then(() => attempt(MODELS[1], 30000, stop.signal)),
+    ]);
+    stop.abort();
+    return out;
+  } catch {
+    stop.abort();
   }
-  throw lastErr;
+  // Last resort: the light model with whatever time is left.
+  const left = timeoutMs - (Date.now() - started);
+  if (left < 4000) throw new Error("Gemini timed out");
+  return attempt(MODELS[2], left);
 }
 
 function clean(s: Solution): Solution {

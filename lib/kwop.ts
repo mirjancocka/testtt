@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import "server-only";
 
 // Kwop = payments, plans and the owner's dashboard. Server only: KWOP_API is a secret.
@@ -97,9 +98,11 @@ export type KwopEvent = "signup" | "onboarding_done" | "aha" | "paywall_view" | 
 // Fire-and-forget: never blocks a page, never throws.
 export function track(type: KwopEvent, email: string | null | undefined, detail?: string) {
   if (!email) return;
+  const send = () => post("event", detail ? { type, email, detail } : { type, email }).catch((e) => console.error("[kwop] event", e));
   try {
-    post("event", detail ? { type, email, detail } : { type, email }).catch((e) => console.error("[kwop] event", e));
-  } catch (e) {
-    console.error("[kwop] event", e);
+    // after(): Vercel keeps the function alive until the event is sent.
+    after(send);
+  } catch {
+    send();
   }
 }

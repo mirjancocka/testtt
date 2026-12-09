@@ -117,23 +117,21 @@ export function TryFlow({
     top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     const t0 = Date.now();
     const call = async () => {
-      const r = await fetch("/api/solve", { method: "POST", body });
+      // never leave the student waiting more than ~65 s
+      const r = await fetch("/api/solve", { method: "POST", body, signal: AbortSignal.timeout(65000) });
       const d = await r.json().catch(() => ({}));
       return { r, d };
     };
     let res: { r: Response; d: Record<string, unknown> } | null = null;
     try {
       res = await call();
-      if (res.r.status === 503) res = await call(); // retry once
-    } catch {
-      try {
-        res = await call();
-      } catch {}
-    }
+      // one quick retry only when the first "busy" came back fast
+      if (res.r.status === 503 && Date.now() - t0 < 15000) res = await call();
+    } catch {}
     const wait = Math.max(0, 3200 - (Date.now() - t0)); // at least ~3 s of visible work
     await new Promise((r) => setTimeout(r, wait));
     if (!res) {
-      pending.current.err = { text: "You look offline. Check your connection and try again." };
+      pending.current.err = { text: typeof navigator !== "undefined" && !navigator.onLine ? "You look offline. Check your connection and try again." : "That took longer than usual. Try again: it is usually ready in 10 seconds." };
       setPhase("idle");
       setError(pending.current.err);
       return;
