@@ -1,19 +1,23 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Lock, RotateCcw } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Sheet } from "@/components/ui/Sheet";
 import { LogoMark } from "@/components/ui/Logo";
 import { PLAN_COPY } from "@/lib/quotas";
-import { PracticeView } from "@/components/app/PracticeView";
-import { AuthForm } from "./AuthForm";
-import { CheckoutPanel } from "./Checkout";
-import { Paywall } from "./Paywall";
-import { AFTER_TRY, Quiz } from "./Quiz";
-import { SolutionView } from "./SolutionView";
+import { AFTER_TRY } from "./questions";
 import { Solving } from "./Solving";
-import { UnlockFilm } from "./UnlockFilm";
 import { shrink, Uploader } from "./Uploader";
+// Everything after the first photo loads on demand: the hero ships light.
+const SolutionView = dynamic(() => import("./SolutionView").then((m) => m.SolutionView));
+const PracticeView = dynamic(() => import("@/components/app/PracticeView").then((m) => m.PracticeView));
+const AuthForm = dynamic(() => import("./AuthForm").then((m) => m.AuthForm));
+const CheckoutPanel = dynamic(() => import("./Checkout").then((m) => m.CheckoutPanel));
+const Paywall = dynamic(() => import("./Paywall").then((m) => m.Paywall));
+const Quiz = dynamic(() => import("./Quiz").then((m) => m.Quiz));
+const UnlockFilm = dynamic(() => import("./UnlockFilm").then((m) => m.UnlockFilm));
+
 import { shortName, tierOfName, type Answers, type KwopPlan, type SolveView, type Tier, type Viewer } from "./types";
 
 type Overlay = null | "signup" | "quiz" | "paywall" | "checkout" | "upgrade";

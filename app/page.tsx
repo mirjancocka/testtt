@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { TryFlow } from "@/components/funnel/TryFlow";
-import { Vsl } from "@/components/landing/Vsl";
+import { LazyVsl } from "@/components/landing/LazyVsl";
 import { Features, FinalCta, Footer, HowItWorks, Problem, Questions, StickyMobileCta, TopBar, WhatChanges } from "@/components/landing/Sections";
 
 export const revalidate = 300;
@@ -23,7 +23,7 @@ export default async function Home() {
 
   return (
     <>
-      <Script src="https://kwop.io/flow.js" data-site="s_4e9e2409f9" strategy="afterInteractive" />
+      <Script src="https://kwop.io/flow.js" data-site="s_4e9e2409f9" strategy="lazyOnload" />
       <TopBar />
       <main>
         <section className="relative overflow-hidden px-5 pb-16 pt-[110px] sm:pb-24 sm:pt-[150px]">
@@ -55,7 +55,7 @@ export default async function Home() {
               From stuck <span className="fade-line">to done.</span>
             </h2>
             <div className="mt-10">
-              <Vsl hasVideo={hasVideo} />
+              <LazyVsl hasVideo={hasVideo} />
             </div>
           </div>
         </section>

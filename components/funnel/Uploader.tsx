@@ -48,7 +48,6 @@ export function Uploader({
         role="button"
         tabIndex={0}
         data-testid="dropzone"
-        aria-label="Snap or upload your exercise"
         onClick={() => !disabled && input.current?.click()}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && input.current?.click()}
         onDragOver={(e) => {
@@ -91,6 +90,8 @@ export function Uploader({
           accept="image/*"
           capture="environment"
           className="sr-only"
+          aria-label="Photo of your exercise"
+          tabIndex={-1}
           data-testid="file-input"
           onChange={(e) => {
             const f = e.target.files?.[0];

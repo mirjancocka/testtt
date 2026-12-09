@@ -3,8 +3,8 @@ import { Plus_Jakarta_Sans, JetBrains_Mono, Kalam } from "next/font/google";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500"] });
-const kalam = Kalam({ subsets: ["latin"], variable: "--font-kalam", display: "swap", weight: ["400", "700"] });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", preload: false, weight: ["400", "500"] });
+const kalam = Kalam({ subsets: ["latin"], variable: "--font-kalam", display: "swap", preload: false, weight: ["400", "700"] });
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 

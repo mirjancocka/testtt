@@ -5,7 +5,7 @@ import { AuthForm } from "./AuthForm";
 export function AuthCard({ mode, title, sub, next }: { mode: "signup" | "login"; title: string; sub: string; next: string }) {
   return (
     <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4 py-10">
-      <Script src="https://kwop.io/flow.js" data-site="s_4e9e2409f9" strategy="afterInteractive" />
+      <Script src="https://kwop.io/flow.js" data-site="s_4e9e2409f9" strategy="lazyOnload" />
       <div className="dot-grid pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute left-1/2 top-[-160px] h-[360px] w-[640px] -translate-x-1/2 rounded-full bg-indigo/15 blur-[100px]" />
       <div className="relative w-full max-w-[420px]">

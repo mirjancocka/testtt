@@ -389,13 +389,13 @@ export function Footer() {
           <p className="text-muted">© {new Date().getFullYear()} Snapsolve</p>
         </div>
       </div>
-      <p
+      {/* decorative wordmark, drawn by CSS so it is not read as text */}
+      <div
         aria-hidden
-        className="pointer-events-none mt-10 select-none text-center text-[22vw] font-bold leading-[0.8] tracking-[-0.06em] sm:text-[18vw]"
+        data-word="Snapsolve"
+        className="pointer-events-none mt-10 select-none text-center text-[22vw] before:content-[attr(data-word)] font-bold leading-[0.8] tracking-[-0.06em] sm:text-[18vw]"
         style={{ opacity: 0.13, WebkitMaskImage: "linear-gradient(#000 30%, transparent)", maskImage: "linear-gradient(#000 30%, transparent)" }}
-      >
-        Snapsolve
-      </p>
+      />
     </footer>
   );
 }

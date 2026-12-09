@@ -13,7 +13,7 @@ export function ogCard({ kicker, title, answer, footer }: { kicker: string; titl
         ))}
         <div style={{ display: "flex", flexDirection: "column", padding: "64px 80px 56px 140px", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ width: 56, height: 56, borderRadius: 16, background: "#111", display: "flex", alignItems: "center", justifyContent: "center", color: "#FDE047", fontSize: 34, fontWeight: 800 }}>✓</div>
+            <div style={{ width: 56, height: 56, borderRadius: 16, background: "#111", display: "flex", alignItems: "center", justifyContent: "center", color: "#FDE047", fontSize: 34, fontWeight: 800 }}>S</div>
             <div style={{ fontSize: 36, fontWeight: 800, color: "#111", letterSpacing: -1 }}>Snapsolve</div>
             <div style={{ marginLeft: "auto", fontSize: 22, color: "#6b6a66", letterSpacing: 4, textTransform: "uppercase" }}>{kicker}</div>
           </div>
