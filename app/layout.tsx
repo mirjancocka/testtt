@@ -1,0 +1,42 @@
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, JetBrains_Mono, Kalam } from "next/font/google";
+import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500"] });
+const kalam = Kalam({ subsets: ["latin"], variable: "--font-kalam", display: "swap", weight: ["400", "700"] });
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  title: { default: "Snapsolve: snap your homework, get every step", template: "%s · Snapsolve" },
+  description: "One photo of the exercise: the answer and every step explained in plain words, so you understand it for the test.",
+  applicationName: "Snapsolve",
+  appleWebApp: { capable: true, title: "Snapsolve", statusBarStyle: "default" },
+  openGraph: { type: "website", siteName: "Snapsolve" },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f13" },
+  ],
+};
+
+const themeScript = `try{var t=localStorage.getItem("ss_theme");if(t==="dark"||(!t&&false))document.documentElement.classList.add("dark")}catch(e){}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable} ${kalam.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-dvh">{children}</body>
+    </html>
+  );
+}

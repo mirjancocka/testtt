@@ -45,8 +45,19 @@ the detailed steps are what is locked. That matches Kwop's try-first funnel exac
   - Signature elements: (1) notebook-ruled cards with a red margin line, (2) highlighter swipe animating behind key words
     and the final answer, (3) the scan frame — corner brackets + sweeping line over the photo.
 
-## Step 0c — Plans & quotas
-(Filled in after the owner picks prices.)
+## Step 0c — Plans & quotas (owner chose option B, saved in Kwop)
+Prices are read from `GET KWOP_API` at runtime — never hardcoded. Ids: Basic 2989, Pro 2990, Plus 2991.
+
+| Plan | Monthly | Yearly (−20 %) | Tag | Quotas per billing period (server-counted) |
+|---|---|---|---|---|
+| Basic | $7.99 ($0.27/day) | $77 | "For a quick check" | 30 solves, 30 "Explain again"; no Practice, history 7 days |
+| Pro ★ Most popular | $11.99 ($0.40/day) | $115 | "For every homework night" | 150 solves, 150 "Explain again", 100 practice, history by subject forever |
+| Plus | $19.99 ($0.67/day) | $192 | "For finals season" | 500 solves, 500 "Explain again", 400 practice, priority support |
+Free (no plan): 3 solves/day per device & IP without account (teaser only; steps 2..n locked).
+
+## AI
+`lib/ai.ts` → Gemini `gemini-3.8-flash` (newest Flash available to the key, tested Dec 2026), low thinking for speed.
+Key in `.env.local` (`GEMINI_API_KEY`), never committed.
 
 ## Kwop API (server only, `KWOP_API` env var)
 GET / → plans; POST /checkout; POST /confirm; GET /plan?email=; POST /cancel; POST /event; POST /connect.
