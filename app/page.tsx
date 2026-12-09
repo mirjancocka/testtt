@@ -5,6 +5,8 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { TryFlow } from "@/components/funnel/TryFlow";
 import { LazyVsl } from "@/components/landing/LazyVsl";
 import { Features, FinalCta, Footer, HowItWorks, Problem, Questions, StickyMobileCta, TopBar, WhatChanges } from "@/components/landing/Sections";
+import { JsonLd, appJsonLd, faqJsonLd } from "@/lib/seo";
+import { QA } from "@/lib/faq";
 
 export const revalidate = 300;
 
@@ -24,6 +26,7 @@ export default async function Home() {
   return (
     <>
       <Script src="https://kwop.io/flow.js" data-site="s_4e9e2409f9" strategy="lazyOnload" />
+      <JsonLd data={[appJsonLd(), faqJsonLd(QA)]} />
       <TopBar />
       <main>
         <section className="relative overflow-hidden px-5 pb-16 pt-[110px] sm:pb-24 sm:pt-[150px]">
@@ -36,7 +39,7 @@ export default async function Home() {
               <span className="hl whitespace-nowrap">in 10 minutes.</span>
             </h1>
             <p className="mx-auto mt-5 max-w-[540px] text-[17px] leading-relaxed text-ink-2 sm:text-[19px]">
-              Snap the exercise. Get the answer and <b>every step</b> explained in <b>plain words</b>, so you get it for the test.
+              Snap your math, chemistry or physics exercise. Get the answer and <b>every step</b> explained in <b>plain words</b>, so you get it for the test.
             </p>
           </div>
           <div id="try" className="relative mx-auto mt-9 max-w-[720px] scroll-mt-28">

@@ -85,6 +85,13 @@ test("public pages render without errors", async ({ page }) => {
     await page.goto(p);
     await expect(page.locator("body")).toBeVisible();
   }
+  // SEO subject pages: real worked examples in the HTML, FAQ answers readable
+  for (const p of ["/chemistry", "/physics"]) {
+    await page.goto(p);
+    await expect(page.locator("h1")).toContainText("solver");
+    await expect(page.getByTestId("worked-example")).toHaveCount(3);
+    await expect(page.getByTestId("dropzone")).toBeVisible();
+  }
   await page.goto("/login");
   await page.getByTestId("email").fill("nobody@snapsolve-test.dev");
   await page.getByTestId("password").fill("wrong-password-1");

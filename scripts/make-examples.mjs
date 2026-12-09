@@ -4,10 +4,16 @@ const ex = [
   ["algebra", "Algebra 2 · HW 4.3", "#7", "Solve for x:", "2x² − 5x − 3 = 0"],
   ["chemistry", "Chemistry · Unit 5", "#3", "Balance the equation:", "C₃H₈ + O₂ → CO₂ + H₂O"],
   ["physics", "Physics · Kinematics", "#12", "A car starts from rest and speeds up at 3 m/s² for 8 s.", "How far does it travel?"],
+  // subject pages (/chemistry, /physics)
+  ["subjects/stoichiometry", "Chemistry · Unit 6", "#5", "4.0 g of H₂ reacts with excess O₂.", "How many grams of H₂O form?"],
+  ["subjects/molarity", "Chemistry · Solutions", "#9", "29.2 g of NaCl is dissolved to make 500 mL.", "What is the molarity?"],
+  ["subjects/newton", "Physics · Forces", "#4", "A 10 kg box is pushed with 50 N. Friction is 20 N.", "Find its acceleration."],
+  ["subjects/projectile", "Physics · Projectiles", "#8", "A ball is thrown horizontally at 12 m/s off a 20 m cliff.", "How far from the base does it land?"],
 ];
+const only = process.argv[2]; // e.g. "subjects/" to render only those
 const b = await chromium.launch({ executablePath: process.env.PW_CHROME || "/opt/pw-browsers/chromium" });
 const p = await b.newPage({ viewport: { width: 900, height: 620 }, deviceScaleFactor: 1 });
-for (const [id, head, num, q1, q2] of ex) {
+for (const [id, head, num, q1, q2] of ex.filter((e) => !only || e[0].startsWith(only))) {
   await p.setContent(`<html><head><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
   <style>body{margin:0;background:#cfc8b8}
   .pg{position:absolute;inset:26px 34px;transform:rotate(-1.4deg);background:#fdfcf7;

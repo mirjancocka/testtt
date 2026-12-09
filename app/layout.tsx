@@ -10,8 +10,10 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Snapsolve: snap your homework, get every step", template: "%s · Snapsolve" },
-  description: "One photo of the exercise: the answer and every step explained in plain words, so you understand it for the test.",
+  title: { default: "Snapsolve: AI Homework Helper & Photo Math Solver with Steps", template: "%s · Snapsolve" },
+  description: "Snap your homework: Snapsolve's AI homework helper solves math, chemistry and physics from a photo, with every step explained in plain words.",
+  alternates: { canonical: "/" },
+  keywords: ["ai homework helper", "photo math solver", "math solver with steps", "homework scanner", "chemistry solver", "physics solver"],
   applicationName: "Snapsolve",
   appleWebApp: { capable: true, title: "Snapsolve", statusBarStyle: "default" },
   openGraph: { type: "website", siteName: "Snapsolve" },

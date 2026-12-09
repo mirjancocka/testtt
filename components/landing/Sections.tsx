@@ -7,6 +7,7 @@ import { Logo } from "@/components/ui/Logo";
 import { MainButton } from "@/components/ui/MainButton";
 import { CountUp, Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+import { QA } from "@/lib/faq";
 
 export const CTA = "Solve my homework";
 
@@ -28,9 +29,9 @@ export function TopBar() {
       >
         <Logo />
         <div className="hidden items-center gap-7 text-[14.5px] font-medium text-ink-2 md:flex">
-          <a href="#how" className="hover:text-ink">How it works</a>
-          <a href="#features" className="hover:text-ink">Features</a>
-          <a href="#questions" className="hover:text-ink">Questions</a>
+          <Link href="/#how" className="hover:text-ink">How it works</Link>
+          <Link href="/#features" className="hover:text-ink">Features</Link>
+          <Link href="/#questions" className="hover:text-ink">Questions</Link>
         </div>
         <div className="flex items-center gap-1.5">
           <Link href="/login" className="h-10 rounded-full px-3.5 text-[14.5px] font-semibold leading-10 text-ink-2 hover:text-ink" data-testid="nav-login">
@@ -316,14 +317,7 @@ function Compare() {
   );
 }
 
-const QA = [
-  { q: "Is this cheating?", a: "Not the way you use it. Snapsolve shows the method step by step so you can do the next one alone, and Practice gives you a similar exercise to prove it. Check your school's rules for graded work." },
-  { q: "What subjects does it handle?", a: "Math from pre-algebra to calculus and statistics, plus chemistry, physics and biology problems. It reads printed and handwritten exercises." },
-  { q: "What if my photo is blurry?", a: "Snapsolve tells you kindly what to retake (light, focus, framing) and the try doesn't count against your free solves." },
-  { q: "Where do my photos go?", a: "They're stored privately in our database (Supabase) and only you can see them. Delete any exercise, or your whole account, in two taps." },
-  { q: "Is it always right?", a: "It double-checks its work and gives you a way to check the answer yourself, but like any tutor it can make mistakes. If something looks off, tap Explain again." },
-  { q: "How much does it cost?", a: "You try it free first. The plans show up once your first solution is ready." },
-];
+export { QA };
 
 export function Questions() {
   const [open, setOpen] = useState<number | null>(0);
@@ -378,8 +372,10 @@ export function Footer() {
         </div>
         <div className="space-y-2 text-[14.5px]">
           <p className="label">Product</p>
-          <a href="#how" className="block text-ink-2 hover:text-ink">How it works</a>
-          <a href="#questions" className="block text-ink-2 hover:text-ink">Questions</a>
+          <Link href="/#how" className="block text-ink-2 hover:text-ink">How it works</Link>
+          <Link href="/#questions" className="block text-ink-2 hover:text-ink">Questions</Link>
+          <Link href="/chemistry" className="block text-ink-2 hover:text-ink">Chemistry solver</Link>
+          <Link href="/physics" className="block text-ink-2 hover:text-ink">Physics solver</Link>
           <Link href="/login" className="block text-ink-2 hover:text-ink">Log in</Link>
         </div>
         <div className="space-y-2 text-[14.5px]">
