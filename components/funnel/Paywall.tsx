@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check, ChevronDown, CreditCard, Loader2, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -202,9 +202,9 @@ export function Paywall({
             </button>
             <AnimatePresence>
               {open === i && (
-                <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden px-5 pb-4 text-[14.5px] text-ink-2">
+                <m.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden px-5 pb-4 text-[14.5px] text-ink-2">
                   {f.a}
-                </motion.p>
+                </m.p>
               )}
             </AnimatePresence>
           </div>
@@ -227,7 +227,7 @@ export function Paywall({
 
       <AnimatePresence>
         {!btnVisible && (
-          <motion.div
+          <m.div
             initial={{ y: 80, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 80, opacity: 0 }}
@@ -236,7 +236,7 @@ export function Paywall({
             <div className="rounded-full bg-paper/80 p-1 backdrop-blur">
               {continueBtn()}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

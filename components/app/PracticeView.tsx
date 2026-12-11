@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check, Eye, Lightbulb, Target } from "lucide-react";
 import { useState } from "react";
 import { MathBlock, MathText } from "@/components/ui/MathText";
@@ -33,12 +33,12 @@ export function PracticeView({ p }: { p: PracticeProblem }) {
       </div>
       <AnimatePresence>
         {hint && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} className="mt-3 overflow-hidden rounded-xl bg-hl/30 px-4 py-3 text-[15px]">
+          <m.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} className="mt-3 overflow-hidden rounded-xl bg-hl/30 px-4 py-3 text-[15px]">
             <MathText text={p.hint} />
-          </motion.div>
+          </m.div>
         )}
         {show && (
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-5">
+          <m.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-5">
             <p className="label">[ Answer ]</p>
             <p className="mt-1 text-[20px] font-bold">
               <span className="hl">
@@ -61,7 +61,7 @@ export function PracticeView({ p }: { p: PracticeProblem }) {
             <p className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-ok">
               <Check className="h-4 w-4" /> Saved in Practice
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

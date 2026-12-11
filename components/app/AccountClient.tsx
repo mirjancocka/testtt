@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check, ExternalLink, Globe, Loader2, LogOut, Moon, Sun, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -202,7 +202,7 @@ export function AccountClient({ email, plan, status, until, answers: a0, usage }
           </div>
         </div>
       </Sheet>
-      <AnimatePresence>{busy && <motion.span className="sr-only">Working…</motion.span>}</AnimatePresence>
+      <AnimatePresence>{busy && <m.span className="sr-only">Working…</m.span>}</AnimatePresence>
     </div>
   );
 }

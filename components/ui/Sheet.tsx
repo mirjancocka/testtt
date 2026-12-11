@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -53,7 +53,7 @@ export function Sheet({ open, onClose, children, mode = "bottom", width = 480, l
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0" style={{ zIndex: z }} role="dialog" aria-modal="true" aria-label={label} data-testid={testId}>
-          <motion.div
+          <m.div
             className="absolute inset-0 bg-[#0b0b0f]/55 backdrop-blur-[3px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -61,7 +61,7 @@ export function Sheet({ open, onClose, children, mode = "bottom", width = 480, l
             transition={{ duration: reduce ? 0 : 0.22 }}
             onClick={onClose}
           />
-          <motion.div
+          <m.div
             className={cn(
               "absolute flex flex-col overflow-hidden bg-paper text-ink shadow-[0_30px_80px_-20px_rgba(0,0,0,.45)]",
               phone
@@ -104,7 +104,7 @@ export function Sheet({ open, onClose, children, mode = "bottom", width = 480, l
             <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
               {children}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

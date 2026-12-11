@@ -1,5 +1,5 @@
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { BookOpenCheck, Lightbulb, Lock, RotateCcw, Share2, Sparkles, Target, Trash2, Wand2 } from "lucide-react";
 import { MathBlock, MathText } from "@/components/ui/MathText";
 import { cn, subjectColor } from "@/lib/utils";
@@ -8,7 +8,7 @@ import type { Answers, SolveView, Step } from "./types";
 function StepItem({ s, i, delay = 0 }: { s: Step; i: number; delay?: number }) {
   const reduce = useReducedMotion();
   return (
-    <motion.li
+    <m.li
       initial={reduce ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay, ease: [0.22, 0.8, 0.24, 1] }}
@@ -21,7 +21,7 @@ function StepItem({ s, i, delay = 0 }: { s: Step; i: number; delay?: number }) {
       </p>
       <MathText as="p" text={s.explanation} className="mt-1 text-[15.5px] leading-relaxed text-ink-2" />
       {s.math ? <MathBlock tex={s.math} className="mt-2 rounded-xl bg-paper-2 px-4 py-2.5 text-[15px]" /> : null}
-    </motion.li>
+    </m.li>
   );
 }
 
@@ -109,11 +109,11 @@ export function SolutionView({
         >
           <p className="label">[ Final answer ]</p>
           {view.unlocked ? (
-            <motion.div key={unblurKey} initial={{ filter: "blur(8px)", opacity: 0.4 }} animate={{ filter: "blur(0px)", opacity: 1 }} transition={{ duration: 0.8 }}>
+            <m.div key={unblurKey} initial={{ filter: "blur(8px)", opacity: 0.4 }} animate={{ filter: "blur(0px)", opacity: 1 }} transition={{ duration: 0.8 }}>
               <span className="hl mt-2 inline-block text-[22px] font-bold sm:text-[24px]">
                 <MathText text={view.answer?.includes("$") ? view.answer : `$${view.answer}$`} />
               </span>
-            </motion.div>
+            </m.div>
           ) : (
             <div className="mt-2 flex items-center gap-3">
               <span className="blur-lock whitespace-nowrap text-[22px] font-bold" aria-hidden>

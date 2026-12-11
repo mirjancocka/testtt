@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { BookOpen, Camera, Check, ChevronDown, Clock, DollarSign, FolderOpen, ListChecks, Moon, Target, Wand2, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -125,12 +125,12 @@ export function HowItWorks() {
             {(k) => (
               <div key={k} className="space-y-2.5 px-4 pt-6">
                 {["Reading your exercise", "Picking the method", "Working it out", "Checking the answer"].map((s, i) => (
-                  <motion.div key={s} initial={{ opacity: 0.3 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.7 }} className="flex items-center gap-2 text-[12px]">
-                    <motion.span initial={{ backgroundColor: "rgba(17,17,17,0)" }} animate={{ backgroundColor: "rgba(17,17,17,1)" }} transition={{ delay: 0.5 + i * 0.7 }} className="grid h-4 w-4 place-items-center rounded text-white ring-1 ring-ink/30">
+                  <m.div key={s} initial={{ opacity: 0.3 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.7 }} className="flex items-center gap-2 text-[12px]">
+                    <m.span initial={{ backgroundColor: "rgba(17,17,17,0)" }} animate={{ backgroundColor: "rgba(17,17,17,1)" }} transition={{ delay: 0.5 + i * 0.7 }} className="grid h-4 w-4 place-items-center rounded text-white ring-1 ring-ink/30">
                       <Check className="h-3 w-3" />
-                    </motion.span>
+                    </m.span>
                     {s}
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             )}
@@ -184,10 +184,10 @@ export function Features() {
       v: (k: number) => (
         <div key={k} className="space-y-2">
           {["Factor out the 2", "Use the zero rule", "Solve both parts"].map((s, i) => (
-            <motion.div key={s} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.5 }} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-[13px] font-semibold ring-1 ring-rule">
+            <m.div key={s} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.5 }} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-[13px] font-semibold ring-1 ring-rule">
               <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-[10px] text-paper">{i + 1}</span>
               {s}
-            </motion.div>
+            </m.div>
           ))}
         </div>
       ),
@@ -199,9 +199,9 @@ export function Features() {
       v: (k: number) => (
         <div key={k} className="space-y-2">
           <div className="rounded-lg bg-card px-3 py-2 text-[12.5px] text-muted ring-1 ring-rule">Apply the distributive property to expand…</div>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1 }} className="rounded-lg bg-indigo-soft px-3 py-2 text-[12.5px] font-medium text-ink">
+          <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1 }} className="rounded-lg bg-indigo-soft px-3 py-2 text-[12.5px] font-medium text-ink">
             Multiply the number outside by <b>each</b> thing inside the parentheses. Like handing out snacks: everyone gets one.
-          </motion.div>
+          </m.div>
         </div>
       ),
     },
@@ -213,9 +213,9 @@ export function Features() {
         <div key={k} className="rounded-lg bg-card p-3 ring-1 ring-rule">
           <p className="text-[12px] text-muted">Your turn</p>
           <p className="font-hand text-[18px] font-bold">5x − 7 = 18</p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="mt-1 flex items-center gap-2 font-hand text-[17px]">
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="mt-1 flex items-center gap-2 font-hand text-[17px]">
             x = 5 <span className="grid h-5 w-5 place-items-center rounded-full bg-ok text-white"><Check className="h-3 w-3" /></span>
-          </motion.div>
+          </m.div>
         </div>
       ),
     },
@@ -230,11 +230,11 @@ export function Features() {
             ["Chemistry", "#16a34a", "Balance C₃H₈ combustion"],
             ["Physics", "#ea580c", "Distance from rest"],
           ].map(([s, c, t], i) => (
-            <motion.div key={s} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.3 }} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-[12.5px] ring-1 ring-rule">
+            <m.div key={s} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.3 }} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-[12.5px] ring-1 ring-rule">
               <span className="h-2 w-2 rounded-full" style={{ background: c }} />
               <span className="font-semibold">{t}</span>
               <span className="ml-auto text-muted">{s}</span>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       ),
@@ -333,9 +333,9 @@ export function Questions() {
             </button>
             <AnimatePresence initial={false}>
               {open === i && (
-                <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden px-5 pb-5 text-[15.5px] leading-relaxed text-muted sm:px-7">
+                <m.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden px-5 pb-5 text-[15.5px] leading-relaxed text-muted sm:px-7">
                   {x.a}
-                </motion.p>
+                </m.p>
               )}
             </AnimatePresence>
           </div>
@@ -412,11 +412,11 @@ export function StickyMobileCta() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div initial={{ y: 100 }} animate={{ y: 0 }} exit={{ y: 100 }} className="fixed inset-x-0 bottom-0 z-30 p-3 sm:hidden" style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
+        <m.div initial={{ y: 100 }} animate={{ y: 0 }} exit={{ y: 100 }} className="fixed inset-x-0 bottom-0 z-30 p-3 sm:hidden" style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
           <MainButton href="#try" size="md" className="w-full">
             {CTA}
           </MainButton>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

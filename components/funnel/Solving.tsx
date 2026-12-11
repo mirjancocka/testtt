@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Check, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -72,7 +72,7 @@ export function Solving({ image, done, onFinished }: { image: string | null; don
           <div className="absolute inset-0 bg-indigo/[0.06]" />
           {!ready && <div className="scan-line" />}
           {DOTS.map(([x, y], i) => (
-            <motion.span
+            <m.span
               key={i}
               className="absolute h-2.5 w-2.5 rounded-full bg-indigo shadow-[0_0_0_4px_rgba(79,70,229,.2)]"
               style={{ left: `${x}%`, top: `${y}%` }}
@@ -86,20 +86,20 @@ export function Solving({ image, done, onFinished }: { image: string | null; don
           ))}
           <AnimatePresence>
             {ready && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="absolute inset-0 grid place-items-center bg-ink/35 backdrop-blur-[2px]"
               >
-                <motion.span
+                <m.span
                   initial={{ scale: 0.4, rotate: -20 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 420, damping: 16 }}
                   className="grid h-16 w-16 place-items-center rounded-full bg-hl text-ink shadow-xl"
                 >
                   <Check className="h-8 w-8" strokeWidth={3} />
-                </motion.span>
-              </motion.div>
+                </m.span>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -118,13 +118,13 @@ export function Solving({ image, done, onFinished }: { image: string | null; don
             <div className="min-w-0">
               <AnimatePresence mode="wait">
                 {ready ? (
-                  <motion.p key="r" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[20px] font-bold tracking-[-0.02em]">
+                  <m.p key="r" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[20px] font-bold tracking-[-0.02em]">
                     Your solution is ready.
-                  </motion.p>
+                  </m.p>
                 ) : (
-                  <motion.p key="w" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[20px] font-bold tracking-[-0.02em]">
+                  <m.p key="w" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[20px] font-bold tracking-[-0.02em]">
                     Solving your exercise…
-                  </motion.p>
+                  </m.p>
                 )}
               </AnimatePresence>
               <p className="text-[14px] text-muted">Usually about 10 seconds</p>

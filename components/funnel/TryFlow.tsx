@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Lock, RotateCcw } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -323,7 +323,7 @@ export function TryFlow({
     <div ref={top} className="scroll-mt-28">
       <AnimatePresence mode="wait">
         {phase === "idle" && (
-          <motion.div key="idle" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+          <m.div key="idle" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
             {error && (
               <div className="mb-4 rounded-2xl border border-rule bg-card p-4 text-center" data-testid="solve-error">
                 <p className="text-[15px] font-semibold">{error.text}</p>
@@ -341,15 +341,15 @@ export function TryFlow({
               </div>
             )}
             <Uploader onFile={onFile} onExample={onExample} compact={variant === "app"} />
-          </motion.div>
+          </m.div>
         )}
         {phase === "solving" && (
-          <motion.div key="solving" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-[22px] border border-rule bg-card p-4 sm:p-6">
+          <m.div key="solving" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-[22px] border border-rule bg-card p-4 sm:p-6">
             <Solving image={image} done={solved} onFinished={finished} />
-          </motion.div>
+          </m.div>
         )}
         {phase === "result" && view && (
-          <motion.div key={`r-${view.id}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+          <m.div key={`r-${view.id}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
             <SolutionView
               view={view}
               answers={answers}
@@ -365,16 +365,16 @@ export function TryFlow({
               unblurKey={unblur}
             />
             {practice && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-4">
+              <m.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-4">
                 <PracticeView p={practice.problem} />
-              </motion.div>
+              </m.div>
             )}
             <div className="mt-4 flex justify-center">
               <button onClick={() => setPhase("idle")} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-muted transition hover:text-ink" data-testid="new-photo">
                 <RotateCcw className="h-4 w-4" /> Solve another exercise
               </button>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -472,9 +472,9 @@ export function TryFlow({
 
       <AnimatePresence>
         {toast && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} className="fixed bottom-24 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-ink px-4 py-2.5 text-[14px] font-semibold text-paper shadow-lg sm:bottom-8">
+          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} className="fixed bottom-24 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-ink px-4 py-2.5 text-[14px] font-semibold text-paper shadow-lg sm:bottom-8">
             {toast}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -64,7 +64,7 @@ export function Quiz({
   return (
     <div className="mx-auto w-full max-w-[460px]" data-testid="quiz">
       <div className="h-1 w-full overflow-hidden rounded-full bg-rule">
-        <motion.div className="h-full bg-indigo" animate={{ width: `${((i + (picked ? 1 : 0)) / questions.length) * 100}%` }} transition={{ duration: 0.4 }} />
+        <m.div className="h-full bg-indigo" animate={{ width: `${((i + (picked ? 1 : 0)) / questions.length) * 100}%` }} transition={{ duration: 0.4 }} />
       </div>
       <div className="mt-3 flex h-6 items-center justify-between text-[13px] text-muted">
         {i > 0 ? (
@@ -79,7 +79,7 @@ export function Quiz({
         </span>
       </div>
       <AnimatePresence mode="wait">
-        <motion.div key={q.key} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.25 }}>
+        <m.div key={q.key} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.25 }}>
           <h2 className={cn("mt-5 min-h-[64px] text-[26px] font-bold leading-tight tracking-[-0.03em]", !typedDone && "caret")}>{typed}</h2>
           <ul className="mt-5 divide-y divide-rule overflow-hidden rounded-[18px] border border-rule bg-card">
             {q.options.map((o) => {
@@ -94,9 +94,9 @@ export function Quiz({
                   </button>
                   <AnimatePresence>
                     {on && !q.multi && (
-                      <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden bg-indigo-soft px-4 pb-4 pl-[52px] text-[14.5px] text-ink-2">
+                      <m.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden bg-indigo-soft px-4 pb-4 pl-[52px] text-[14.5px] text-ink-2">
                         {o.line}
-                      </motion.p>
+                      </m.p>
                     )}
                   </AnimatePresence>
                 </li>
@@ -114,7 +114,7 @@ export function Quiz({
               Continue <ArrowRight className="h-4 w-4" />
             </button>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

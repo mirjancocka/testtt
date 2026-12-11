@@ -82,3 +82,43 @@ zero console errors, fix, 3 passes, commit. E2E: `tests/e2e.spec.ts`.
 - Supabase site_url + redirect allow list point to it; Kwop connected (`POST /connect` ok, https://kwop.io/fitcv-33/app → app).
 - Security pass done: RLS probed with two users, no secrets in live JS, every API route rejects anon/bad input, paid routes 402 for free.
 - Coming soon: Google sign-in (needs the owner's Google OAuth Client ID + secret, then `NEXT_PUBLIC_GOOGLE_ENABLED=1`).
+
+## Kwop rules (premium build, Dec 2026: these replace older rules on the same topics)
+Why: each rule made money for Kwop's own SaaS. Follow them literally; HOW they look is Snapsolve's own.
+1. Landing sells the RESULT ("your solution"), never the price: no plans, prices or "Pricing" link on public pages.
+2. One action everywhere: "Solve my homework" → straight into the hero's drop zone (#try).
+3. Value before any price or form: the hero IS the product (try first, ≤3 taps, no account).
+3b. Make it theirs: right after sign-up 2 one-tap questions ("To make it yours: …" grade, need); the rest after paying; answers change the explanations and the paywall quotes one ("For your Algebra 2 test: …").
+4. Sign-up in one tap at the moment they want to keep/unlock: Google first (hidden until it works, never broken), email+password, no confirmation, no card; the anonymous try is attached at sign-up (/api/claim). Anonymous tries capped server-side (3/day per device and IP).
+5. Aha = watching THEIR solve being made: 5 named steps, % to 99, real Gemini call ≥3 s, hold at 99 %, retry once, then "Try again".
+6. Paywall at the peak, over their own solution: photo + subject + step 1 clear, answer and steps 2..n blurred (never sent), button "Show me every step".
+7. Prices per day big ("$0.40 / day"), month small; per_day comes from KWOP_API.
+8. Checkout inside the page: Whop embed in a sheet over the paywall (POST KWOP_API/checkout → embed/ref/fallback_url; 2 s / 15 s fallbacks; ✕ destroys it). 409 payments_off → "Payments open in a moment. Your solution is saved."
+9. Three plans that climb (quotas in Step 0c); a finished quota or a locked part shows the NEXT plan only (upgrade sheet), upgrade → KWOP_API/cancel with except_ref.
+10. Phones first (390 px), then desktop.
+11. Everything real: real accounts, engine, checkout. No placeholder, no dead button, no "coming soon" in the funnel.
+12. No dead ends; returning visitors land where they stopped (logged-in "/" → /solve).
+13. Honest: no fake reviews/counts/logos/countdowns; the hero count shows only a real DB count (≥500 solves).
+Premium: motion VSL (7 scenes, 56 s, HTML/CSS, muted autoplay, replay; VSL.md voice-over; public/vsl.mp4 replaces it), how-it-works phone frames, feature loops, comparison table, FAQ, sticky phone CTA, scroll reveals (14 px, 0.5 s, cubic-bezier(.22,.8,.24,1), 60 ms stagger), count-ups (1.3 s), unlock film (3 scenes, skippable), share image per solution (next/og, /p/[id]), dark mode in the app, Lighthouse 95+ on "/".
+Kit: floating top bar (radius 24, ≤980 px, blur), main pill 60–68 px with breathing glow (3.6 s) and nudging arrow (2.6 s), press 95.5 %; mono [ BRACKET ] labels; titles −0.04em / 1.02 with grey-gradient second line; light paper sections alternating with dark #0B0B0F ones (our "calm focus" direction replaces the kit's black hero: paper hero with dot grid + indigo glow); footer giant faded wordmark (13 %).
+Kwop: flow.js only on public pages (landing, sign-up, log-in), "visit analytics by Kwop" in /privacy; `k` → cookie kwop_k → profiles.kwop_k → sent on every checkout; events signup / onboarding_done / aha / paywall_view / feature_used via `track()`.
+
+## Premium audit (Dec 11, 2026): gaps checklist
+- [x] No prices/Pricing link on the landing page or subject pages
+- [x] One action "Solve my homework" everywhere, leads to #try
+- [x] Try-first hero with real engine + examples; teaser in place
+- [x] Solving screen: 5 steps, % to 99, scan over their photo, retry once
+- [x] Locked solution: step 1 clear, rest blurred and never sent to the browser
+- [x] Sign-up sheet "Save your solution", email+password, no confirmation; anonymous solve claimed
+- [ ] Google sign-in: waiting for the owner's OAuth Client ID + secret (button hidden until then)
+- [x] 2 quiz questions after sign-up, rest after paying; paywall quotes the answer
+- [x] Paywall: per-day prices, Monthly/Yearly −20 %, Most popular = Pro, FAQ, "Pick up where you left off", sticky bar after ✕
+- [x] Whop checkout embedded in a sheet, fallbacks, payments_off message
+- [x] Unlock film + unblur; /dashboard?paid=1&ref= confirm path
+- [x] Quotas server-side, upgrade sheet shows next plan only, except_ref cancel
+- [x] Billing: plan, renewal, change plan, cancel in 2 taps
+- [x] Motion VSL + VSL.md; how-it-works frames; feature loops; comparison; FAQ; sticky CTA; footer wordmark
+- [x] Share image + Share button per solution
+- [x] prefers-reduced-motion respected (CSS + useReducedMotion)
+- [~] Lighthouse mobile 95+ on "/": was 91 live. Fixed: animation engine lazy-loaded (LazyMotion `m`), count-up without the engine, title font `display: optional`
+- [x] SEO: own title/description/canonical per public page, private screens noindex, sitemap generated from routes, IndexNow on each production build
