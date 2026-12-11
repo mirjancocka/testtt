@@ -53,15 +53,16 @@ test("new visitor: landing → solve → locked → sign-up → paywall → chec
   await page.getByTestId("checkout-sheet").getByTestId("sheet-close").click();
   await expect(page.getByTestId("paywall")).toBeVisible();
   await page.getByTestId("paywall-sheet").getByTestId("sheet-close").click();
-  await expect(page.getByTestId("solution")).toBeVisible();
+  await expect(page.getByTestId("solution").filter({ visible: true })).toBeVisible();
 
   // the app: the locked solution waits for them
   await page.goto("/solve");
-  await expect(page.getByTestId("solution")).toBeVisible();
+  // While a page streams in, React briefly keeps a hidden copy of it: only the visible one counts.
+  await expect(page.getByTestId("solution").filter({ visible: true })).toBeVisible();
   await shot("solve");
   for (const p of ["/history", "/practice", "/subjects"]) {
     await page.goto(p);
-    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("h1").filter({ visible: true })).toBeVisible();
     await shot(p.slice(1));
   }
   await page.goto("/history");
