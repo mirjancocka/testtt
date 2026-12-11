@@ -3,7 +3,23 @@ import { createServerClient } from "@supabase/ssr";
 
 const MONTH = 60 * 60 * 24 * 30;
 
+// One canonical address for search engines: on production, any other host (the per-deployment
+// *.vercel.app URLs) answers with a permanent 301 to the site address. http → https is done by Vercel.
+const SITE_HOST = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL || "").host;
+  } catch {
+    return "";
+  }
+})();
+
 export async function proxy(req: NextRequest) {
+  const host = req.headers.get("host") || "";
+  if (process.env.VERCEL_ENV === "production" && SITE_HOST && host && host !== SITE_HOST) {
+    const to = new URL(req.nextUrl.pathname + req.nextUrl.search, `https://${SITE_HOST}`);
+    return NextResponse.redirect(to, 301);
+  }
+
   let res = NextResponse.next({ request: req });
 
   // Keep the Supabase session fresh.

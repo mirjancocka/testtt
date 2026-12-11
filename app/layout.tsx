@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "Snapsolve: AI Homework Helper & Photo Math Solver with Steps", template: "%s · Snapsolve" },
   description: "Snap your homework: Snapsolve's AI homework helper solves math, chemistry and physics from a photo, with every step explained in plain words.",
-  alternates: { canonical: "/" },
   keywords: ["ai homework helper", "photo math solver", "math solver with steps", "homework scanner", "chemistry solver", "physics solver"],
   applicationName: "Snapsolve",
   appleWebApp: { capable: true, title: "Snapsolve", statusBarStyle: "default" },

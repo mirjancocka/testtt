@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Legal } from "@/components/ui/Legal";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "What Snapsolve keeps, why, and how to delete it: your email, your homework photos and your solutions stay private.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function Privacy() {
   return (

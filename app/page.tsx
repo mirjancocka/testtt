@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Script from "next/script";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -9,6 +10,8 @@ import { JsonLd, appJsonLd, faqJsonLd } from "@/lib/seo";
 import { QA } from "@/lib/faq";
 
 export const revalidate = 300;
+
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
 async function solvedCount() {
   try {

@@ -10,8 +10,10 @@ import { subjectColor } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const s = await getShared((await params).id);
-  if (!s) return { title: "Solution" };
-  return { title: plain(s.title), description: `${s.subject}: ${plain(s.topic)}. ${s.stepCount} steps, explained in plain words by Snapsolve.` };
+  // Shared solutions are students' own homework: viewable by link, kept out of search results.
+  const robots = { index: false, follow: true };
+  if (!s) return { title: "Solution", robots };
+  return { title: plain(s.title), description: `${s.subject}: ${plain(s.topic)}. ${s.stepCount} steps, explained in plain words by Snapsolve.`, robots };
 }
 
 export default async function SharedPage({ params }: { params: Promise<{ id: string }> }) {

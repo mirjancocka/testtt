@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Legal } from "@/components/ui/Legal";
 
-export const metadata: Metadata = { title: "Terms" };
+export const metadata: Metadata = {
+  title: "Terms of Use",
+  description: "The terms for using Snapsolve, the AI homework helper: fair use, subscriptions, cancelling and refunds.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function Terms() {
   return (

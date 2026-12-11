@@ -1,14 +1,20 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/seo";
+import { publicRoutes } from "@/lib/public-routes";
+
+// Built from the app/ folder at build time (see lib/public-routes.ts).
+export const dynamic = "force-static";
+
+const LOW = new Set(["/terms", "/privacy"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return [
-    { url: `${SITE}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE}/chemistry`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE}/physics`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE}/signup`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${SITE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
-  ];
+  return publicRoutes()
+    .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)))
+    .map((r) => ({
+      url: r === "/" ? `${SITE}/` : `${SITE}${r}`,
+      lastModified: now,
+      changeFrequency: r === "/" ? "weekly" : LOW.has(r) ? "yearly" : "monthly",
+      priority: r === "/" ? 1 : LOW.has(r) ? 0.3 : 0.8,
+    }));
 }
