@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/seo";
-import { publicRoutes } from "@/lib/public-routes";
+import { publicRoutes } from "@/lib/public-routes.mjs";
 
-// Built from the app/ folder at build time (see lib/public-routes.ts).
+// Built from the app/ folder at build time (see lib/public-routes.mjs).
 export const dynamic = "force-static";
 
 const LOW = new Set(["/terms", "/privacy"]);
