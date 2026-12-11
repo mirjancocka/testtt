@@ -70,6 +70,7 @@ export function AccountClient({ email, plan, status, until, answers: a0, usage }
       try {
         localStorage.clear();
       } catch {}
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload on purpose: fresh session cookies
       window.location.href = "/";
     } else {
       setBusy(false);
@@ -78,6 +79,7 @@ export function AccountClient({ email, plan, status, until, answers: a0, usage }
   }
   async function signOut() {
     await supabaseBrowser().auth.signOut();
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload on purpose: fresh session cookies
     window.location.href = "/";
   }
 

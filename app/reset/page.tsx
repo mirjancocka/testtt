@@ -17,6 +17,7 @@ export default function Reset() {
       setBusy(false);
       return setErr("That link expired. Ask for a new one from the log-in page.");
     }
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload on purpose: fresh session cookies
     window.location.href = "/solve";
   }
   return (

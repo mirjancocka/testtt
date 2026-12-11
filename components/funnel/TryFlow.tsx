@@ -18,7 +18,7 @@ const Paywall = dynamic(() => import("./Paywall").then((m) => m.Paywall));
 const Quiz = dynamic(() => import("./Quiz").then((m) => m.Quiz));
 const UnlockFilm = dynamic(() => import("./UnlockFilm").then((m) => m.UnlockFilm));
 
-import { checkoutInBrowser, haptic, isNative, nativePhoto, onResume } from "@/lib/native";
+import { checkoutInBrowser, haptic, isNative, onResume } from "@/lib/native";
 import { shortName, tierOfName, type Answers, type KwopPlan, type SolveView, type Tier, type Viewer } from "./types";
 
 type Overlay = null | "signup" | "quiz" | "paywall" | "checkout" | "upgrade";

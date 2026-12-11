@@ -120,5 +120,5 @@ Kwop: flow.js only on public pages (landing, sign-up, log-in), "visit analytics 
 - [x] Motion VSL + VSL.md; how-it-works frames; feature loops; comparison; FAQ; sticky CTA; footer wordmark
 - [x] Share image + Share button per solution
 - [x] prefers-reduced-motion respected (CSS + useReducedMotion)
-- [~] Lighthouse mobile 95+ on "/": was 91 live. Fixed: animation engine lazy-loaded (LazyMotion `m`), count-up without the engine, title font `display: optional`
+- [~] Lighthouse mobile 95+ on "/": was 91 live, now 93–97 live (LCP 2.0 s); what is left is Kwop flow.js + hydration. Fixed: animation engine lazy-loaded (LazyMotion `m`), count-up without the engine, title font `display: optional`
 - [x] SEO: own title/description/canonical per public page, private screens noindex, sitemap generated from routes, IndexNow on each production build
