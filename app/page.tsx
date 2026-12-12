@@ -56,7 +56,7 @@ export default async function Home() {
 
         <section className="on-night bg-night px-4 py-16 sm:py-24">
           <div className="mx-auto max-w-[1040px]">
-            <p className="label text-center !text-white/50">[ Watch: 60 seconds ]</p>
+            <p className="label text-center !text-white/50">[ Watch: 30 seconds ]</p>
             <h2 className="display mx-auto mt-4 max-w-[680px] text-center text-[34px] text-white sm:text-[48px]">
               From stuck <span className="fade-line">to done.</span>
             </h2>
