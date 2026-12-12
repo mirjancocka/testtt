@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const [, , sel, w = "1440", h = "900", out = "shots/sec.png"] = process.argv;
+const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const p = await b.newPage({ viewport: { width: +w, height: +h } });
+const errs = []; p.on("pageerror", e => errs.push(String(e))); p.on("console", m => m.type()==="error" && errs.push(m.text()));
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+await p.locator(sel).first().scrollIntoViewIfNeeded();
+await p.waitForTimeout(2500);
+await p.screenshot({ path: out });
+console.log(errs.join("\n") || "no errors");
+await b.close();
