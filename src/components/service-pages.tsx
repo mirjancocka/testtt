@@ -130,7 +130,7 @@ export function ServiceHub({ s }: { s: Service }) {
 
       <OtherServices current={s} />
 
-      <CtaBand title="Stellen Sie Ihr Catering zusammen." text="Im Catering-Konfigurator wählen Sie Anlass, Speisen, Getränke und Service – wir melden uns mit einem unverbindlichen Angebot." />
+      <CtaBand title="Stellen Sie Ihr Catering zusammen." text="Anlass, Essen, Termin und Service anklicken – wir melden uns mit einem unverbindlichen Angebot." />
       <JsonLd data={breadcrumbJsonLd([{ name: "Startseite", path: "/" }, { name: s.name, path }])} />
       <JsonLd data={serviceJsonLd(s, TOWNS.map((t) => t.name), path)} />
       <JsonLd data={faqJsonLd(s.faqs)} />
@@ -203,7 +203,7 @@ export function ServiceTownPage({ s, t }: { s: Service; t: Town }) {
             <IconTruck className="mt-0.5 h-6 w-6 shrink-0 text-terracotta" />
             <p>
               <strong>Im Liefergebiet:</strong> <span translate="no" className="notranslate">{t.name}</span>, PLZ {t.postalCodes.join(", ")}.
-              <span className="block text-sm text-ink-soft">Lieferung, Aufbau oder Service – Sie wählen im Konfigurator, was Sie brauchen.</span>
+              <span className="block text-sm text-ink-soft">Lieferung, Aufbau oder Service – Sie wählen es in der Anfrage mit einem Klick.</span>
             </p>
           </div>
         </div>
@@ -259,7 +259,7 @@ export function ServiceTownPage({ s, t }: { s: Service; t: Town }) {
         </section>
       )}
 
-      <CtaBand title={`${s.name} für ${where} planen`} text="Sagen Sie uns Datum, Gästezahl und Ort – im Konfigurator geht das in wenigen Minuten. Sie erhalten ein unverbindliches Angebot." />
+      <CtaBand title={`${s.name} für ${where} planen`} text="Sagen Sie uns Datum, Gästezahl und Ort – das dauert rund zwei Minuten. Sie erhalten ein unverbindliches Angebot." />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Startseite", path: "/" },
@@ -312,7 +312,7 @@ export function TownHub({ t }: { t: Town }) {
           <div className="mt-6"><LinkPills links={nearby.map((n) => ({ href: `/liefergebiet/${n.slug}`, label: `Catering ${shortTown(n)}` }))} /></div>
         </section>
       )}
-      <CtaBand title={`Ihre Feier in ${where}?`} text="Im Catering-Konfigurator stellen Sie Speisen, Getränke und Service zusammen – unverbindlich und in wenigen Minuten." />
+      <CtaBand title={`Ihre Feier in ${where}?`} text="Anlass, Essen, Termin und Service anklicken – unverbindlich und in rund zwei Minuten." />
       <JsonLd data={breadcrumbJsonLd([{ name: "Startseite", path: "/" }, { name: "Liefergebiet", path: "/liefergebiet" }, { name: where, path: `/liefergebiet/${t.slug}` }])} />
     </>
   );
@@ -353,7 +353,7 @@ export function OccasionTownPage({ o, t }: { o: OccasionService; t: Town }) {
             <IconTruck className="mt-0.5 h-6 w-6 shrink-0 text-terracotta" />
             <p>
               <strong>Im Liefergebiet:</strong> <span translate="no" className="notranslate">{t.name}</span>, PLZ {t.postalCodes.join(", ")}.
-              <span className="block text-sm text-ink-soft">Lieferung, Aufbau oder Service – Sie wählen im Konfigurator, was Sie brauchen.</span>
+              <span className="block text-sm text-ink-soft">Lieferung, Aufbau oder Service – Sie wählen es in der Anfrage mit einem Klick.</span>
             </p>
           </div>
         </div>
@@ -406,7 +406,7 @@ export function OccasionTownPage({ o, t }: { o: OccasionService; t: Town }) {
         )}
       </section>
 
-      <CtaBand title={`${o.name} für ${where} planen`} text="Sagen Sie uns Datum, Gästezahl und Ort – im Konfigurator geht das in wenigen Minuten. Sie erhalten ein unverbindliches Angebot." />
+      <CtaBand title={`${o.name} für ${where} planen`} text="Sagen Sie uns Datum, Gästezahl und Ort – das dauert rund zwei Minuten. Sie erhalten ein unverbindliches Angebot." />
       <JsonLd data={breadcrumbJsonLd([{ name: "Startseite", path: "/" }, { name: o.name, path: `/${o.slug}` }, { name: where, path }])} />
       <JsonLd data={serviceJsonLd({ name: o.name } as Service, [t.name], path)} />
       <JsonLd data={faqJsonLd(faqs)} />

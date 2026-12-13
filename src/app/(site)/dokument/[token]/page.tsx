@@ -55,7 +55,18 @@ export default async function PublicDocumentPage({ params }: { params: Promise<{
           </section>
         )}
         {d.kind === "offer" && d.status === "open" && expired && <p className="rounded-xl bg-linen p-4">Dieses Angebot ist abgelaufen. Bitte sprechen Sie uns an – wir erstellen Ihnen gern ein neues.</p>}
-        {d.status === "accepted" && <p role="status" className="rounded-xl bg-olive/10 p-4 font-medium text-olive-dark">Vielen Dank! Dieses Angebot wurde angenommen{d.accepted_by ? ` von ${d.accepted_by}` : ""}. Wir melden uns in Kürze mit den nächsten Schritten.</p>}
+        {d.status === "accepted" && (
+          <div className="rounded-xl bg-olive/10 p-4">
+            <p role="status" className="font-medium text-olive-dark">Vielen Dank! Dieses Angebot wurde angenommen{d.accepted_by ? ` von ${d.accepted_by}` : ""}. Wir melden uns in Kürze mit den nächsten Schritten.</p>
+            {d.accepted_signature && (
+              <figure className="mt-3">
+                {/* eslint-disable-next-line @next/next/no-img-element -- stored data URL */}
+                <img src={d.accepted_signature} alt={`Unterschrift von ${d.accepted_by ?? "Kunde"}`} className="h-16 w-auto max-w-full rounded-lg bg-white p-2" />
+                {d.accepted_at && <figcaption className="mt-1 text-sm text-ink-soft">Unterschrieben am {new Date(d.accepted_at).toLocaleDateString("de-DE", { timeZone: "Europe/Berlin" })}</figcaption>}
+              </figure>
+            )}
+          </div>
+        )}
         {d.status === "paid" && <p className="rounded-xl bg-olive/10 p-4 font-medium text-olive-dark">Diese Rechnung ist bezahlt. Vielen Dank!</p>}
         {d.status === "cancelled" && <p className="rounded-xl bg-linen p-4">Dieses Dokument wurde storniert.</p>}
         {d.status === "declined" && <p className="rounded-xl bg-linen p-4">Dieses Angebot ist nicht mehr gültig.</p>}

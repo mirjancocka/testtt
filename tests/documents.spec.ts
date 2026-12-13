@@ -55,8 +55,18 @@ test("SMTP settings: save, verify and send a test mail", async ({ page }) => {
   await page.goto("/admin/einstellungen");
   const smtp = page.locator("#smtp");
   await smtp.getByLabel("SMTP-Versand einschalten").check();
+  // the Gmail preset fills server, port and encryption and explains app passwords
+  await smtp.getByLabel("E-Mail-Anbieter").selectOption("gmail");
+  await expect(smtp.getByLabel("SMTP-Server")).toHaveValue("smtp.gmail.com");
+  await expect(smtp.getByLabel("Port", { exact: true })).toHaveValue("465");
+  await expect(smtp.getByLabel("Verschlüsselung")).toHaveValue("ssl");
+  await expect(smtp.getByTestId("gmail-help")).toContainText("App-Passwort");
+  await smtp.getByLabel("Gmail-Adresse (Benutzername)").fill("al.sole@gmail.com");
+  await expect(smtp.getByLabel("Absender-E-Mail")).toHaveValue("al.sole@gmail.com");
+  await smtp.getByLabel("E-Mail-Anbieter").selectOption("custom");
+  await expect(smtp.getByTestId("gmail-help")).toHaveCount(0);
   await smtp.getByLabel("SMTP-Server").fill("127.0.0.1");
-  await smtp.getByLabel("Port").fill(String(SMTP_PORT));
+  await smtp.getByLabel("Port", { exact: true }).fill(String(SMTP_PORT));
   await smtp.getByLabel("Verschlüsselung").selectOption("none");
   await smtp.getByLabel("Benutzername").fill("");
   await smtp.getByLabel("Absender-E-Mail").fill("info@example.test");
@@ -124,7 +134,17 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     await page.goto(publicPath);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Catering Geburtstag");
     await page.getByLabel("Ich nehme dieses Angebot verbindlich an.").check();
-    await page.getByRole("button", { name: "Angebot annehmen" }).click();
+    // a signature is required
+    await page.getByRole("button", { name: "Angebot verbindlich annehmen" }).click();
+    await expect(page.getByText("Bitte unterschreiben Sie im Feld oben.")).toBeVisible();
+    const pad = page.getByTestId("signature-canvas");
+    const box = (await pad.boundingBox())!;
+    await page.mouse.move(box.x + 40, box.y + 120);
+    await page.mouse.down();
+    for (let i = 1; i <= 20; i++) await page.mouse.move(box.x + 40 + i * 12, box.y + 120 - Math.sin(i / 2) * 40, { steps: 2 });
+    await page.mouse.up();
+    await expect(page.getByRole("button", { name: "Unterschrift löschen" })).toBeVisible();
+    await page.getByRole("button", { name: "Angebot verbindlich annehmen" }).click();
     await expect(page.getByRole("status").filter({ hasText: /Angebot (wurde )?angenommen/ })).toBeVisible();
 
     // back in the admin: accepted, then invoice from offer
@@ -133,7 +153,10 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     await sql.end();
     expect(doc.status).toBe("accepted");
     await page.goto(`/admin/dokumente/${doc.id}`);
-    await expect(page.getByText(/Online angenommen von Erika Kundin/)).toBeVisible();
+    await expect(page.getByText(/Online angenommen und handschriftlich unterschrieben von Erika Kundin/)).toBeVisible();
+    await expect(page.getByTestId("signature-image")).toBeVisible();
+    const signedPdf = await page.request.get(`/admin/dokumente/${doc.id}/pdf`);
+    expect((await signedPdf.body()).subarray(0, 4).toString()).toBe("%PDF");
     await page.getByRole("button", { name: "Rechnung aus Angebot erstellen" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Rechnung \(Entwurf\)/);
 

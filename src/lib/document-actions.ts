@@ -234,7 +234,9 @@ export async function saveMailSettingsAction(_: FormState, fd: FormData): Promis
   if (parsed.data.enabled && (!parsed.data.host || !parsed.data.fromEmail)) {
     return { errors: { host: parsed.data.host ? "" : "Server fehlt", fromEmail: parsed.data.fromEmail ? "" : "Absender fehlt" }, message: "Zum Einschalten werden Server und Absender benötigt." };
   }
-  const pw = str(fd, "password");
+  const isGmail = /(^|\.)gmail\.com$|googlemail\.com$/i.test(parsed.data.host);
+  // Google shows app passwords in groups of four ("abcd efgh ijkl mnop")
+  const pw = isGmail ? str(fd, "password").replace(/\s+/g, "") : str(fd, "password");
   const password = fd.get("clearPassword") === "on" ? "" : pw === "" ? undefined : pw;
   await saveMailSettings(parsed.data, password);
   revalidatePath("/admin/einstellungen");
@@ -242,7 +244,7 @@ export async function saveMailSettingsAction(_: FormState, fd: FormData): Promis
   const check = await verifySmtp();
   return check.ok
     ? { ok: true, message: "Gespeichert. Verbindung zum SMTP-Server erfolgreich geprüft." }
-    : { message: `Gespeichert, aber die Verbindung schlug fehl: ${check.error}` };
+    : { message: `Gespeichert, aber die Verbindung schlug fehl: ${check.error}${isGmail && /535|534|Username and Password|Application-specific/i.test(check.error) ? " – Gmail verlangt ein App-Passwort (Bestätigung in zwei Schritten muss aktiv sein), nicht Ihr normales Google-Passwort." : ""}` };
 }
 
 export async function testMailAction(_: FormState, fd: FormData): Promise<FormState> {

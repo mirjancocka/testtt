@@ -458,7 +458,7 @@ export const OCCASION_SERVICES: OccasionService[] = [
     services: ["fingerfood-catering", "buffet-catering", "menue-catering", "dessert-catering"],
     faqs: [
       { q: "Wie früh sollten wir das Hochzeitscatering anfragen?", a: "Für Samstage im Sommer am besten sechs bis zwölf Monate vorher. Fragen Sie aber auch kurzfristiger an – wir sagen Ihnen ehrlich, ob Ihr Termin frei ist." },
-      { q: "Können wir auch bei Ihnen im Al Sole feiern?", a: "Ja, fragen Sie im Konfigurator „Bei uns im Al Sole“ an. Wir prüfen die Verfügbarkeit für Ihren Termin." },
+      { q: "Können wir auch bei Ihnen im Al Sole feiern?", a: "Ja, fragen Sie in der Anfrage „Im Al Sole“ an. Wir prüfen die Verfügbarkeit für Ihren Termin." },
     ],
   },
   {
@@ -510,7 +510,7 @@ export const OCCASION_SERVICES: OccasionService[] = [
     services: ["buffet-catering", "fingerfood-catering", "grill-catering", "dessert-catering"],
     faqs: [
       { q: "Ab wie vielen Gästen liefern Sie?", a: "Fragen Sie auch für kleinere Runden an – wir sagen Ihnen, welches Format dafür passt." },
-      { q: "Können wir die Feier bei Ihnen machen?", a: "Gern – fragen Sie im Konfigurator „Bei uns im Al Sole“ an, wir prüfen die Verfügbarkeit." },
+      { q: "Können wir die Feier bei Ihnen machen?", a: "Gern – fragen Sie in der Anfrage „Im Al Sole“ an, wir prüfen die Verfügbarkeit." },
     ],
   },
   {
@@ -536,7 +536,7 @@ export const OCCASION_SERVICES: OccasionService[] = [
     services: ["fingerfood-catering", "buffet-catering", "menue-catering", "dessert-catering"],
     faqs: [
       { q: "Dürfen wir eine eigene Torte mitbringen?", a: "Sprechen Sie uns darauf an – das klären wir gern individuell." },
-      { q: "Können wir den Geburtstag bei Ihnen feiern?", a: "Ja, fragen Sie im Konfigurator „Bei uns im Al Sole“ an." },
+      { q: "Können wir den Geburtstag bei Ihnen feiern?", a: "Ja, fragen Sie in der Anfrage „Im Al Sole“ an." },
     ],
   },
   {
@@ -562,7 +562,7 @@ export const OCCASION_SERVICES: OccasionService[] = [
     services: ["weihnachts-catering", "buffet-catering", "menue-catering", "fingerfood-catering"],
     faqs: [
       { q: "Wie früh sollten wir die Weihnachtsfeier anfragen?", a: "Für Termine im Dezember am besten schon im Spätsommer oder Herbst – die Termine sind schnell vergeben." },
-      { q: "Können wir bei Ihnen feiern?", a: "Gern – fragen Sie im Konfigurator „Bei uns im Al Sole“ an." },
+      { q: "Können wir bei Ihnen feiern?", a: "Gern – fragen Sie in der Anfrage „Im Al Sole“ an." },
     ],
   },
   {

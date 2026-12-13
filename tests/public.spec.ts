@@ -117,8 +117,7 @@ test("postcode checker answers for in- and out-of-area codes", async ({ page }) 
   await expect(page.getByText("80331 liegt außerhalb unseres Standard-Liefergebiets.")).toBeVisible();
   await page.getByRole("link", { name: "Anfrage stellen →" }).click();
   await expect(page).toHaveURL(/\/anfrage\?plz=80331/);
-  // the postcode is carried into the configurator (shown in the selection summary)
-  await expect(page.getByText("80331", { exact: true })).toBeVisible();
+  await expect(page.getByText("Schritt 1 von 7")).toBeVisible();
 });
 
 test("service pages: unknown slugs 404, town pages link out and prefill the configurator", async ({ page }) => {
@@ -130,10 +129,15 @@ test("service pages: unknown slugs 404, town pages link out and prefill the conf
   await expect(page.getByRole("link", { name: /Fingerfood-Catering Rissen/ })).toBeVisible();
   await page.getByRole("link", { name: "Angebot für Blankenese anfragen" }).click();
   await expect(page).toHaveURL(/art=fingerfood&plz=22587/);
-  await page.getByRole("radio", { name: /Private Feier/ }).check();
-  await page.getByRole("radio", { name: "Geburtstag / Jubiläum" }).check();
+  await page.locator("label").filter({ hasText: /^Geburtstag & Jubiläum/ }).click();
+  await expect(page.getByRole("checkbox", { name: /^Fingerfood/ })).toBeChecked();
   await page.getByRole("button", { name: "Weiter" }).click();
-  await expect(page.getByRole("radio", { name: /^Fingerfood/ })).toBeChecked();
+  await page.getByLabel(/^Datum/).fill(new Date(Date.now() + 50 * 86400_000).toISOString().slice(0, 10));
+  await page.getByLabel(/Anzahl Gäste/).fill("40");
+  await page.getByRole("button", { name: "Weiter" }).click();
+  // the town's postcode is already filled in
+  await expect(page.getByRole("radio", { name: /^Bei mir/ })).toBeChecked();
+  await expect(page.getByLabel(/^Postleitzahl/)).toHaveValue("22587");
 });
 
 test("header dropdowns open and lead to service pages", async ({ page }, info) => {
@@ -154,14 +158,13 @@ test("seminar page leads to the configurator with Al Sole as venue", async ({ pa
   await page.goto("/seminare-wedel");
   await page.getByRole("link", { name: "Seminar anfragen" }).first().click();
   await expect(page).toHaveURL(/anlass=tagung&ort=al-sole/);
-  await expect(page.getByRole("radio", { name: /Firmen-Event/ })).toBeChecked();
-  await expect(page.getByRole("radio", { name: /^Meeting, Tagung/ })).toBeChecked();
+  await expect(page.getByText("Schritt 2 von 7")).toBeVisible();
+  await page.locator("label").filter({ hasText: /^Business-Lunch/ }).click();
   await page.getByRole("button", { name: "Weiter" }).click();
-  await page.getByRole("radio", { name: /^Business-Lunch/ }).check();
+  await page.getByLabel(/^Datum/).fill(new Date(Date.now() + 50 * 86400_000).toISOString().slice(0, 10));
+  await page.getByLabel(/Anzahl Gäste/).fill("15");
   await page.getByRole("button", { name: "Weiter" }).click();
-  await page.getByRole("radio", { name: /Nur Lieferung/ }).check();
-  await page.getByRole("button", { name: "Weiter" }).click();
-  await expect(page.getByRole("radio", { name: /Bei uns im Al Sole/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /^Im Al Sole/ })).toBeChecked();
 });
 
 test("occasion town pages: hochzeitscatering in Blankenese links services and prefills the configurator", async ({ page }) => {

@@ -242,6 +242,29 @@ export async function renderDocumentPdf(doc: DocumentRow, fallbackSeller: Seller
   y -= 16;
   text(seller.owner ? `${seller.owner} · ${seller.brand}` : seller.brand, ML, y, 10, f.bold);
 
+  // customer's acceptance with signature
+  if (doc.kind === "offer" && doc.accepted_at && doc.accepted_signature?.startsWith("data:image/png;base64,")) {
+    try {
+      const png = await pdf.embedPng(Buffer.from(doc.accepted_signature.split(",")[1], "base64"));
+      const scale = Math.min(180 / png.width, 50 / png.height);
+      const w = png.width * scale;
+      const h = png.height * scale;
+      ensure(h + 50);
+      y -= 26;
+      text("Angenommen vom Auftraggeber:", ML, y, 10, f.bold);
+      y -= 6 + h;
+      page.drawImage(png, { x: ML, y, width: w, height: h });
+      y -= 6;
+      page.drawLine({ start: { x: ML, y }, end: { x: ML + 200, y }, thickness: 0.5, color: LINE });
+      y -= 11;
+      const when = new Date(doc.accepted_at).toLocaleString("de-DE", { timeZone: "Europe/Berlin", dateStyle: "medium", timeStyle: "short" });
+      text(`${doc.accepted_by ?? ""}, online angenommen am ${when}`, ML, y, 8, f.regular, SOFT);
+      y -= 12;
+    } catch {
+      // an unreadable image must never break the PDF
+    }
+  }
+
   // footer on every page
   const footerCols: string[][] = [
     [seller.name, seller.street ?? "", [seller.postalCode, seller.city].filter(Boolean).join(" "), seller.owner ? `Inhaber/in: ${seller.owner}` : ""],

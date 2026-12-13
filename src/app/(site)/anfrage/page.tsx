@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = pageMetadata({
-  title: "Catering-Konfigurator – Angebot anfragen",
+  title: "Catering anfragen – in 2 Minuten zum Angebot",
   description:
-    "Stellen Sie Ihr Catering in sechs kurzen Schritten zusammen: Anlass, Catering-Art, Getränke & Service, Termin und Ort, Gäste – und erhalten Sie ein unverbindliches Angebot.",
+    "Anlass wählen, Essen, Termin, Ort und Service anklicken – in rund zwei Minuten erhalten Sie ein kostenloses, unverbindliches Catering-Angebot von Al Sole aus Wedel.",
   path: "/anfrage",
 });
 
@@ -24,16 +24,15 @@ export default async function AnfragePage({ searchParams }: { searchParams: SP }
 
   return (
     <div className="bg-linen/60">
-      <div className="container-page py-12 md:py-16">
-        <p className="eyebrow">Catering-Konfigurator</p>
-        <h1 className="mt-3 text-4xl leading-tight md:text-5xl">Ihr Catering in sechs Schritten</h1>
-        <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Klicken Sie sich durch – Sie erhalten danach ein persönliches, unverbindliches Angebot. Pflichtfelder sind mit * markiert,
-          alles andere hilft uns, genauer zu planen.
-        </p>
-        <div className="mt-10">
+      <div className="container-page py-6 md:py-16">
+        <div className="text-center">
+          <p className="eyebrow">Catering anfragen</p>
+          <h1 className="mt-2 text-3xl leading-tight md:mt-3 md:text-5xl">In 2 Minuten zu Ihrem Angebot</h1>
+          <p className="mx-auto mt-4 hidden max-w-2xl text-lg text-ink-soft sm:block">Ein paar Klicks – wir melden uns mit einem persönlichen, unverbindlichen Angebot.</p>
+        </div>
+        <div className="mt-5 md:mt-10">
           <QuoteForm
-            initial={{ occasion, format, postalCode: plz, packageSlug: menue, ...(venue ? { venue } : {}) }}
+            initial={{ occasion, format, postalCode: plz, packageSlug: menue, venue: venue || undefined }}
             packages={packages.map((p) => ({ slug: p.slug, name: p.name }))}
             areas={settings.serviceAreas}
             minLeadDays={settings.minLeadDays}
@@ -42,7 +41,7 @@ export default async function AnfragePage({ searchParams }: { searchParams: SP }
             email={settings.email}
           />
         </div>
-        <ol className="mt-12 grid gap-4 text-ink-soft md:grid-cols-3">
+        <ol className="mx-auto mt-12 grid max-w-4xl gap-4 text-ink-soft md:grid-cols-3">
           <li className="rounded-[var(--radius-card)] bg-cream p-5 ring-1 ring-sand"><strong className="text-ink">1. Bestätigung</strong> – Sie erhalten sofort Ihre Anfragenummer.</li>
           <li className="rounded-[var(--radius-card)] bg-cream p-5 ring-1 ring-sand"><strong className="text-ink">2. Rückmeldung</strong> – wir melden uns persönlich und klären offene Fragen.</li>
           <li className="rounded-[var(--radius-card)] bg-cream p-5 ring-1 ring-sand"><strong className="text-ink">3. Angebot</strong> – schriftlich und unverbindlich; erst Ihre Zusage macht es verbindlich.</li>

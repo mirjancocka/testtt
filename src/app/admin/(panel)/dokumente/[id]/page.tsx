@@ -102,6 +102,16 @@ export default async function DocumentPage({ params, searchParams }: { params: P
               <dd className="whitespace-pre-line">{[d.customer_company, d.customer_name, d.customer_street, [d.customer_postal_code, d.customer_city].filter(Boolean).join(" ")].filter(Boolean).join("\n")}</dd>
               {d.sent_at && (<><dt className="text-ink-soft">Zuletzt gesendet</dt><dd>{dateTimeDe(d.sent_at)}</dd></>)}
               {d.accepted_at && (<><dt className="text-ink-soft">Angenommen</dt><dd>{dateTimeDe(d.accepted_at)}{d.accepted_by ? ` von ${d.accepted_by}` : ""}</dd></>)}
+              {d.accepted_signature && (
+                <>
+                  <dt className="text-ink-soft">Unterschrift</dt>
+                  <dd>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- stored data URL */}
+                    <img src={d.accepted_signature} alt={`Unterschrift von ${d.accepted_by ?? "Kunde"}`} data-testid="signature-image" className="h-20 w-auto max-w-full rounded-lg bg-white p-2 ring-1 ring-sand" />
+                    <span className="mt-1 block text-xs text-ink-soft">{d.accepted_signature_kind === "typed" ? "Name als Unterschrift eingegeben" : "Handschriftlich auf dem Bildschirm"}</span>
+                  </dd>
+                </>
+              )}
               {d.paid_at && (<><dt className="text-ink-soft">Bezahlt</dt><dd>{dateTimeDe(d.paid_at)}</dd></>)}
             </dl>
             <div className="mt-6 overflow-x-auto">

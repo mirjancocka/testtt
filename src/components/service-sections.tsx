@@ -159,7 +159,7 @@ export function Comparison() {
 }
 
 const STEPS = [
-  { tag: "ca. 5 Minuten", title: "Anfrage im Konfigurator", text: "Anlass, Catering-Art, Getränke, Termin und Gästezahl – in sechs kurzen Schritten. Oder Sie rufen uns einfach an." },
+  { tag: "ca. 2 Minuten", title: "Anfrage mit wenigen Klicks", text: "Anlass, Essen, Termin, Gäste und Service anklicken – fertig. Oder Sie rufen uns einfach an." },
   { tag: "Persönlich", title: "Rückmeldung & Abstimmung", text: "Wir melden uns, klären offene Fragen und schlagen Ihnen passende Speisen vor." },
   { tag: "Schriftlich", title: "Ihr Angebot", text: "Sie erhalten ein schriftliches Angebot mit allen Leistungen. Sie entscheiden in Ruhe." },
   { tag: "Ihr Tag", title: "Lieferung & Feier", text: "Wir liefern pünktlich, bauen auf Wunsch auf oder servieren – und Sie genießen Ihre Feier." },

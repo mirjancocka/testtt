@@ -1,4 +1,5 @@
 import { ActionForm, AInput, ATextarea, FieldError, SubmitButton } from "@/components/admin/action-form";
+import { SmtpFields } from "@/components/admin/smtp-fields";
 import { purgeOldEnquiriesAction, saveSettingsAction } from "@/lib/admin-actions";
 import { requireUser } from "@/lib/auth";
 import { getBilling } from "@/lib/billing";
@@ -88,7 +89,7 @@ export default async function SettingsPage() {
           <h2 id="smtp-h" className="text-xl font-semibold">E-Mail-Versand (SMTP)</h2>
           <p className="mt-1 text-sm text-ink-soft">
             Über diesen Server werden Anfrage-Benachrichtigungen, Angebote und Rechnungen verschickt. Die Zugangsdaten finden Sie bei Ihrem E-Mail-Anbieter
-            (z. B. IONOS, Strato, Google Workspace, Microsoft 365). Das Passwort wird verschlüsselt gespeichert und nie wieder angezeigt.
+            (z. B. Gmail, IONOS, Strato, Microsoft 365). Das Passwort wird verschlüsselt gespeichert und nie wieder angezeigt.
           </p>
         </div>
         <ActionForm action={saveMailSettingsAction} className="space-y-5">
@@ -96,30 +97,8 @@ export default async function SettingsPage() {
             <input type="checkbox" name="enabled" defaultChecked={mailCfg.enabled} className="h-5 w-5 accent-[var(--color-terracotta)]" />
             SMTP-Versand einschalten
           </label>
-          <div className="grid gap-5 sm:grid-cols-[1fr_7rem_12rem]">
-            <F name="host" label="SMTP-Server" value={mailCfg.host} placeholder="z. B. smtp.ionos.de" />
-            <F name="port" label="Port" value={mailCfg.port} type="number" />
-            <div>
-              <label htmlFor="security" className="field-label">Verschlüsselung</label>
-              <select id="security" name="security" defaultValue={mailCfg.security} className="input">
-                <option value="starttls">STARTTLS (meist Port 587)</option>
-                <option value="ssl">SSL/TLS (meist Port 465)</option>
-                <option value="none">Keine (nur zum Testen)</option>
-              </select>
-            </div>
-          </div>
+          <SmtpFields host={mailCfg.host} port={mailCfg.port} security={mailCfg.security} user={mailCfg.user} fromEmail={mailCfg.fromEmail} passwordSet={mailCfg.passwordSet} />
           <div className="grid gap-5 sm:grid-cols-2">
-            <F name="user" label="Benutzername" value={mailCfg.user} placeholder="meist die E-Mail-Adresse" />
-            <div>
-              <label htmlFor="password" className="field-label">Passwort</label>
-              <AInput id="password" name="password" type="password" autoComplete="new-password" placeholder={mailCfg.passwordSet ? "•••••••• (gespeichert – leer lassen zum Behalten)" : ""} />
-              {mailCfg.passwordSet && (
-                <label className="mt-2 flex items-center gap-2 text-sm text-ink-soft">
-                  <input type="checkbox" name="clearPassword" /> Gespeichertes Passwort entfernen
-                </label>
-              )}
-            </div>
-            <F name="fromEmail" label="Absender-E-Mail" value={mailCfg.fromEmail} type="email" placeholder="z. B. info@alsolecatering.de" hint="Muss zum SMTP-Konto gehören" />
             <F name="fromName" label="Absendername" value={mailCfg.fromName} />
             <F name="replyTo" label="Antworten an (optional)" value={mailCfg.replyTo} type="email" />
           </div>

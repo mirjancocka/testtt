@@ -39,12 +39,12 @@ const content: OccasionContent = {
     { title: "Ernährungswünsche", text: "Fragen Sie im Team nach Allergien und vegetarischen oder veganen Wünschen." },
   ],
   faqs: [
-    { q: "Können wir die Weihnachtsfeier bei Ihnen feiern?", a: "Gern – fragen Sie im Konfigurator „Bei uns im Al Sole“ an. Wir prüfen die Verfügbarkeit und melden uns mit einem Vorschlag." },
+    { q: "Können wir die Weihnachtsfeier bei Ihnen feiern?", a: "Gern – fragen Sie in der Anfrage „Im Al Sole“ an. Wir prüfen die Verfügbarkeit und melden uns mit einem Vorschlag." },
     { q: "Wie früh sollten wir anfragen?", a: "Für Termine im Dezember am besten schon im Spätsommer oder Herbst. Fragen Sie aber auch kurzfristig an – wir sagen Ihnen ehrlich, was möglich ist." },
     { q: "Gibt es ein Weihnachtsmenü?", a: "Wir stellen Menü oder Buffet passend zu Ihrem Budget und Ihren Wünschen zusammen – gern mit saisonalen Gerichten." },
   ],
   secondary: { href: "/weihnachts-catering", label: "Weihnachtsmenü & -buffet" },
-  cta: { title: "Die Weihnachtsfeier wird lecker.", text: "Datum, Gästezahl und Ort – im Konfigurator erhalten Sie in wenigen Minuten ein unverbindliches Angebot." },
+  cta: { title: "Die Weihnachtsfeier wird lecker.", text: "Datum, Gästezahl und Ort – in rund zwei Minuten angefragt, Sie erhalten ein unverbindliches Angebot." },
 };
 
 export default function Page() {

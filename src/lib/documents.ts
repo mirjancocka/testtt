@@ -60,6 +60,8 @@ export type DocumentRow = {
   sent_at: string | null;
   accepted_at: string | null;
   accepted_by: string | null;
+  accepted_signature: string | null;
+  accepted_signature_kind: "drawn" | "typed" | null;
   paid_at: string | null;
   cancelled_at: string | null;
   created_at: string;

@@ -51,7 +51,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Können Sie auch Servicepersonal stellen?",
-    a: "Ja, auf Wunsch liefern wir nicht nur, sondern bauen auf oder bringen Servicepersonal mit. Den Umfang legen Sie im Konfigurator fest.",
+    a: "Ja, auf Wunsch liefern wir nicht nur, sondern bauen auf oder bringen Servicepersonal mit. Den Umfang wählen Sie in der Anfrage.",
   },
 ];
 
@@ -163,7 +163,7 @@ export default function CateringHamburgPage() {
         <div className="mt-8"><FaqList items={FAQS} /></div>
       </section>
 
-      <CtaBand title="Ihre Feier in Hamburg?" text="Im Catering-Konfigurator wählen Sie Anlass, Speisen, Getränke und Service – wir melden uns mit einem unverbindlichen Angebot." />
+      <CtaBand title="Ihre Feier in Hamburg?" text="Anlass, Essen, Termin und Service anklicken – wir melden uns mit einem unverbindlichen Angebot." />
       <JsonLd data={breadcrumbJsonLd([{ name: "Startseite", path: "/" }, { name: "Catering Hamburg", path: PATH }])} />
       <JsonLd
         data={{

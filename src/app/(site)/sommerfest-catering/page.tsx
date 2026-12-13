@@ -41,9 +41,9 @@ const content: OccasionContent = {
   faqs: [
     { q: "Grillen Sie vor Ort?", a: "Auf Wunsch ja, mit Grillmeister und Servicepersonal. Alternativ liefern wir Gegrilltes warm gehalten." },
     { q: "Was passiert bei schlechtem Wetter?", a: "Wir besprechen vorab eine Ausweichlösung – etwa ein Zelt oder einen überdachten Bereich." },
-    { q: "Bieten Sie auch Getränke an?", a: "Ja, von Wasser und Softdrinks über Wein und Bier bis zum Aperitivo – wählen Sie im Konfigurator, was Sie brauchen." },
+    { q: "Bieten Sie auch Getränke an?", a: "Ja, von Wasser und Softdrinks über Wein und Bier bis zum Aperitivo – schreiben Sie uns in der Anfrage einfach, was Sie brauchen." },
   ],
-  cta: { title: "Sommer, Sonne, Sommerfest.", text: "Im Konfigurator wählen Sie Grill, Buffet oder Fingerfood – Sie erhalten ein unverbindliches Angebot." },
+  cta: { title: "Sommer, Sonne, Sommerfest.", text: "Grill, Buffet oder Fingerfood anklicken – Sie erhalten ein unverbindliches Angebot." },
 };
 
 export default function Page() {

@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 
 const FAQS = [
   { q: "Für wie viele Gäste eignen sich Ihre Räume?", a: "Das hängt von der Bestuhlung ab – gesetztes Essen, Buffet oder Stehempfang. Nennen Sie uns Ihre Gästezahl, wir sagen Ihnen, was möglich ist." },
-  { q: "Ist das Essen bei einer Feier im Al Sole inklusive?", a: "Küche und Service kommen bei Feiern in unseren Räumen von uns. Was genau dazugehört, stellen Sie im Konfigurator zusammen – Sie erhalten ein Gesamtangebot." },
+  { q: "Ist das Essen bei einer Feier im Al Sole inklusive?", a: "Küche und Service kommen bei Feiern in unseren Räumen von uns. Was genau dazugehört, besprechen wir nach Ihrer Anfrage – Sie erhalten ein Gesamtangebot." },
   { q: "Können wir die Räume besichtigen?", a: "Ja, gern nach Absprache. Rufen Sie uns an oder schreiben Sie uns, dann vereinbaren wir einen Termin." },
 ];
 
@@ -41,7 +41,7 @@ export default async function Page() {
           <h2 className="mt-2 text-3xl md:text-4xl">Ihre Feier bei uns</h2>
           <p className="mt-4 leading-relaxed text-ink-soft">
             Statt Location, Caterer und Service einzeln zu organisieren, planen Sie bei uns alles mit einem Ansprechpartner.
-            Wählen Sie im Konfigurator einfach „Bei uns im Al Sole“ als Veranstaltungsort.
+            Wählen Sie in der Anfrage einfach „Im Al Sole“ als Veranstaltungsort.
           </p>
           {address && (
             <p className="mt-6 rounded-2xl border border-sand bg-white p-5">

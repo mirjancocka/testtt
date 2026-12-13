@@ -40,11 +40,11 @@ const content: OccasionContent = {
     { title: "Kinder", text: "Feiern Kinder mit, stellen wir gern kindgerechte Portionen zusammen." },
   ],
   faqs: [
-    { q: "Können wir den Geburtstag bei Ihnen feiern?", a: "Ja, fragen Sie im Konfigurator „Bei uns im Al Sole“ an. Wir prüfen die Verfügbarkeit für Ihren Termin." },
+    { q: "Können wir den Geburtstag bei Ihnen feiern?", a: "Ja, fragen Sie in der Anfrage „Im Al Sole“ an. Wir prüfen die Verfügbarkeit für Ihren Termin." },
     { q: "Ab wie vielen Gästen liefern Sie?", a: "Fragen Sie auch für kleinere Runden an – wir sagen Ihnen, welches Format dafür passt." },
     { q: "Dürfen wir eine eigene Torte mitbringen?", a: "Sprechen Sie uns darauf an – das klären wir gern individuell." },
   ],
-  cta: { title: "Feiern Sie – wir kochen.", text: "Im Konfigurator stellen Sie Ihr Geburtstags-Catering in wenigen Minuten zusammen." },
+  cta: { title: "Feiern Sie – wir kochen.", text: "Fragen Sie Ihr Geburtstags-Catering in rund zwei Minuten an." },
 };
 
 export default function Page() {

@@ -5,75 +5,74 @@ function futureDate(days: number) {
   return new Date(Date.now() + days * 86400_000).toISOString().slice(0, 10);
 }
 
-test("quote configurator: validation per step, submission, stored in database", async ({ page }) => {
-  await page.goto("/anfrage?anlass=hochzeit");
-  // the occasion pre-selects the event type
-  await expect(page.getByRole("radio", { name: /Private Feier/ })).toBeChecked();
-  await expect(page.getByRole("radio", { name: "Hochzeit", exact: true })).toBeChecked();
+const tile = (page: import("@playwright/test").Page, name: RegExp) => page.locator("label").filter({ hasText: name });
+
+test("quote funnel: validation per step, auto-advance, submission, stored in database", async ({ page }) => {
+  await page.goto("/anfrage");
+  await expect(page.getByText("Schritt 1 von 7")).toBeVisible();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await expect(page.getByText("Bitte wählen Sie einen Anlass.")).toBeVisible();
+  // picking a tile with the mouse moves on by itself
+  await tile(page, /^Hochzeit$/).click();
+  await expect(page.getByRole("heading", { name: "Was darf es sein?" })).toBeFocused();
+  await expect(page.getByText("Schritt 2 von 7")).toBeVisible();
+
+  // step 2 – several formats
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await expect(page.getByText("Bitte wählen Sie mindestens eine Option.")).toBeVisible();
+  await tile(page, /^Buffet/).click();
+  await tile(page, /^Dessert/).click();
+  await expect(page.getByRole("checkbox", { name: /^Buffet/ })).toBeChecked();
   await page.getByRole("button", { name: "Weiter" }).click();
 
-  // step 2 – catering type is required
-  await expect(page.getByRole("heading", { name: /Welche Art von Catering/ })).toBeFocused();
-  await page.getByRole("button", { name: "Weiter" }).click();
-  await expect(page.getByText("Bitte wählen Sie eine Catering-Art.")).toBeVisible();
-  await page.getByRole("radio", { name: /^Buffet/ }).check();
-  await page.getByRole("checkbox", { name: /Desserts dazu/ }).check();
-  await page.getByRole("radio", { name: /^Vollwertige Mahlzeit/ }).check();
-  await page.getByRole("button", { name: "Weiter" }).click();
-
-  // step 3 – drinks & service
-  await page.getByRole("button", { name: "Weiter" }).click();
-  await expect(page.getByText("Bitte wählen Sie eine Option.")).toBeVisible();
-  await page.getByRole("checkbox", { name: /^Wein & Bier/ }).check();
-  await page.getByRole("checkbox", { name: /^Keine Getränke/ }).check();
-  await expect(page.getByRole("checkbox", { name: /^Wein & Bier/ })).not.toBeChecked();
-  await page.getByRole("checkbox", { name: /^Wasser & Softdrinks/ }).check();
-  await expect(page.getByRole("checkbox", { name: /^Keine Getränke/ })).not.toBeChecked();
-  await page.getByRole("radio", { name: /Mit Servicepersonal/ }).check();
-  await page.getByRole("checkbox", { name: /^Servicekräfte/ }).check();
-  await page.getByRole("checkbox", { name: /^Geschirr/ }).check();
-  await page.getByRole("button", { name: "Weiter" }).click();
-
-  // step 4 – date & place
+  // step 3 – date & guests
   await page.getByRole("button", { name: "Weiter" }).click();
   await expect(page.getByText("Bitte wählen Sie ein Datum.")).toBeVisible();
   await page.getByLabel(/^Datum/).fill(futureDate(60));
-  await page.getByLabel(/^Beginn/).fill("18:00");
-  await page.getByLabel(/^Ende/).fill("23:30");
-  await page.getByRole("radio", { name: /^Bei Ihnen/ }).check();
+  await page.getByRole("button", { name: "80", exact: true }).click();
+  await expect(page.getByLabel(/Anzahl Gäste/)).toHaveValue("80");
+  await page.getByRole("button", { name: "5 Gäste mehr" }).click();
+  await expect(page.getByLabel(/Anzahl Gäste/)).toHaveValue("85");
+  await page.getByRole("button", { name: "5 Gäste weniger" }).click();
+  await page.getByRole("button", { name: "Weiter" }).click();
+
+  // step 4 – own place needs a postcode, so it does not auto-advance
+  await tile(page, /^Bei mir/).click();
   await page.getByRole("button", { name: "Weiter" }).click();
   await expect(page.getByText("Bitte eine fünfstellige Postleitzahl.")).toBeVisible();
-  await page.getByLabel(/Straße/).fill("Elbchaussee 1");
-  await page.getByLabel(/PLZ Veranstaltungsort/).fill("22587");
+  await page.getByLabel(/^Postleitzahl/).fill("22587");
   await expect(page.getByText("✓ Im Liefergebiet: Blankenese & Osdorf")).toBeVisible();
-  await page.getByLabel(/Ort \/ Location/).fill("Hamburg-Blankenese");
   await page.getByRole("button", { name: "Weiter" }).click();
 
-  // step 5 – guests
-  await page.getByRole("button", { name: "Weiter" }).click();
-  await expect(page.getByText("Bitte geben Sie die Gästezahl an.")).toBeVisible();
-  await page.getByLabel(/Anzahl Gäste/).fill("80");
-  await page.getByRole("button", { name: "Weiter" }).click();
+  // step 5 – service
+  await tile(page, /^Mit Servicepersonal/).click();
+  await expect(page.getByText("Schritt 6 von 7")).toBeVisible();
+  // step 6 – budget can be skipped
+  await expect(page.getByRole("button", { name: "Überspringen" })).toBeVisible();
+  await page.getByRole("button", { name: "Überspringen" }).click();
 
-  // step 6 – contact
-  await page.getByRole("button", { name: "Anfrage absenden" }).click();
+  // step 7 – contact
+  await expect(page.getByTestId("funnel-summary")).toContainText("80 Gäste");
+  await expect(page.getByTestId("funnel-summary")).toContainText("PLZ 22587");
+  await page.getByRole("button", { name: "Kostenloses Angebot anfordern" }).click();
   await expect(page.getByText("Bitte geben Sie Ihren Namen an.")).toBeVisible();
   await expect(page.getByText("Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.")).toBeVisible();
-  await page.getByLabel(/^Name/).fill("Erika Testfrau");
+  await page.getByLabel(/^Ihr Name/).fill("Erika Testfrau");
   await page.getByLabel(/^E-Mail/).fill("erika@example.test");
   await page.getByLabel(/^Telefon/).fill("040 1234567");
-  await page.getByRole("checkbox", { name: /^Schalenfrüchte/ }).check();
-  await page.getByLabel(/Ernährungswünsche/).fill("10 vegetarisch");
-  await page.getByLabel(/Ihre Nachricht/).fill("Trauung um 14 Uhr, Essen ab 18 Uhr.");
+  await page.getByLabel(/Wünsche, Allergien/).fill("10 vegetarisch, Trauung um 14 Uhr.");
   await page.getByRole("checkbox", { name: /Ich bin einverstanden/ }).check();
 
   // back and forth keeps values
   await page.getByRole("button", { name: "Zurück" }).click();
+  await page.getByRole("button", { name: "Zurück" }).click();
+  await page.getByRole("button", { name: "Zurück" }).click();
+  await page.getByRole("button", { name: "Zurück" }).click();
   await expect(page.getByLabel(/Anzahl Gäste/)).toHaveValue("80");
-  await page.getByRole("button", { name: "Weiter" }).click();
-  await expect(page.getByLabel(/^Name/)).toHaveValue("Erika Testfrau");
+  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: /^(Weiter|Überspringen)$/ }).click();
+  await expect(page.getByLabel(/^Ihr Name/)).toHaveValue("Erika Testfrau");
 
-  await page.getByRole("button", { name: "Anfrage absenden" }).click();
+  await page.getByRole("button", { name: "Kostenloses Angebot anfordern" }).click();
   await expect(page.getByRole("heading", { name: "Vielen Dank, Erika!" })).toBeVisible();
   const reference = (await page.getByTestId("reference").textContent())!;
   expect(reference).toMatch(/^AS-\d{4}-[A-Z2-9]{5}$/);
@@ -84,46 +83,51 @@ test("quote configurator: validation per step, submission, stored in database", 
   expect(row.status).toBe("new");
   expect(row.occasion).toBe("hochzeit");
   expect(row.guests).toBe(80);
+  expect(row.postal_code).toBe("22587");
   expect(row.in_delivery_area).toBe(true);
   expect(row.service_level).toBe("service");
   expect(row.formats).toEqual(["buffet", "dessert"]);
-  expect(row.details).toMatchObject({
-    eventType: "privat",
-    venue: "eigene",
-    street: "Elbchaussee 1",
-    eventEnd: "23:30",
-    scope: "satt",
-    drinks: ["alkoholfrei"],
-    staff: ["service"],
-    equipment: ["geschirr"],
-    allergens: ["schalenfruechte"],
-  });
+  expect(row.details).toMatchObject({ eventType: "privat", venue: "eigene" });
 });
 
-test("quote configurator: event at the restaurant needs no address", async ({ page }) => {
-  await page.goto("/anfrage?art=fingerfood");
-  await page.getByRole("radio", { name: /Firmen-Event/ }).check();
-  await page.getByRole("radio", { name: /^Firmenfeier/ }).check();
-  await page.getByRole("button", { name: "Weiter" }).click();
-  await expect(page.getByRole("radio", { name: /^Fingerfood/ })).toBeChecked();
-  await page.getByRole("button", { name: "Weiter" }).click();
-  await page.getByRole("radio", { name: /Nur Lieferung/ }).check();
+test("quote funnel: preset occasion, event at the restaurant, company name, keyboard use", async ({ page }) => {
+  await page.goto("/anfrage?anlass=firmenfeier&art=fingerfood");
+  // preset occasion starts at step 2 with the format ticked
+  await expect(page.getByText("Schritt 2 von 7")).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: /^Fingerfood/ })).toBeChecked();
   await page.getByRole("button", { name: "Weiter" }).click();
   await page.getByLabel(/^Datum/).fill(futureDate(40));
-  await page.getByRole("radio", { name: /Al Sole/ }).check();
-  await expect(page.getByLabel(/PLZ Veranstaltungsort/)).toHaveCount(0);
-  await page.getByRole("button", { name: "Weiter" }).click();
   await page.getByLabel(/Anzahl Gäste/).fill("30");
   await page.getByRole("button", { name: "Weiter" }).click();
-  await page.getByLabel(/^Name/).fill("Firmen Test");
+  // keyboard selection does not jump ahead
+  await page.getByRole("radio", { name: /^Im Al Sole/ }).focus();
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("radio", { name: /^Im Al Sole/ })).toBeChecked();
+  await expect(page.getByLabel(/^Postleitzahl/)).toHaveCount(0);
+  await expect(page.getByText("Schritt 4 von 7")).toBeVisible();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await tile(page, /^Nur Lieferung/).click();
+  await expect(page.getByText("Schritt 6 von 7")).toBeVisible();
+  await tile(page, /^Weiß ich noch nicht/).click();
+  await page.getByLabel(/^Ihr Name/).fill("Firmen Test");
   await page.getByLabel(/^E-Mail/).fill("firma@example.test");
   await page.getByRole("checkbox", { name: /Ich bin einverstanden/ }).check();
-  await page.getByRole("button", { name: "Anfrage absenden" }).click();
+  await page.getByRole("button", { name: "Kostenloses Angebot anfordern" }).click();
   // business events need a company name
   await expect(page.getByText(/Firmennamen/)).toBeVisible();
   await page.getByLabel(/^Firma/).fill("Testfirma GmbH");
-  await page.getByRole("button", { name: "Anfrage absenden" }).click();
+  await page.getByRole("button", { name: "Kostenloses Angebot anfordern" }).click();
   await expect(page.getByRole("heading", { name: "Vielen Dank, Firmen!" })).toBeVisible();
+});
+
+test("quote funnel: advice option instead of a format", async ({ page }) => {
+  await page.goto("/anfrage?anlass=geburtstag");
+  await tile(page, /^Buffet/).click();
+  await tile(page, /^Beraten Sie mich/).click();
+  await expect(page.getByRole("checkbox", { name: /^Buffet/ })).not.toBeChecked();
+  await expect(page.getByRole("checkbox", { name: /^Beraten Sie mich/ })).toBeChecked();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await expect(page.getByRole("heading", { name: /Wann und für wie viele/ })).toBeVisible();
 });
 
 test("contact form submits and validates", async ({ page }) => {
