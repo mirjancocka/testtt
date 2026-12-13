@@ -3,9 +3,9 @@
 `npm run check:launch` checks the technical items automatically.
 
 ## Owner facts (blocking)
-- [ ] Confirm the business identity. An "Al Sole" Italian restaurant exists at Strandbaddamm 3, 22880 Wedel (alsole.de). Is this the same business? If yes, use the same name, address and phone (NAP) everywhere and link both sites. If no, check the name and trademark conflict before launch.
-- [ ] Legal name, owner/representative, address, e-mail, phone → Admin → Einstellungen
-- [ ] VAT ID / trade register, if applicable
+- [x] Business identity confirmed: same business as the Al Sole restaurant, Strandbaddamm 3, 22880 Wedel (alsole.de). Details taken from the alsole.de Impressum and entered in the live database. Keep name, address and phone (NAP) identical everywhere and link both sites.
+- [x] Legal name, owner/representative, address, e-mail, phone → Admin → Einstellungen (Al Sole GbR, entered)
+- [ ] VAT ID / trade register, if applicable (alsole.de lists the VAT ID as "Nicht angegeben": confirm with the tax adviser)
 - [ ] Have Impressum and Datenschutz reviewed (e.g. IHK, lawyer). Adjust `src/lib/legal.ts` if providers differ from Vercel/Supabase/Resend/Stripe.
 - [ ] Confirm the assumptions in `docs/STRATEGY.md` (cuisine, no own venue, service levels, lead time, minimum guests, delivery area)
 
