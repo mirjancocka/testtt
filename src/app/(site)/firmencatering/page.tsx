@@ -1,4 +1,5 @@
 import { OccasionPage, type OccasionContent } from "@/components/occasion-page";
+import { PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -16,6 +17,7 @@ const content: OccasionContent = {
   title: "Gutes Essen für Teams, Kunden und Gäste",
   intro:
     "Ob Workshop-Lunch für zwölf oder Sommerfest für hundert: Wir liefern mediterrane Küche verzehrfertig ins Büro oder an Ihre Eventlocation – pünktlich, sauber verpackt und mit Rechnung für Ihre Buchhaltung.",
+  image: PHOTOS.fingerfoodBuffet,
   includedTitle: "Was Sie von uns bekommen",
   included: [
     "Lunch für Meetings, Schulungen und Workshops – verzehrfertig geliefert",
@@ -26,9 +28,9 @@ const content: OccasionContent = {
     "Rechnung mit ausgewiesener Mehrwertsteuer",
   ],
   ideas: [
-    { title: "Pranzo im Büro", text: "Pasta, Salat, Focaccia und etwas Süßes – ein warmes Mittagessen, das das Team zusammenbringt." },
-    { title: "Empfang & Networking", text: "Fingerfood, das sich mit einer Hand essen lässt, während die andere das Glas hält." },
-    { title: "Sommerfest & Weihnachtsfeier", text: "Buffet oder Menü, auf Wunsch mit Servicepersonal – damit sich alle aufs Feiern konzentrieren." },
+    { title: "Pranzo im Büro", text: "Pasta, Salat, Focaccia und etwas Süßes – ein warmes Mittagessen, das das Team zusammenbringt.", image: PHOTOS.vitello },
+    { title: "Empfang & Networking", text: "Fingerfood, das sich mit einer Hand essen lässt, während die andere das Glas hält.", image: PHOTOS.miniBurgerCaprese },
+    { title: "Sommerfest & Weihnachtsfeier", text: "Buffet oder Menü, auf Wunsch mit Servicepersonal – damit sich alle aufs Feiern konzentrieren.", image: PHOTOS.buffet },
   ],
   planning: [
     { title: "Uhrzeit & Zugang", text: "Nennen Sie uns Lieferzeit, Etage und Ansprechpartner am Empfang – dann klappt die Übergabe reibungslos." },

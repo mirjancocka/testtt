@@ -1,4 +1,5 @@
 import { OccasionPage, type OccasionContent } from "@/components/occasion-page";
+import { PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -16,6 +17,7 @@ const content: OccasionContent = {
   title: "Ein Hochzeitsessen, über das noch lange gesprochen wird",
   intro:
     "Mediterrane Küche für Ihren großen Tag – vom Sektempfang über das Abendessen bis zum Mitternachtssnack. Wir stimmen das Catering auf Ihre Location, Ihren Ablauf und Ihre Gäste ab.",
+  image: PHOTOS.festtafel,
   includedTitle: "Was wir für Ihre Hochzeit übernehmen",
   included: [
     "Persönliche Beratung zu Menü, Ablauf und Mengen – passend zu Ihrer Location",
@@ -26,10 +28,11 @@ const content: OccasionContent = {
     "Ein schriftliches Angebot mit allen Positionen, damit Ihr Budget planbar bleibt",
   ],
   ideas: [
-    { title: "Aperitivo & Sektempfang", text: "Kleine Happen nach der Trauung, während die Fotos entstehen – im Stehen, ohne Besteck." },
-    { title: "Buffet Mediterraneo", text: "Antipasti, Pasta, Hauptgerichte und Dolci zum Selbstbedienen. Locker, gesellig, für jede Gästezahl." },
-    { title: "Gesetztes Menü", text: "Mehrere Gänge, am Tisch serviert. Festlich und ruhig – ideal für die Reden zwischen den Gängen." },
+    { title: "Aperitivo & Sektempfang", text: "Kleine Happen nach der Trauung, während die Fotos entstehen – im Stehen, ohne Besteck.", image: PHOTOS.lachstatar },
+    { title: "Buffet Mediterraneo", text: "Antipasti, Pasta, Hauptgerichte und Dolci zum Selbstbedienen. Locker, gesellig, für jede Gästezahl.", image: PHOTOS.buffet },
+    { title: "Gesetztes Menü", text: "Mehrere Gänge, am Tisch serviert. Festlich und ruhig – ideal für die Reden zwischen den Gängen.", image: PHOTOS.festsaal },
   ],
+  gallery: { title: "So decken wir für Feiern ein", photos: [PHOTOS.festsaal, PHOTOS.vitello, PHOTOS.abendgesellschaft, PHOTOS.dessert, PHOTOS.blaetterteig] },
   planning: [
     { title: "Früh anfragen", text: "Samstage zwischen Mai und September sind schnell vergeben. Eine Anfrage reserviert noch nichts, gibt Ihnen aber einen Überblick." },
     { title: "Location klären", text: "Gibt es eine Küche, Strom für Warmhaltetechnik, Platz fürs Buffet? Nennen Sie uns die Location – wir klären die Details mit Ihnen." },

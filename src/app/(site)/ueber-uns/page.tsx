@@ -2,7 +2,8 @@ import Link from "next/link";
 import { IconArrow } from "@/components/icons";
 import { SunRow } from "@/components/illustrations";
 import { JsonLd } from "@/components/json-ld";
-import { CtaBand, PageHero } from "@/components/sections";
+import { CtaBand, PageHero, PhotoGallery } from "@/components/sections";
+import { PHOTOS, ROOM_GALLERY } from "@/lib/photos";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -25,6 +26,7 @@ export default function UeberUnsPage() {
         eyebrow="Über uns"
         title="Mediterrane Küche aus Wedel – für Ihre Feste"
         intro="Al Sole Catering bringt die Küche des Südens an Ihren Tisch: zur Hochzeit, ins Büro oder in den Garten. Mit Sorgfalt gekocht, pünktlich geliefert und auf Wunsch von uns serviert."
+        image={PHOTOS.buffet}
       />
       <section className="container-page mt-20">
         <SunRow className="h-3 w-28 text-saffron" />
@@ -40,6 +42,13 @@ export default function UeberUnsPage() {
         <Link href="/kontakt" className="mt-12 inline-flex items-center gap-2 font-semibold text-terracotta">
           Lernen Sie uns kennen <IconArrow />
         </Link>
+      </section>
+      <section aria-labelledby="einblicke" className="container-page mt-24">
+        <p className="eyebrow">Einblicke</p>
+        <h2 id="einblicke" className="mt-2 max-w-2xl text-3xl md:text-4xl">Feiern, für die wir gekocht und gedeckt haben</h2>
+        <div className="mt-10">
+          <PhotoGallery photos={ROOM_GALLERY} label="Fotos von eingedeckten Feiern" />
+        </div>
       </section>
       <CtaBand title="Wir freuen uns auf Ihr Fest." text="Erzählen Sie uns, was Sie planen – wir melden uns mit Ideen und einem Angebot." />
       <JsonLd data={breadcrumbJsonLd([{ name: "Startseite", path: "/" }, { name: "Über uns", path: "/ueber-uns" }])} />

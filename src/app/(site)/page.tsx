@@ -1,11 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ElbeSun, SunRow } from "@/components/illustrations";
+import { SunRow } from "@/components/illustrations";
 import { IconArrow, IconBuffet, IconFingerfood, IconLunch, IconMenu } from "@/components/icons";
 import { PackageCard } from "@/components/package-card";
 import { PostcodeChecker } from "@/components/postcode-checker";
-import { CtaBand, FaqList } from "@/components/sections";
+import { CtaBand, FaqList, PhotoGallery } from "@/components/sections";
 import { FAQS } from "@/lib/content";
 import { getPublishedPackages } from "@/lib/packages";
+import { FOOD_GALLERY, PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
@@ -20,18 +22,21 @@ const OCCASIONS = [
   {
     href: "/hochzeitscatering",
     title: "Hochzeiten",
+    image: PHOTOS.festtafel,
     text: "Vom Sektempfang bis zum Mitternachtssnack – abgestimmt auf Ihre Location und Ihren Ablauf.",
     tone: "bg-terracotta text-cream",
   },
   {
     href: "/firmencatering",
     title: "Firmen & Büro",
+    image: PHOTOS.fingerfoodBuffet,
     text: "Lunch für Meetings, Fingerfood für den Empfang, Buffet für die Sommerfeier – mit Rechnung für Ihre Buchhaltung.",
     tone: "bg-sea text-cream",
   },
   {
     href: "/private-feiern",
     title: "Private Feiern",
+    image: PHOTOS.geburtstag,
     text: "Geburtstag, Taufe, Jubiläum oder Gartenfest: Sie feiern, wir kümmern uns ums Essen.",
     tone: "bg-olive text-cream",
   },
@@ -79,7 +84,21 @@ export default async function HomePage() {
             </ul>
           </div>
           <div className="relative">
-            <ElbeSun className="h-auto w-full drop-shadow-[0_30px_60px_rgba(43,33,25,0.18)]" />
+            <Image
+              src={PHOTOS.miniBurgerBunt.src}
+              alt={PHOTOS.miniBurgerBunt.alt}
+              priority
+              placeholder="blur"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="aspect-[5/4] w-full rounded-[2rem] object-cover shadow-[0_30px_60px_rgba(43,33,25,0.18)]"
+            />
+            <Image
+              src={PHOTOS.lachstatar.src}
+              alt={PHOTOS.lachstatar.alt}
+              placeholder="blur"
+              sizes="(min-width: 1024px) 16vw, 35vw"
+              className="absolute -bottom-8 left-3 aspect-square w-[38%] rounded-[1.5rem] object-cover ring-[6px] ring-cream shadow-[0_20px_40px_rgba(43,33,25,0.2)] md:-left-8"
+            />
           </div>
         </div>
       </section>
@@ -94,13 +113,23 @@ export default async function HomePage() {
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {OCCASIONS.map((o) => (
-            <Link key={o.href} href={o.href} className={`group flex min-h-[17rem] flex-col justify-between rounded-[var(--radius-card)] p-7 transition-transform hover:-translate-y-1 ${o.tone}`}>
-              <h3 className="text-3xl">{o.title}</h3>
-              <div>
-                <p className="leading-relaxed">{o.text}</p>
-                <span className="mt-5 inline-flex items-center gap-2 font-semibold">
-                  Mehr erfahren <IconArrow className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </span>
+            <Link key={o.href} href={o.href} className={`group flex flex-col overflow-hidden rounded-[var(--radius-card)] transition-transform hover:-translate-y-1 ${o.tone}`}>
+              <Image
+                src={o.image.src}
+                alt=""
+                placeholder="blur"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="aspect-[4/3] w-full object-cover"
+                style={{ objectPosition: o.image.position }}
+              />
+              <div className="flex flex-1 flex-col justify-between gap-5 p-7">
+                <h3 className="text-3xl">{o.title}</h3>
+                <div>
+                  <p className="leading-relaxed">{o.text}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 font-semibold">
+                    Mehr erfahren <IconArrow className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
               </div>
             </Link>
           ))}
@@ -127,6 +156,14 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="kueche" className="container-page mt-24 md:mt-32">
+        <p className="eyebrow">Aus unserer Küche</p>
+        <h2 id="kueche" className="mt-2 max-w-2xl text-3xl md:text-5xl">Mediterran, frisch und mit Liebe angerichtet</h2>
+        <div className="mt-10">
+          <PhotoGallery photos={FOOD_GALLERY} label="Fotos von Speisen aus unserer Küche" />
         </div>
       </section>
 

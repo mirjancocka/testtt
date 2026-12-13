@@ -4,6 +4,7 @@
  * All pages become sections of one index.html routed by #hash; forms run in preview mode.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import sharp from "sharp";
 import { join } from "node:path";
 import { BUDGETS, FORMATS, OCCASIONS, SERVICE_LEVELS } from "../../src/lib/enquiry-schema";
 import { defaultSettings } from "../../src/lib/settings-schema";
@@ -46,6 +47,32 @@ function rewriteLinks(html: string): string {
     .replace(/ target="_blank"(?=[^>]*href="#)/g, "");
 }
 
+const savedImages = new Map<string, string>();
+
+/** Points next/image tags at local copies, scaled down for the preview. */
+async function localizeImages(html: string): Promise<string> {
+  const tags = html.match(/<img\b[^>]*>/g) ?? [];
+  for (const tag of tags) {
+    const src = /src="\/_next\/image\?url=([^&"]+)/.exec(tag)?.[1];
+    if (!src) continue;
+    const original = decodeURIComponent(src);
+    let local = savedImages.get(original);
+    if (!local) {
+      const name = original.split("/").pop()!.replace(/\.[0-9a-f]{6,}\./, ".");
+      local = `images/${name.replace(/\.\w+$/, ".webp")}`;
+      const res = await fetch(`${BASE}${original}`);
+      const buf = await sharp(Buffer.from(await res.arrayBuffer())).resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();
+      writeFileSync(join(OUT, local), buf);
+      savedImages.set(original, local);
+    }
+    const next = tag
+      .replace(/ srcSet="[^"]*"| srcset="[^"]*"| sizes="[^"]*"/g, "")
+      .replace(/ src="[^"]*"/, ` src="${local}"`);
+    html = html.replace(tag, next);
+  }
+  return html;
+}
+
 async function get(path: string) {
   const res = await fetch(BASE + path);
   if (!res.ok) throw new Error(`${path}: ${res.status}`);
@@ -53,7 +80,7 @@ async function get(path: string) {
 }
 
 async function main() {
-  mkdirSync(OUT, { recursive: true });
+  mkdirSync(join(OUT, "images"), { recursive: true });
   const home = await get("/");
 
   // stylesheet + fonts
@@ -84,7 +111,7 @@ async function main() {
       const end = main.indexOf("</form>", start) + "</form>".length;
       main = main.slice(0, start) + '<div id="quote-root"></div>' + main.slice(end);
     }
-    sections += `<div data-page="${page.id}" data-title="${page.title}"${page.id === "start" ? "" : " hidden"}>${rewriteLinks(main)}</div>\n`;
+    sections += `<div data-page="${page.id}" data-title="${page.title}"${page.id === "start" ? "" : " hidden"}>${rewriteLinks(await localizeImages(main))}</div>\n`;
   }
 
   const data = {
@@ -128,7 +155,7 @@ ${mobileCta}
 </body>
 </html>`;
   writeFileSync(join(OUT, "index.html"), doc);
-  console.log(`preview built: ${Object.keys(PAGES).length} pages, ${fonts.size} font-face rules replaced, ${(doc.length / 1024).toFixed(0)} KB html`);
+  console.log(`preview built: ${Object.keys(PAGES).length} pages, ${fonts.size} font-face rules replaced, ${savedImages.size} photos, ${(doc.length / 1024).toFixed(0)} KB html`);
 }
 
 main().catch((e) => {

@@ -1,4 +1,5 @@
 import { OccasionPage, type OccasionContent } from "@/components/occasion-page";
+import { PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -16,6 +17,7 @@ const content: OccasionContent = {
   title: "Sie feiern. Wir kümmern uns ums Essen.",
   intro:
     "Geburtstag im Garten, Taufe im Gemeindehaus, Jubiläum im Lieblingslokal: Wir liefern mediterranes Essen für Ihre Feier – als Buffet, Fingerfood oder Menü.",
+  image: PHOTOS.geburtstag,
   includedTitle: "Damit Ihre Feier entspannt bleibt",
   included: [
     "Buffet, Fingerfood oder Menü – passend zu Gästezahl und Raum",
@@ -25,10 +27,11 @@ const content: OccasionContent = {
     "Klare Angebote mit Preisen inklusive Mehrwertsteuer",
   ],
   ideas: [
-    { title: "Gartenfest", text: "Antipasti, Salate und Warmes vom Buffet – unkompliziert für einen langen Nachmittag." },
-    { title: "Familienfeier", text: "Taufe, Kommunion, Konfirmation: ein Buffet, das Groß und Klein schmeckt." },
-    { title: "Runder Geburtstag", text: "Fingerfood zum Anstoßen, später ein warmes Buffet – oder ein gesetztes Menü im kleinen Kreis." },
+    { title: "Gartenfest", text: "Antipasti, Salate und Warmes vom Buffet – unkompliziert für einen langen Nachmittag.", image: PHOTOS.calamari },
+    { title: "Familienfeier", text: "Taufe, Kommunion, Konfirmation: ein Buffet, das Groß und Klein schmeckt.", image: PHOTOS.garnelen },
+    { title: "Runder Geburtstag", text: "Fingerfood zum Anstoßen, später ein warmes Buffet – oder ein gesetztes Menü im kleinen Kreis.", image: PHOTOS.baellchen },
   ],
+  gallery: { title: "Gedeckte Tafeln für Ihre Feier", photos: [PHOTOS.abendgesellschaft, PHOTOS.festtafel, PHOTOS.festsaal, PHOTOS.roastbeef, PHOTOS.dessert] },
   planning: [
     { title: "Platz fürs Buffet", text: "Ein bis zwei Tische mit etwas Raum drumherum genügen meist. Wir sagen Ihnen vorab, was wir brauchen." },
     { title: "Geschirr & Besteck", text: "Klären Sie, ob Sie eigenes Geschirr nutzen möchten. Was wir mitbringen können, steht im Angebot." },

@@ -1,17 +1,52 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Faq } from "@/lib/content";
+import type { Photo } from "@/lib/photos";
 import { IconArrow } from "./icons";
 
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, intro, image, children }: { eyebrow: string; title: string; intro: string; image?: Photo; children?: React.ReactNode }) {
   return (
     <section className="border-b border-sand/70 bg-linen/60">
-      <div className="container-page py-14 md:py-20">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl text-4xl leading-[1.08] md:text-6xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft md:text-xl">{intro}</p>
-        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      <div className={`container-page py-14 md:py-20 ${image ? "grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14" : ""}`}>
+        <div>
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl leading-[1.08] md:text-6xl">{title}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft md:text-xl">{intro}</p>
+          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+        </div>
+        {image && (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            priority
+            placeholder="blur"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_30px_60px_rgba(43,33,25,0.16)] lg:aspect-[4/5]"
+            style={{ objectPosition: image.position }}
+          />
+        )}
       </div>
     </section>
+  );
+}
+
+/** Photo mosaic: the first picture is shown large, the rest fill the grid. */
+export function PhotoGallery({ photos, label }: { photos: Photo[]; label: string }) {
+  return (
+    <ul aria-label={label} className="grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[13rem] md:grid-cols-4 md:gap-4">
+      {photos.map((p, i) => (
+        <li key={p.alt} className={`overflow-hidden rounded-[var(--radius-card)] bg-sand ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
+          <Image
+            src={p.src}
+            alt={p.alt}
+            placeholder="blur"
+            sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+            style={{ objectPosition: p.position }}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }
 
