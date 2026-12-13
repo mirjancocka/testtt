@@ -16,6 +16,7 @@
 - [ ] Resend domain verified, `RESEND_API_KEY`/`MAIL_FROM` set, test enquiry received
 - [ ] Optional: Stripe live keys + webhook, test payment refunded
 - [ ] Backups: Supabase Pro or daily `pg_dump`
+- [ ] Set `ALLOW_INDEXING=true` in Vercel and redeploy (search engines are blocked until then)
 
 ## Content
 - [ ] Review the four sample menus, set prices including VAT, publish
