@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { db } from "./db";
 import { euroDe } from "./document-math";
 import { renderDocumentPdf, pdfFilename } from "./document-pdf";
-import { documentLink, getDocument, logDocEvent, sellerSnapshot, type DocumentRow } from "./documents";
+import { documentLink, getDocument, logDocEvent, replacedInvoiceStorno, sellerSnapshot, type DocumentRow } from "./documents";
 import { deliverMail } from "./email";
 import { siteUrl } from "./format";
 import { paymentsEnabled } from "./payments";
@@ -15,6 +15,7 @@ export async function defaultMail(doc: DocumentRow) {
   const s = await getSettings();
   const isOffer = doc.kind === "offer";
   const storno = doc.title.startsWith("Stornorechnung");
+  const replaced = await replacedInvoiceStorno(doc);
   const label = isOffer ? "Angebot" : storno ? "Stornorechnung" : "Rechnung";
   const subject = `Ihr${isOffer ? "" : "e"} ${label} ${doc.number ?? ""} von ${s.businessName}`.replace(/\s+/g, " ").trim();
   const lines = [
@@ -24,7 +25,9 @@ export async function defaultMail(doc: DocumentRow) {
       ? `vielen Dank für Ihre Anfrage. Anbei erhalten Sie unser Angebot ${doc.number ?? ""} über ${euroDe(doc.gross_cents)}${doc.valid_until ? ` (gültig bis ${fmt(doc.valid_until)})` : ""}.`
       : storno
         ? `anbei erhalten Sie die Stornorechnung ${doc.number ?? ""}.`
-        : `anbei erhalten Sie unsere Rechnung ${doc.number ?? ""} über ${euroDe(doc.gross_cents)}${doc.due_date ? `, zahlbar bis ${fmt(doc.due_date)}` : ""}.`,
+        : replaced
+          ? `wie besprochen erhalten Sie anbei die korrigierte Rechnung ${doc.number ?? ""} über ${euroDe(doc.gross_cents)}${doc.due_date ? `, zahlbar bis ${fmt(doc.due_date)}` : ""}. Sie ersetzt die Rechnung ${doc.source_number ?? ""}; die zugehörige Stornorechnung ${replaced.number ?? ""} liegt ebenfalls bei. Bitte zahlen Sie nur den Betrag der neuen Rechnung.`
+          : `anbei erhalten Sie unsere Rechnung ${doc.number ?? ""} über ${euroDe(doc.gross_cents)}${doc.due_date ? `, zahlbar bis ${fmt(doc.due_date)}` : ""}.`,
     "",
     isOffer ? "Sie können das Angebot auch online ansehen und mit einem Klick annehmen:" : "Online ansehen und herunterladen:",
     "{link}",
@@ -55,7 +58,13 @@ export async function sendDocument(id: string, to: string, subject: string, text
   const doc = await getDocument(id);
   if (!doc || doc.row.status === "draft") return { ok: false as const, error: "Bitte das Dokument zuerst abschließen." };
   const row = doc.row;
-  const pdf = await renderDocumentPdf(row, await sellerSnapshot());
+  const seller = await sellerSnapshot();
+  const pdf = await renderDocumentPdf(row, seller);
+  // a corrected invoice goes out together with the cancellation of the invoice it replaces
+  const replaced = await replacedInvoiceStorno(row);
+  const stornoAttachment = replaced
+    ? [{ filename: pdfFilename(replaced), content: Buffer.from(await renderDocumentPdf(replaced, seller)), contentType: "application/pdf" }]
+    : [];
   let body = text.includes("{link}") ? text.replaceAll("{link}", documentLink(row)) : `${text}\n\n${documentLink(row)}`;
   const payLink = await ensurePaymentLink(row);
   if (payLink) body += `\n\nBequem online bezahlen:\n${payLink}`;
@@ -67,7 +76,7 @@ export async function sendDocument(id: string, to: string, subject: string, text
     buttonLabel: (url) =>
       url.includes("/zahlung/") ? "Jetzt online bezahlen" : row.kind === "offer" ? "Angebot ansehen & annehmen" : "Rechnung online ansehen",
     replyTo: s.email ?? undefined,
-    attachments: [{ filename: pdfFilename(row), content: Buffer.from(pdf), contentType: "application/pdf" }],
+    attachments: [{ filename: pdfFilename(row), content: Buffer.from(pdf), contentType: "application/pdf" }, ...stornoAttachment],
   });
   if (!res.ok) {
     await logDocEvent(id, actor, `E-Mail an ${to} fehlgeschlagen: ${res.error.slice(0, 160)}`);

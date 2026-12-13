@@ -1,4 +1,5 @@
 import { bookedEvents, buildCalendar, tokenMatches } from "@/lib/calendar-feed";
+import { alertMinutes, getReminderSettings } from "@/lib/reminders";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   if (!(await tokenMatches(token))) {
     return new Response("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex" } });
   }
-  const body = buildCalendar(await bookedEvents());
+  const [rows, cfg] = await Promise.all([bookedEvents(), getReminderSettings()]);
+  const body = buildCalendar(rows, new Date(), alertMinutes(cfg.calendarAlert));
   return new Response(body, {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",

@@ -38,6 +38,7 @@ test("calendar feed: private link lists booked events and can be revoked", async
     expect(ics).toMatch(/DTEND;TZID=Europe\/Berlin:\d{8}T010000/); // past midnight → next day
     expect(ics).toContain("LOCATION:Al Sole\\, Strandbaddamm 3\\, 22880 Wedel");
     expect(ics).not.toContain(other);
+    expect(ics).toMatch(/BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:[^\r]+\r\nTRIGGER:-PT\d+M\r\nEND:VALARM/);
     for (const line of (await res.text()).split("\r\n")) expect(Buffer.byteLength(line)).toBeLessThanOrEqual(75);
 
     expect((await request.get("/api/kalender/falsch-falsch-falsch-falsch-falsch-1234.ics")).status()).toBe(404);

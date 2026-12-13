@@ -336,3 +336,48 @@ export async function cancelInvoice(id: string, userId: string): Promise<{ ok: t
   await logDocEvent(id, userId, `Storniert durch ${fin.number}`);
   return { ok: true, id: stornoId };
 }
+
+/**
+ * "Korrigieren": a sent document must not be changed in place (GoBD for invoices; for offers the
+ * customer may already have the old version). Instead:
+ *  - invoice → cancellation invoice for the original + new editable draft that replaces it
+ *  - offer   → old version is withdrawn (status cancelled) + new editable draft
+ */
+export async function correctDocument(id: string, userId: string): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
+  const doc = await getDocument(id);
+  if (!doc) return { ok: false, error: "Dokument nicht gefunden." };
+  const r = doc.row;
+  if (r.status === "draft") return { ok: false, error: "Entwürfe können direkt bearbeitet werden." };
+  if (r.status === "cancelled") return { ok: false, error: "Dieses Dokument ist bereits storniert." };
+  if (r.title.startsWith("Stornorechnung")) return { ok: false, error: "Eine Stornorechnung kann nicht korrigiert werden." };
+
+  if (r.kind === "invoice") {
+    const storno = await cancelInvoice(id, userId);
+    if (!storno.ok) return storno;
+    const [st] = await db()<{ number: string }[]>`select number from documents where id = ${storno.id}`;
+    const newId = await copyToDraft(id, "invoice", userId);
+    if (!newId) return { ok: false, error: "Neue Rechnung konnte nicht erstellt werden." };
+    const note = `Diese Rechnung ersetzt die Rechnung ${r.number} (storniert mit ${st.number}).`;
+    await db()`update documents set intro = ${`${note}\n\n${r.intro ?? ""}`.trim()}, updated_at = now() where id = ${newId}`;
+    await logDocEvent(newId, userId, `Korrektur zu ${r.number} – ersetzt die stornierte Rechnung`);
+    return { ok: true, id: newId };
+  }
+
+  const newId = await copyToDraft(id, "offer", userId);
+  if (!newId) return { ok: false, error: "Neue Version konnte nicht erstellt werden." };
+  await db()`update documents set status = 'cancelled', cancelled_at = now(), updated_at = now() where id = ${id}`;
+  await logDocEvent(id, userId, "Ersetzt durch neue Version (zur Änderung zurückgezogen)");
+  await logDocEvent(newId, userId, `Neue Version von Angebot ${r.number}`);
+  return { ok: true, id: newId };
+}
+
+/** For a corrected invoice: the cancellation invoice of the invoice it replaces (sent along with it). */
+export async function replacedInvoiceStorno(doc: Pick<DocumentRow, "kind" | "source_id" | "title">) {
+  if (doc.kind !== "invoice" || !doc.source_id || doc.title.startsWith("Stornorechnung")) return null;
+  const [st] = await db()<{ id: string }[]>`
+    select s.id from documents s join documents o on o.id = s.source_id
+     where o.id = ${doc.source_id} and o.kind = 'invoice' and o.status = 'cancelled'
+       and s.title like 'Stornorechnung%' and s.status <> 'draft'
+     order by s.created_at desc limit 1`;
+  return st ? (await getDocument(st.id))?.row ?? null : null;
+}

@@ -68,7 +68,13 @@ export default async function PublicDocumentPage({ params }: { params: Promise<{
           </div>
         )}
         {d.status === "paid" && <p className="rounded-xl bg-olive/10 p-4 font-medium text-olive-dark">Diese Rechnung ist bezahlt. Vielen Dank!</p>}
-        {d.status === "cancelled" && <p className="rounded-xl bg-linen p-4">Dieses Dokument wurde storniert.</p>}
+        {d.status === "cancelled" && (
+          <p className="rounded-xl bg-linen p-4">
+            {d.kind === "offer"
+              ? "Dieses Angebot wurde durch eine neue Version ersetzt. Sie haben sie per E-Mail erhalten – bei Fragen rufen Sie uns gern an."
+              : "Diese Rechnung wurde storniert."}
+          </p>
+        )}
         {d.status === "declined" && <p className="rounded-xl bg-linen p-4">Dieses Angebot ist nicht mehr gültig.</p>}
       </div>
     </div>

@@ -5,9 +5,10 @@ import { SmtpFields } from "@/components/admin/smtp-fields";
 import { purgeOldEnquiriesAction, saveSettingsAction } from "@/lib/admin-actions";
 import { requireUser } from "@/lib/auth";
 import { getBilling } from "@/lib/billing";
-import { calendarFeedAction, saveBillingAction, saveMailSettingsAction, saveMailTemplatesAction, sendConfirmationPreviewAction, testMailAction } from "@/lib/document-actions";
+import { calendarFeedAction, saveBillingAction, saveRemindersAction, saveMailSettingsAction, saveMailTemplatesAction, sendConfirmationPreviewAction, testMailAction } from "@/lib/document-actions";
 import { getMailTemplates } from "@/lib/mail-templates";
 import { calendarFeedUrl, getCalendarToken } from "@/lib/calendar-feed";
+import { CALENDAR_ALERT_OPTIONS, REMINDER_DAY_OPTIONS, getReminderSettings } from "@/lib/reminders";
 import { mailTransport } from "@/lib/email";
 import { getMailSettings } from "@/lib/mail-settings";
 import { paymentsEnabled } from "@/lib/payments";
@@ -29,7 +30,7 @@ function F({ name, label, value, hint, type = "text", placeholder }: { name: str
 export default async function SettingsPage() {
   await requireUser("owner");
   const [s, mailCfg, billing, transport, tpl] = await Promise.all([getSettings(), getMailSettings(), getBilling(), mailTransport(), getMailTemplates()]);
-  const calToken = await getCalendarToken();
+  const [calToken, rem] = await Promise.all([getCalendarToken(), getReminderSettings()]);
   const mailOn = transport !== null;
   // remount the template form and preview when the saved texts change (e.g. after "Standardtexte")
   const tplKey = createHash("sha1").update(JSON.stringify([tpl, s])).digest("hex");
@@ -205,6 +206,37 @@ export default async function SettingsPage() {
           ) : (
             <SubmitButton name="op" value="on">Kalender-Link erstellen</SubmitButton>
           )}
+        </ActionForm>
+        <ActionForm action={saveRemindersAction} className="space-y-5 border-t border-sand pt-5">
+          <h3 className="text-lg font-semibold">Erinnerungen</h3>
+          <div>
+            <label htmlFor="calendarAlert" className="field-label">Erinnerung im Kalender</label>
+            <select id="calendarAlert" name="calendarAlert" defaultValue={rem.calendarAlert} className="input sm:max-w-xs" aria-describedby="calendarAlert-hint">
+              {CALENDAR_ALERT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            </select>
+            <p id="calendarAlert-hint" className="field-hint">
+              Wird in den Kalender-Link geschrieben. iPhone/Apple übernimmt sie. Google Kalender und Outlook nutzen bei abonnierten Kalendern meist ihre eigenen Einstellungen –
+              in Google: Kalendereinstellungen → „Al Sole – Buchungen“ → Terminbenachrichtigungen.
+            </p>
+          </div>
+          <fieldset>
+            <legend className="field-label">Erinnerungs-E-Mail an {s.notificationEmail ?? s.email ?? "(keine Benachrichtigungs-E-Mail hinterlegt)"}</legend>
+            <label className="mt-1 flex items-center gap-2">
+              <input type="checkbox" name="emailEnabled" defaultChecked={rem.emailEnabled} className="h-5 w-5" /> Erinnerungs-E-Mails senden (jeden Morgen, ca. 6–7 Uhr)
+            </label>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {REMINDER_DAY_OPTIONS.map((o) => (
+                <label key={o.value} className="flex items-center gap-2">
+                  <input type="checkbox" name="emailDays" value={o.value} defaultChecked={rem.emailDays.includes(o.value)} className="h-5 w-5" /> {o.label}
+                </label>
+              ))}
+            </div>
+            <p className="field-hint">Betrifft Anfragen mit Status „Gebucht“. Jede Erinnerung wird nur einmal verschickt; mehrere Termine am selben Morgen kommen in einer E-Mail.</p>
+          </fieldset>
+          <div className="flex flex-wrap gap-3">
+            <SubmitButton>Erinnerungen speichern</SubmitButton>
+            <SubmitButton variant="secondary" name="op" value="run">Jetzt prüfen &amp; senden</SubmitButton>
+          </div>
         </ActionForm>
         <details className="rounded-lg bg-cream/60 p-4 text-sm">
           <summary className="cursor-pointer font-semibold">So abonnieren Sie den Kalender</summary>

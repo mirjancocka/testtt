@@ -31,7 +31,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => {
   const sql = testDb();
-  await sql`delete from settings where key in ('mail', 'billing', 'mailTemplates')`;
+  await sql`delete from settings where key in ('mail', 'billing', 'mailTemplates', 'reminders')`;
   await sql`delete from documents where customer_email like '%@example.test'`;
   await sql.end();
   await new Promise<void>((r) => server.close(() => r()));
@@ -47,11 +47,16 @@ async function login(page: Page) {
 
 const TEAM = "team-notify@example.test";
 let savedSite: unknown = undefined;
-/** Points the team notification at the test inbox; restored in afterAll. */
+test.beforeAll(async () => {
+  const sql = testDb();
+  const [row] = await sql<{ value: unknown }[]>`select value from settings where key = 'site'`;
+  savedSite = row?.value ?? null;
+  await sql.end();
+});
+/** Points the team notification at the test inbox (direct DB write; restored in afterAll). */
 async function setTeamAddress() {
   const sql = testDb();
   const [row] = await sql<{ value: Record<string, unknown> }[]>`select value from settings where key = 'site'`;
-  savedSite = row?.value ?? null;
   const next = { ...(row?.value ?? {}), notificationEmail: TEAM };
   await sql`insert into settings (key, value, updated_at) values ('site', ${sql.json(next as never)}, now())
     on conflict (key) do update set value = excluded.value, updated_at = now()`;
@@ -233,10 +238,35 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     const inv = await waitForMail("kundin@example.test", new RegExp(invNumber));
     expect(inv.attachments[0].filename).toBe(`Rechnung-${invNumber}.pdf`);
 
+    // customer wants a change: correct the sent invoice (storno + editable copy)
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Rechnung korrigieren" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Rechnung \(Entwurf\)/);
+    await expect(page.getByText(new RegExp(`Die alte Rechnung ${invNumber} wurde storniert`))).toBeVisible();
+    await expect(page.getByLabel("Einleitung")).toHaveValue(new RegExp(`ersetzt die Rechnung ${invNumber}`));
+    await page.getByRole("listitem", { name: "Position 1" }).getByLabel("Menge").fill("45");
+    // 45 × 29,50 = 1.327,50 + 59,00 = 1.386,50
+    await expect(page.getByTestId("doc-total")).toHaveText(/1\.386,50/);
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Abschließen & Nummer vergeben" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Rechnung RE-\d{4}-\d{4}/);
+    const newNumber = (await page.getByRole("heading", { level: 1 }).textContent())!.match(/RE-\d{4}-\d{4}/)![0];
+    expect(newNumber).not.toBe(invNumber);
+    await page.getByRole("button", { name: "Rechnung senden" }).click();
+    await expect(page.getByText("Gesendet an kundin@example.test.")).toBeVisible();
+    const corrected = await waitForMail("kundin@example.test", new RegExp(newNumber));
+    expect(corrected.text).toContain(`Sie ersetzt die Rechnung ${invNumber}`);
+    expect(corrected.attachments.map((a) => a.filename)).toEqual([`Rechnung-${newNumber}.pdf`, expect.stringMatching(/^(Storno)?[Rr]echnung-RE-\d{4}-\d{4}\.pdf$/)]);
+    // the old invoice is now cancelled and cannot be corrected again
+    const sqlc = testDb();
+    const [old] = await sqlc<{ status: string }[]>`select status from documents where number = ${invNumber}`;
+    await sqlc.end();
+    expect(old.status).toBe("cancelled");
+
     page.once("dialog", (d) => d.accept());
     await page.getByRole("button", { name: "Rechnung stornieren" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Stornorechnung RE-\d{4}-\d{4}/);
-    await expect(page.getByText("-1.239,00 €").first()).toBeVisible();
+    await expect(page.getByText("-1.386,50 €").first()).toBeVisible();
 
   } finally {
     if (needsAddress) {
@@ -247,4 +277,56 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
       await expect(page.getByText("Einstellungen gespeichert.")).toBeVisible();
     }
   }
+});
+
+test("booking reminders: digest mail for booked events, sent only once", async ({ page, request }) => {
+  const sql = testDb();
+  const ref = `AS-2099-R${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  await sql`insert into enquiries (reference, kind, status, occasion, event_date, event_time, guests, city, name, phone, email, consent_at)
+    values (${ref}, 'quote', 'booked', 'geburtstag', (now() at time zone 'Europe/Berlin')::date + 1, '18:00', 35, 'Wedel', 'Erinnerung Testkunde', '0410 999', 'rem@example.test', now())`;
+  await sql.end();
+  await setTeamAddress();
+
+  // the cron endpoint is closed without the secret
+  expect((await request.get("/api/cron/erinnerungen")).status()).toBe(401);
+
+  await login(page);
+  await page.goto("/admin/einstellungen#kalender");
+  const section = page.locator("#kalender");
+  await section.getByLabel("Erinnerung im Kalender").selectOption("3h");
+  await section.getByRole("checkbox", { name: "1 Tag vorher" }).check();
+  await section.getByRole("button", { name: "Erinnerungen speichern" }).click();
+  await expect(section.getByText("Erinnerungen gespeichert.")).toBeVisible();
+
+  await section.getByRole("button", { name: "Jetzt prüfen & senden" }).click();
+  await expect(section.getByText(/Erinnerung für \d+ Buchung\(en\) an team-notify@example.test gesendet/)).toBeVisible();
+  const mail = await waitForMail(TEAM, /^Erinnerung/);
+  expect(mail.text).toContain("Morgen:");
+  expect(mail.text).toContain("Erinnerung Testkunde, 35 Gäste, in Wedel · Tel. 0410 999");
+
+  // second run: nothing new
+  await page.reload();
+  await section.getByRole("button", { name: "Jetzt prüfen & senden" }).click();
+  await expect(section.getByText(/Nichts gesendet: Keine anstehenden Buchungen/)).toBeVisible();
+});
+
+test("offer change: new version, old offer withdrawn for the customer", async ({ page }) => {
+  const sql = testDb();
+  const token = `chg${Math.random().toString(36).slice(2)}${"x".repeat(24)}`.slice(0, 32);
+  const num = `AN-2099-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+  const [doc] = await sql`insert into documents (kind, status, number, token, customer_name, customer_email, title, intro, closing, issue_date, prices_gross, items)
+    values ('offer', 'open', ${num}, ${token}, 'Version Kunde', 'version@example.test', 'Catering Test', 'Hallo', '', current_date, true,
+            ${sql.json([{ description: "Buffet", quantity: 10, unit: "Pers.", unitPriceCents: 2500, vatRate: 7 }] as never)}) returning id`;
+  await sql.end();
+  await login(page);
+  await page.goto(`/admin/dokumente/${doc.id}`);
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Angebot ändern" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Angebot \(Entwurf\)/);
+  await expect(page.getByText(new RegExp(`Das alte Angebot ${num} ist zurückgezogen`))).toBeVisible();
+  await expect(page.getByLabel("Betreff")).toHaveValue("Catering Test");
+
+  await page.goto(`/dokument/${token}`);
+  await expect(page.getByText("Dieses Angebot wurde durch eine neue Version ersetzt.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Angebot verbindlich annehmen" })).toHaveCount(0);
 });

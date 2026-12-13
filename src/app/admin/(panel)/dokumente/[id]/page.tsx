@@ -4,7 +4,7 @@ import { ActionForm, AInput, ATextarea, ConfirmButton, CopyButton, FieldError, S
 import { DocStatus } from "@/components/admin/doc-status";
 import { DocumentEditor } from "@/components/admin/document-editor";
 import { requireUser } from "@/lib/auth";
-import { cancelInvoiceAction, copyDocumentAction, deleteDraftAction, sendDocumentAction, setDocumentStatusAction } from "@/lib/document-actions";
+import { cancelInvoiceAction, copyDocumentAction, correctDocumentAction, deleteDraftAction, sendDocumentAction, setDocumentStatusAction } from "@/lib/document-actions";
 import { defaultMail } from "@/lib/document-mail";
 import { computeTotals, euroDe, qtyDe } from "@/lib/document-math";
 import { editorContext, valuesFromRow } from "@/lib/document-prefill";
@@ -14,7 +14,7 @@ import { dateDe, dateTimeDe } from "@/lib/format";
 
 export const metadata = { title: "Dokument" };
 
-type SP = Promise<{ gespeichert?: string; abgeschlossen?: string; kopie?: string; storno?: string; hinweis?: string }>;
+type SP = Promise<{ gespeichert?: string; abgeschlossen?: string; kopie?: string; storno?: string; korrektur?: string; hinweis?: string }>;
 
 export default async function DocumentPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
   const user = await requireUser();
@@ -28,6 +28,10 @@ export default async function DocumentPage({ params, searchParams }: { params: P
     (sp.gespeichert && "Entwurf gespeichert.") ||
     (sp.abgeschlossen && `${label} ${d.number} abgeschlossen. Sie können es jetzt an die Kundin bzw. den Kunden senden.`) ||
     (sp.kopie && "Kopie als neuer Entwurf erstellt.") ||
+    (sp.korrektur &&
+      (d.kind === "invoice"
+        ? `Korrektur-Entwurf erstellt. Die alte Rechnung ${d.source_number ?? ""} wurde storniert (Stornorechnung erstellt). Ändern Sie jetzt, was nötig ist, schließen Sie die Rechnung ab und senden Sie sie – die Stornorechnung wird automatisch mitgeschickt.`
+        : `Neue Version erstellt. Das alte Angebot ${d.source_number ?? ""} ist zurückgezogen und kann nicht mehr angenommen werden. Ändern Sie jetzt, was nötig ist, und senden Sie die neue Version.`)) ||
     (sp.storno && "Stornorechnung erstellt – die ursprüngliche Rechnung ist als storniert markiert.") ||
     null;
 
@@ -215,6 +219,24 @@ export default async function DocumentPage({ params, searchParams }: { params: P
                   <button type="submit" className="btn btn-secondary !min-h-10 !py-2 text-sm">{b.label}</button>
                 </form>
               ))}
+              {!isDraft && d.status !== "cancelled" && !d.title.startsWith("Stornorechnung") && user.role === "owner" && (
+                <form action={correctDocumentAction} className="w-full rounded-lg bg-cream/60 p-4">
+                  <input type="hidden" name="id" value={d.id} />
+                  <ConfirmButton
+                    message={
+                      d.kind === "invoice"
+                        ? `Rechnung ${d.number} korrigieren?\n\nRechtlich darf eine verschickte Rechnung nicht geändert werden. Deshalb wird sie storniert (Stornorechnung mit eigener Nummer) und Sie erhalten eine bearbeitbare Kopie als neue Rechnung.`
+                        : `Angebot ${d.number} ändern?\n\nDas aktuelle Angebot wird zurückgezogen (der Kunde kann es nicht mehr annehmen) und Sie erhalten eine bearbeitbare neue Version.`
+                    }
+                    className="btn btn-primary !min-h-10 !py-2 text-sm"
+                  >
+                    {d.kind === "invoice" ? "Rechnung korrigieren" : "Angebot ändern"}
+                  </ConfirmButton>
+                  <p className="mt-2 text-xs text-ink-soft">
+                    {d.kind === "invoice" ? "Storniert diese Rechnung und öffnet eine bearbeitbare Kopie." : "Zieht dieses Angebot zurück und öffnet eine bearbeitbare neue Version."}
+                  </p>
+                </form>
+              )}
               {d.kind === "offer" && (
                 <form action={copyDocumentAction}>
                   <input type="hidden" name="id" value={d.id} />

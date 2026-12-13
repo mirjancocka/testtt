@@ -116,7 +116,7 @@ const VTIMEZONE = [
 /** Default length of a timed event when the customer gave no end time. */
 const DEFAULT_HOURS = 4;
 
-export function eventLines(e: Row, now = new Date()): string[] {
+export function eventLines(e: Row, now = new Date(), alertMin: number | null = null): string[] {
   const d = e.details ?? {};
   const occasion = e.occasion ? labelFor(OCCASIONS, e.occasion) : "Catering";
   const who = e.company ? `${e.company} (${e.name})` : e.name;
@@ -149,17 +149,25 @@ export function eventLines(e: Row, now = new Date()): string[] {
   ].filter(Boolean).join("\n");
   lines.push(`SUMMARY:${esc(summary)}`);
   if (place) lines.push(`LOCATION:${esc(place)}`);
-  lines.push(`DESCRIPTION:${esc(desc)}`, `URL:${admin}`, "STATUS:CONFIRMED", "TRANSP:OPAQUE", "END:VEVENT");
+  lines.push(`DESCRIPTION:${esc(desc)}`, `URL:${admin}`, "STATUS:CONFIRMED", "TRANSP:OPAQUE");
+  if (alertMin) {
+    // all-day events start at midnight: remind at 9:00 (same day for hour options, else N days before)
+    const trigger = start
+      ? `-PT${alertMin}M`
+      : alertMin < 1440 ? "PT9H" : `-PT${(alertMin / 60) - 9}H`;
+    lines.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(summary)}`, `TRIGGER:${trigger}`, "END:VALARM");
+  }
+  lines.push("END:VEVENT");
   return lines;
 }
 
-export function buildCalendar(rows: Row[], now = new Date()): string {
+export function buildCalendar(rows: Row[], now = new Date(), alertMin: number | null = null): string {
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Al Sole Catering//Buchungen//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "X-WR-CALNAME:Al Sole – Buchungen", "X-WR-TIMEZONE:Europe/Berlin",
     "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H",
     ...VTIMEZONE,
-    ...rows.flatMap((r) => eventLines(r, now)),
+    ...rows.flatMap((r) => eventLines(r, now, alertMin)),
     "END:VCALENDAR",
   ];
   return lines.map(fold).join("\r\n") + "\r\n";

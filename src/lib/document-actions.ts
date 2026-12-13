@@ -186,6 +186,17 @@ export async function cancelInvoiceAction(fd: FormData) {
   redirect(`/admin/dokumente/${id}?hinweis=${encodeURIComponent(res.error)}`);
 }
 
+export async function correctDocumentAction(fd: FormData) {
+  const user = await requireUser("owner");
+  const id = str(fd, "id");
+  if (!isUuid(id)) return;
+  const { correctDocument } = await import("./documents");
+  const res = await correctDocument(id, user.id);
+  revalidatePath("/admin/dokumente");
+  if (res.ok) redirect(`/admin/dokumente/${res.id}?korrektur=1`);
+  redirect(`/admin/dokumente/${id}?hinweis=${encodeURIComponent(res.error)}`);
+}
+
 export async function deleteDraftAction(fd: FormData) {
   await requireUser();
   const id = str(fd, "id");
@@ -314,4 +325,24 @@ export async function calendarFeedAction(_: FormState, fd: FormData): Promise<Fo
       ? "Neuer Link erstellt. Der alte Link funktioniert nicht mehr – bitte im Kalender neu abonnieren."
       : "Kalender-Link erstellt. Kopieren Sie ihn und abonnieren Sie ihn in Outlook oder Google Kalender.",
   };
+}
+
+export async function saveRemindersAction(_: FormState, fd: FormData): Promise<FormState> {
+  await requireUser("owner");
+  const { reminderSettingsSchema, saveReminderSettings, runBookingReminders } = await import("./reminders");
+  if (fd.get("op") === "run") {
+    const r = await runBookingReminders({ force: true });
+    return r.sent
+      ? { ok: true, message: `Erinnerung für ${r.events} Buchung(en) an ${r.to} gesendet.` }
+      : { ok: !r.reason?.includes("nicht gesendet"), message: `Nichts gesendet: ${r.reason}` };
+  }
+  const parsed = reminderSettingsSchema.safeParse({
+    emailEnabled: fd.get("emailEnabled") === "on",
+    emailDays: fd.getAll("emailDays").map(Number).filter((n) => Number.isInteger(n)),
+    calendarAlert: str(fd, "calendarAlert"),
+  });
+  if (!parsed.success) return { message: "Bitte Eingaben prüfen." };
+  await saveReminderSettings(parsed.data);
+  revalidatePath("/admin/einstellungen");
+  return { ok: true, message: "Erinnerungen gespeichert." };
 }
