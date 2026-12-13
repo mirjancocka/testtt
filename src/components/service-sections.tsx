@@ -69,7 +69,7 @@ export function FactStrip({ areaCount }: { areaCount: number }) {
     { big: "Al Sole", small: "Restaurant am Wedeler Strandbad" },
     { big: "Angebot", small: "Unverbindlich & schriftlich vorab" },
     { big: "Ihre Wahl", small: "Lieferung, Aufbau oder Service" },
-    { big: `${areaCount} Orte`, small: "Wedel, Elbvororte & Kreis Pinneberg" },
+    { big: `${areaCount} Orte`, small: "Wedel, ganz Hamburg & Kreis Pinneberg" },
   ];
   return (
     <div className="container-page -mt-8 relative z-10">
@@ -91,7 +91,7 @@ const PROMISES = [
   { title: "Schriftliches Angebot", text: "Sie sehen vorab, was enthalten ist: Speisen, Mengen, Service und Lieferung. Verbindlich wird es erst mit Ihrer Zusage." },
   { title: "Allergene gekennzeichnet", text: "Mit jedem Angebot erhalten Sie eine Übersicht der Allergene. Vegetarische und vegane Alternativen planen wir mit ein." },
   { title: "So viel Service, wie Sie möchten", text: "Nur liefern, liefern und aufbauen oder mit Servicepersonal – Sie entscheiden, wie viel Sie selbst übernehmen." },
-  { title: "Kurze Wege", text: "Von Wedel aus beliefern wir die Elbvororte, den Hamburger Westen und den Kreis Pinneberg – frisch und auf kurzen Wegen." },
+  { title: "Kurze Wege", text: "Von Wedel aus beliefern wir ganz Hamburg und den Kreis Pinneberg – frisch aus unserer eigenen Küche." },
 ];
 
 export function Promises() {

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PAGES = ["/", "/hochzeitscatering", "/firmencatering", "/private-feiern", "/menues", "/liefergebiet", "/ueber-uns", "/faq", "/kontakt", "/anfrage", "/impressum", "/datenschutz",
   "/eventlocation-wedel", "/seminare-wedel", "/weihnachtsfeier-catering", "/sommerfest-catering", "/geburtstag-catering", "/trauerfeier-catering",
-  "/hochzeitscatering/blankenese", "/trauerfeier-catering/pinneberg", "/fingerfood-catering", "/weihnachts-catering", "/weihnachts-catering/wedel", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese"];
+  "/hochzeitscatering/blankenese", "/trauerfeier-catering/pinneberg", "/fingerfood-catering", "/weihnachts-catering", "/weihnachts-catering/wedel", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese", "/catering-hamburg"];
 
 for (const path of PAGES) {
   test(`page ${path} renders with SEO basics and no console errors`, async ({ page }) => {
@@ -67,7 +67,11 @@ test("robots, sitemap and structured data", async ({ page, request }) => {
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/hochzeitscatering");
-  expect(sitemap).toContain("/fingerfood-catering/blankenese");
+  expect(sitemap).toContain("/catering-hamburg");
+  expect(sitemap).toContain("/liefergebiet/blankenese");
+  // service×town and occasion×town pages are noindex and stay out of the sitemap
+  expect(sitemap).not.toContain("/fingerfood-catering/blankenese");
+  expect(sitemap).not.toContain("/hochzeitscatering/blankenese");
   expect(sitemap).not.toContain("/admin");
   await page.goto("/");
   const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent ?? "{}")));
@@ -102,6 +106,12 @@ test("postcode checker answers for in- and out-of-area codes", async ({ page }) 
   await input.fill("22880");
   await page.getByRole("button", { name: "Prüfen" }).click();
   await expect(page.getByText(/22880 gehört zu unserem Liefergebiet \(Wedel\)/)).toBeVisible();
+  // all of Hamburg is covered through postcode ranges
+  for (const plz of ["20095", "21029", "21109", "22305"]) {
+    await input.fill(plz);
+    await page.getByRole("button", { name: "Prüfen" }).click();
+    await expect(page.getByText(new RegExp(`${plz} gehört zu unserem Liefergebiet \\(Hamburg`))).toBeVisible();
+  }
   await input.fill("80331");
   await page.getByRole("button", { name: "Prüfen" }).click();
   await expect(page.getByText("80331 liegt außerhalb unseres Standard-Liefergebiets.")).toBeVisible();
@@ -163,4 +173,20 @@ test("occasion town pages: hochzeitscatering in Blankenese links services and pr
   await page.getByRole("link", { name: "Angebot für Blankenese anfragen" }).first().click();
   await expect(page).toHaveURL(/anlass=hochzeit&plz=22587/);
   expect((await page.goto("/hochzeitscatering/muenchen"))?.status()).toBe(404);
+});
+
+test("titles stay short and combination pages are noindex", async ({ page }) => {
+  for (const path of ["/", "/fingerfood-catering", "/liefergebiet/blankenese", "/seminare-wedel", "/catering-hamburg", "/fingerfood-catering/blankenese", "/hochzeitscatering/rissen"]) {
+    await page.goto(path);
+    const title = await page.title();
+    expect(title.length, `${path}: ${title}`).toBeLessThanOrEqual(62);
+    expect(title.match(/Al Sole/g)?.length ?? 0, `${path}: ${title}`).toBe(1);
+  }
+  for (const path of ["/fingerfood-catering/blankenese", "/hochzeitscatering/rissen"]) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /(^|, )follow/);
+  }
+  await page.goto("/liefergebiet/blankenese");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });

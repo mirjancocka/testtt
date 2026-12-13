@@ -231,7 +231,7 @@ export async function saveSettingsAction(_: FormState, fd: FormData): Promise<Fo
   if (!parsed.success) {
     const errors = zodErrors(parsed.error);
     if (Object.keys(errors).some((k) => k.startsWith("serviceAreas"))) {
-      errors.serviceAreas = "Format je Zeile: Name: 22880, 22869 (fünfstellige PLZ)";
+      errors.serviceAreas = "Format je Zeile: Name: 22880, 22869 (fünfstellige PLZ oder Bereich wie 20095-20539)";
     }
     return { errors, message: "Bitte Eingaben prüfen." };
   }

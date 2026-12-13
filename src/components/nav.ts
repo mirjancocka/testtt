@@ -18,6 +18,13 @@ export const MAIN_NAV: NavItem[] = [
       { href: "/seminare-wedel", label: "Seminare & Workshops" },
     ],
   },
-  { href: "/liefergebiet", label: "Liefergebiet" },
+  {
+    href: "/liefergebiet",
+    label: "Liefergebiet",
+    children: [
+      { href: "/liefergebiet", label: "Alle Orte & PLZ-Check" },
+      { href: "/catering-hamburg", label: "Catering Hamburg" },
+    ],
+  },
   { href: "/ueber-uns", label: "Über uns" },
 ];

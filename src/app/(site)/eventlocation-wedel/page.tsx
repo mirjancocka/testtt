@@ -8,7 +8,7 @@ import { getSettings } from "@/lib/settings";
 import { telHref } from "@/lib/format";
 
 export const metadata = pageMetadata({
-  title: "Eventlocation in Wedel – feiern im Al Sole am Wasser",
+  title: "Eventlocation Wedel – Feiern am Wasser",
   description:
     "Hochzeit, Geburtstag, Firmenfeier oder Trauerkaffee im Al Sole in Wedel: Räume am Wasser, Küche und Service aus einer Hand. Jetzt Termin anfragen.",
   path: "/eventlocation-wedel",

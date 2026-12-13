@@ -15,9 +15,11 @@ export function occasionTownRoute(slug: string) {
       const t = getTown((await params).ort);
       if (!t) return {};
       return pageMetadata({
-        title: `${o.name} ${shortTown(t)} – Al Sole aus Wedel`,
+        title: `${o.name} ${shortTown(t)}`,
         description: `${o.name} in ${t.name}: ${o.pitch} Jetzt unverbindlich anfragen.`.slice(0, 300),
         path: `/${o.slug}/${t.slug}`,
+        // see [service]/[ort]: visitor pages, not index pages
+        noindex: true,
       });
     },
     Page: async function Page({ params }: P) {

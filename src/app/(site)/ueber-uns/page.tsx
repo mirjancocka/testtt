@@ -16,7 +16,7 @@ const VALUES = [
   { title: "Persönlich statt anonym", text: "Bei uns landen Sie nicht auf einer Plattform, sondern bei den Menschen, die für Sie kochen. Wir hören zu, beraten ehrlich und sagen auch, wenn etwas nicht passt." },
   { title: "Mediterran, saisonal, frisch", text: "Al Sole heißt „in der Sonne“. Unsere Küche lebt von guten Zutaten, einfachen Rezepten und dem Gedanken, dass Essen Menschen an einen Tisch bringt." },
   { title: "Klar und verbindlich", text: "Sie bekommen ein schriftliches Angebot mit allen Positionen – Speisen, Lieferung, Service. Was dort steht, gilt." },
-  { title: "Kurze Wege", text: "Wir kochen in Wedel und liefern in die Nachbarschaft: die Elbvororte, Hamburg-West und den Kreis Pinneberg." },
+  { title: "Kurze Wege", text: "Wir kochen in Wedel und liefern in die Nachbarschaft: ganz Hamburg und den Kreis Pinneberg." },
 ];
 
 export default function UeberUnsPage() {

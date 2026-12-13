@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: P) {
   const s = getService((await params).service);
   if (!s) return {};
   return pageMetadata({
-    title: `${s.name} in Wedel, Hamburg-West & Kreis Pinneberg`,
+    title: `${s.name} Wedel & Hamburg`,
     description: `${s.name} von Al Sole aus Wedel: ${s.pitch} Geliefert nach Blankenese, Rissen, Schenefeld, Pinneberg und Umgebung.`,
     path: `/${s.slug}`,
   });

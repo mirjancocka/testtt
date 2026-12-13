@@ -23,7 +23,7 @@ export function Footer({ settings }: { settings: Settings }) {
         <div className="md:col-span-3">
           <Wordmark name={s.businessName} size="lg" />
           <p className="mt-4 max-w-sm text-cream/75">
-            Catering mit Lieferung aus Wedel – für Hochzeiten, Firmen und Feiern zwischen Elbe und Hamburg-West.
+            Catering mit Lieferung aus Wedel – für Hochzeiten, Firmen und Feiern in Wedel, ganz Hamburg und dem Kreis Pinneberg.
           </p>
           <address translate="no" className="notranslate mt-6 space-y-1 not-italic text-cream/85">
             {address.map((line) => (
@@ -69,6 +69,7 @@ export function Footer({ settings }: { settings: Settings }) {
       <div className="border-t border-cream/15">
         <nav aria-label="Catering in Ihrer Nähe" className="container-page py-6 text-sm text-cream/70">
           <span className="font-semibold text-cream/85">Catering in: </span>
+          <Link href="/catering-hamburg" className="underline-offset-4 hover:text-cream hover:underline">Hamburg</Link>{" · "}
           {TOWNS.map((t, i) => (
             <span key={t.slug}>
               {i > 0 && " · "}

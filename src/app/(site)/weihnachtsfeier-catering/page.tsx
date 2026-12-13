@@ -3,7 +3,7 @@ import { PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Weihnachtsfeier-Catering in Wedel & Hamburg-West",
+  title: "Weihnachtsfeier-Catering in Wedel & Hamburg",
   description:
     "Catering für die Weihnachtsfeier: Buffet, Menü oder Fingerfood aus Wedel – geliefert ins Büro, in Ihre Location oder als Feier bei uns im Al Sole.",
   path: "/weihnachtsfeier-catering",

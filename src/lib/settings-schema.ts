@@ -3,8 +3,27 @@ import * as z from "zod";
 
 export const serviceAreaSchema = z.object({
   name: z.string().trim().min(1).max(80),
-  postalCodes: z.array(z.string().regex(/^\d{5}$/)).max(50),
+  /** "22880" or a range "20095-20539" */
+  postalCodes: z
+    .array(z.string().regex(/^\d{5}(-\d{5})?$/).refine((c) => !c.includes("-") || c.slice(0, 5) <= c.slice(6), "Bereich: kleinere PLZ zuerst"))
+    .max(50),
 });
+
+/** True when the code is listed or falls inside a listed range. */
+export function areaCovers(area: ServiceArea, plz: string): boolean {
+  return area.postalCodes.some((c) => (c.includes("-") ? plz >= c.slice(0, 5) && plz <= c.slice(6) : c === plz));
+}
+
+/** First matching area: list specific places before broad ranges. */
+export function findArea(areas: ServiceArea[], plz: string): ServiceArea | undefined {
+  return areas.find((a) => areaCovers(a, plz));
+}
+
+/** All Hamburg postcode ranges (Hamburg-Mitte to Harburg and Bergedorf). */
+export const HAMBURG_AREA: ServiceArea = {
+  name: "Hamburg (alle Stadtteile)",
+  postalCodes: ["20095-20539", "21029-21039", "21073-21149", "22041-22769"],
+};
 
 const optionalText = (max: number) =>
   z
@@ -77,7 +96,8 @@ export const defaultSettings: Settings = {
     { name: "Nienstedten, Othmarschen & Groß Flottbek", postalCodes: ["22609", "22605", "22607"] },
     { name: "Altona & Ottensen", postalCodes: ["22763", "22765", "22767", "22761"] },
     { name: "Eidelstedt, Lurup & Bahrenfeld", postalCodes: ["22523", "22525", "22527", "22547"] },
+    HAMBURG_AREA,
   ],
   deliveryNote:
-    "Weitere Orte in Hamburg und im Kreis Pinneberg beliefern wir auf Anfrage – schreiben Sie uns einfach Ihre Postleitzahl.",
+    "Wir liefern in ganz Hamburg. Weitere Orte im Kreis Pinneberg beliefern wir auf Anfrage – schreiben Sie uns einfach Ihre Postleitzahl.",
 };

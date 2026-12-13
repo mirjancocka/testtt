@@ -22,7 +22,7 @@ import {
 } from "@/lib/enquiry-schema";
 import { telHref } from "@/lib/format";
 import { PHOTOS } from "@/lib/photos";
-import type { ServiceArea } from "@/lib/settings-schema";
+import { findArea, type ServiceArea } from "@/lib/settings-schema";
 import { ChoiceGroup, Field, Honeypot, ImageChoice } from "./form-fields";
 
 type PackageOption = { slug: string; name: string };
@@ -154,7 +154,7 @@ export function QuoteForm({
     if (errors[errorKey]) setErrors((prev) => ({ ...prev, [errorKey]: "" }));
   };
 
-  const area = /^\d{5}$/.test(values.postalCode) ? areas.find((a) => a.postalCodes.includes(values.postalCode)) : undefined;
+  const area = /^\d{5}$/.test(values.postalCode) ? findArea(areas, values.postalCode) : undefined;
   const shortNotice = values.eventDate && today && values.eventDate < earliestDate(minLeadDays);
   const fewGuests = values.guests !== "" && Number(values.guests) > 0 && Number(values.guests) < minGuests;
   const occasionOptions = values.eventType ? occasionsFor(values.eventType) : [];

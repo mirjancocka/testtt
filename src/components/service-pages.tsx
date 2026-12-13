@@ -82,7 +82,7 @@ export function ServiceHub({ s }: { s: Service }) {
           <p className="eyebrow">Das gehört dazu</p>
           <h2 className="mt-2 text-3xl md:text-4xl">{s.name} von Al Sole</h2>
           <p className="mt-4 max-w-xl leading-relaxed text-ink-soft">
-            Alles aus unserer Küche in Wedel – frisch zubereitet und geliefert in Wedel, die Elbvororte und den Kreis Pinneberg.
+            Alles aus unserer Küche in Wedel – frisch zubereitet und geliefert in Wedel, ganz Hamburg und den Kreis Pinneberg.
           </p>
         </div>
         <Checklist items={s.included} />

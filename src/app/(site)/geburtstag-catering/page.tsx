@@ -3,7 +3,7 @@ import { PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Catering für Geburtstag & Jubiläum in Wedel und Hamburg-West",
+  title: "Geburtstag-Catering Wedel & Hamburg",
   description:
     "Geburtstags-Catering aus Wedel: Fingerfood, Buffet oder Menü für runde Geburtstage und Jubiläen – zu Hause, in Ihrer Location oder bei uns im Al Sole.",
   path: "/geburtstag-catering",

@@ -9,11 +9,11 @@ import { siteUrl } from "@/lib/format";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Al Sole Catering – Catering mit Lieferung in Wedel & Hamburg",
-    template: "%s | Al Sole Catering",
+    default: "Catering Wedel & Hamburg | Al Sole Catering",
+    template: "%s | Al Sole",
   },
   description:
-    "Catering aus Wedel für Hochzeiten, Firmen und private Feiern – geliefert in Wedel, Hamburg-West und den Kreis Pinneberg. Unverbindlich anfragen.",
+    "Catering aus Wedel für Hochzeiten, Firmen und private Feiern – geliefert in Wedel, ganz Hamburg und den Kreis Pinneberg. Unverbindlich anfragen.",
   applicationName: "Al Sole Catering",
   formatDetection: { telephone: false },
 };

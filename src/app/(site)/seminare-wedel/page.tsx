@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = pageMetadata({
-  title: "Seminare & Workshops in Wedel – Seminarraum mit Mittagessen im Al Sole",
+  title: "Seminarraum Wedel – Seminare mit Mittagessen",
   description:
     "Seminar, Schulung oder Workshop im Al Sole in Wedel: Raum am Wasser, Kaffee zum Ankommen und auf Wunsch ein mediterranes Mittagessen. Jetzt unverbindlich anfragen.",
   path: "/seminare-wedel",

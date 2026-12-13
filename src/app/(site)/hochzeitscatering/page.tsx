@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Hochzeitscatering in Wedel & Hamburg",
   description:
-    "Hochzeitscatering aus Wedel: Sektempfang, Buffet oder gesetztes Menü, auf Wunsch mit Servicepersonal – für Ihre Location in Hamburg-West, an der Elbe und im Kreis Pinneberg.",
+    "Hochzeitscatering aus Wedel: Sektempfang, Buffet oder gesetztes Menü, auf Wunsch mit Servicepersonal – für Ihre Location in Hamburg, an der Elbe und im Kreis Pinneberg.",
   path: "/hochzeitscatering",
 });
 

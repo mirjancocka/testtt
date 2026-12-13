@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { db, hasDatabase } from "./db";
-import { defaultSettings, settingsSchema, type Settings } from "./settings-schema";
+import { defaultSettings, findArea, settingsSchema, type Settings } from "./settings-schema";
 
 export const SETTINGS_TAG = "settings";
 
@@ -37,6 +37,6 @@ export async function saveSettings(value: Settings): Promise<void> {
 }
 
 export function deliveryAreaFor(settings: Settings, postalCode: string): string | null {
-  const area = settings.serviceAreas.find((a) => a.postalCodes.includes(postalCode));
+  const area = findArea(settings.serviceAreas, postalCode);
   return area ? area.name : null;
 }

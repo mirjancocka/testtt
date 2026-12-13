@@ -8,9 +8,9 @@ import { getSettings } from "@/lib/settings";
 import { TOWNS, shortTown } from "@/lib/services";
 
 export const metadata = pageMetadata({
-  title: "Liefergebiet: Catering in Wedel, Hamburg-West & Kreis Pinneberg",
+  title: "Liefergebiet: Wedel, Hamburg & Kreis Pinneberg",
   description:
-    "Wir liefern Catering von Wedel aus nach Holm, Schenefeld, Pinneberg, Rissen, Blankenese, Othmarschen, Altona und Umgebung. Prüfen Sie Ihre Postleitzahl.",
+    "Wir liefern Catering von Wedel aus in ganz Hamburg, nach Holm, Schenefeld, Pinneberg, Uetersen und Umgebung. Prüfen Sie Ihre Postleitzahl.",
   path: "/liefergebiet",
 });
 
@@ -21,7 +21,7 @@ export default async function LiefergebietPage() {
       <PageHero
         eyebrow="Liefergebiet"
         title="Catering von Wedel aus – bis zu Ihnen"
-        intro="Unsere Küche liegt in Wedel. Von hier aus beliefern wir die Elbvororte, den Hamburger Westen und den Kreis Pinneberg – frisch und auf kurzen Wegen."
+        intro="Unsere Küche liegt in Wedel. Von hier aus beliefern wir ganz Hamburg und den Kreis Pinneberg – frisch aus unserer eigenen Küche."
       />
       <div className="container-page mt-16 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <section aria-labelledby="orte">
@@ -32,7 +32,7 @@ export default async function LiefergebietPage() {
                 <IconTruck className="mt-0.5 h-6 w-6 shrink-0 text-terracotta" />
                 <div>
                   <p translate="no" className="notranslate font-semibold">{a.name}</p>
-                  <p className="text-sm text-ink-soft">PLZ {a.postalCodes.join(", ")}</p>
+                  <p className="text-sm text-ink-soft">PLZ {a.postalCodes.map((c) => c.replace("-", "–")).join(", ")}</p>
                 </div>
               </li>
             ))}
@@ -64,13 +64,13 @@ export default async function LiefergebietPage() {
             Auch Holm, Hetlingen, Haseldorf und die Haseldorfer Marsch liegen direkt vor unserer Tür. Für Hochzeiten auf dem Land planen wir Anfahrt und Aufbau gemeinsam mit Ihnen und der Location.
           </p>
         </div>
-        <h2 className="mt-16 text-3xl md:text-4xl">Catering in Hamburg-West</h2>
+        <h2 className="mt-16 text-3xl md:text-4xl">Catering in Hamburg</h2>
         <div className="mt-6 grid gap-8 md:grid-cols-2">
           <p className="leading-relaxed text-ink-soft">
             Rissen, Sülldorf, Blankenese und Iserbrook erreichen wir in wenigen Minuten. Weiter Richtung Stadt beliefern wir Osdorf, Nienstedten, Othmarschen, Groß Flottbek, Ottensen und Altona – für Büros ebenso wie für private Feiern.
           </p>
           <p className="leading-relaxed text-ink-soft">
-            Ihr Veranstaltungsort liegt in einem anderen Hamburger Stadtteil? Schreiben Sie uns die Postleitzahl in die Anfrage. Gerade bei größeren Events liefern wir häufig auch über das Standardgebiet hinaus.
+            Und auch darüber hinaus: Wir liefern in ganz Hamburg – von Eimsbüttel, Winterhude und der HafenCity bis Wandsbek, Harburg und Bergedorf. <Link href="/catering-hamburg" className="font-semibold text-terracotta underline underline-offset-4">Mehr zum Catering in Hamburg</Link>.
           </p>
         </div>
         <h2 className="mt-16 text-3xl md:text-4xl">Catering im Kreis Pinneberg</h2>

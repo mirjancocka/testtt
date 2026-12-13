@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import type { ServiceArea } from "@/lib/settings-schema";
+import { findArea, type ServiceArea } from "@/lib/settings-schema";
 
 type Result = { kind: "in"; area: string } | { kind: "out" } | null;
 
@@ -20,7 +20,7 @@ export function PostcodeChecker({ areas, tone = "light" }: { areas: ServiceArea[
       return;
     }
     setError(null);
-    const area = areas.find((a) => a.postalCodes.includes(plz));
+    const area = findArea(areas, plz);
     setResult(area ? { kind: "in", area: area.name } : { kind: "out" });
   }
 

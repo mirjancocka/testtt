@@ -15,9 +15,12 @@ export async function generateMetadata({ params }: P) {
   const t = getTown(ort);
   if (!s || !t) return {};
   return pageMetadata({
-    title: `${s.name} ${shortTown(t)} – Al Sole aus Wedel`,
+    title: `${s.name} ${shortTown(t)}`,
     description: `${s.name} in ${t.name}: ${s.pitch} Frisch aus unserer Küche in Wedel geliefert – jetzt unverbindlich anfragen.`,
     path: `/${s.slug}/${t.slug}`,
+    // Combination pages stay for visitors but are kept out of the index: their text
+    // overlaps too much with the service and town hubs (doorway-page risk).
+    noindex: true,
   });
 }
 

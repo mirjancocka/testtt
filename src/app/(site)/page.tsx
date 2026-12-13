@@ -13,9 +13,10 @@ import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = pageMetadata({
-  title: "Al Sole Catering – Catering mit Lieferung in Wedel & Hamburg",
+  title: "Catering Wedel & Hamburg | Al Sole Catering",
+  absoluteTitle: true,
   description:
-    "Mediterranes Catering aus Wedel: Fingerfood, Buffet und Menüs für Hochzeiten, Firmen und Feiern – geliefert nach Hamburg-West und in den Kreis Pinneberg. Jetzt unverbindlich anfragen.",
+    "Mediterranes Catering aus Wedel: Fingerfood, Buffet und Menüs für Hochzeiten, Firmen und Feiern – geliefert in ganz Hamburg und in den Kreis Pinneberg. Jetzt unverbindlich anfragen.",
   path: "/",
 });
 
@@ -66,7 +67,7 @@ export default async function HomePage() {
       <section className="overflow-hidden">
         <div className="container-page grid items-center gap-10 pb-16 pt-10 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24">
           <div>
-            <p className="eyebrow">Catering mit Lieferung · Wedel & Hamburg-West</p>
+            <p className="eyebrow">Catering mit Lieferung · Wedel & Hamburg</p>
             <h1 className="mt-4 text-[2.7rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
               Mediterran gekocht. <span className="italic text-terracotta">Zu Ihnen</span> gebracht.
             </h1>
@@ -79,7 +80,7 @@ export default async function HomePage() {
             </div>
             <ul className="mt-10 grid max-w-xl grid-cols-1 gap-x-8 gap-y-3 text-[0.95rem] text-ink-soft sm:grid-cols-2">
               <li className="flex items-center gap-2"><Dot /> Persönliches Angebot statt Warenkorb</li>
-              <li className="flex items-center gap-2"><Dot /> Lieferung in Wedel, Hamburg-West & Kreis Pinneberg</li>
+              <li className="flex items-center gap-2"><Dot /> Lieferung in Wedel, ganz Hamburg & Kreis Pinneberg</li>
               <li className="flex items-center gap-2"><Dot /> Vegetarische & vegane Wünsche willkommen</li>
               <li className="flex items-center gap-2"><Dot /> Allergeninfos zu jedem Angebot</li>
             </ul>
@@ -234,7 +235,7 @@ export default async function HomePage() {
             <p className="eyebrow !text-[#f6cf8f]">Liefergebiet</p>
             <h2 id="liefergebiet" className="mt-2 text-3xl md:text-5xl">Liefern wir zu Ihnen?</h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-cream/85">
-              Von Wedel aus beliefern wir die Elbvororte, Hamburg-West und den Kreis Pinneberg. Prüfen Sie Ihre Postleitzahl.
+              Von Wedel aus beliefern wir ganz Hamburg und den Kreis Pinneberg. Prüfen Sie Ihre Postleitzahl.
             </p>
             <Link href="/liefergebiet" className="mt-6 inline-flex items-center gap-2 font-semibold text-[#f6cf8f]">
               Alle Orte im Liefergebiet <IconArrow />

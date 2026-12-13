@@ -17,7 +17,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Wohin liefern Sie?",
-    a: "Wir liefern in Wedel und Umgebung, nach Hamburg-West (u. a. Rissen, Blankenese, Osdorf, Othmarschen, Altona) und in den Kreis Pinneberg. Weitere Orte auf Anfrage – auf unserer Seite zum Liefergebiet können Sie Ihre Postleitzahl prüfen.",
+    a: "Wir liefern in Wedel und Umgebung, in ganz Hamburg (von Rissen und Blankenese bis Wandsbek, Harburg und Bergedorf) und in den Kreis Pinneberg. Weitere Orte auf Anfrage – auf unserer Seite zum Liefergebiet können Sie Ihre Postleitzahl prüfen.",
   },
   {
     q: "Können Sie vegetarisch, vegan oder ohne bestimmte Allergene kochen?",

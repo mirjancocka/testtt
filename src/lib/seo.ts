@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import type { Settings } from "./settings-schema";
 import { siteUrl } from "./format";
 
-export function pageMetadata(opts: { title: string; description: string; path: string; noindex?: boolean }): Metadata {
+export function pageMetadata(opts: { title: string; description: string; path: string; noindex?: boolean; absoluteTitle?: boolean }): Metadata {
   const url = `${siteUrl()}${opts.path}`;
   return {
-    title: opts.title,
+    title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
     alternates: { canonical: url },
     openGraph: {
@@ -17,7 +17,8 @@ export function pageMetadata(opts: { title: string; description: string; path: s
       type: "website",
     },
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
-    robots: opts.noindex ? { index: false, follow: false } : undefined,
+    // noindex pages still pass links on (follow), so the indexed hubs keep their internal links.
+    robots: opts.noindex ? { index: false, follow: true } : undefined,
   };
 }
 
@@ -31,7 +32,7 @@ export function localBusinessJsonLd(s: Settings) {
     name: s.businessName,
     url: base,
     image: `${base}/opengraph-image`,
-    description: "Catering mit Lieferung aus Wedel für Hochzeiten, Firmenfeiern und private Feiern in Wedel, Hamburg-West und dem Kreis Pinneberg.",
+    description: "Catering mit Lieferung aus Wedel für Hochzeiten, Firmenfeiern und private Feiern in Wedel, ganz Hamburg und dem Kreis Pinneberg.",
     areaServed: s.serviceAreas.map((a) => ({ "@type": "Place", name: a.name })),
     knowsAbout: ["Catering", "Hochzeitscatering", "Firmencatering", "Fingerfood", "Buffet"],
   };

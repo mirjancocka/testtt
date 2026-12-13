@@ -3,9 +3,9 @@ import { PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Partyservice für private Feiern in Wedel & Umgebung",
+  title: "Partyservice Wedel & Hamburg – private Feiern",
   description:
-    "Partyservice und Catering für Geburtstag, Taufe, Konfirmation, Jubiläum oder Gartenfest – mediterrane Küche aus Wedel, geliefert nach Hamburg-West und in den Kreis Pinneberg.",
+    "Partyservice und Catering für Geburtstag, Taufe, Konfirmation, Jubiläum oder Gartenfest – mediterrane Küche aus Wedel, geliefert in ganz Hamburg und in den Kreis Pinneberg.",
   path: "/private-feiern",
 });
 
