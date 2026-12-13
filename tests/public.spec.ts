@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const PAGES = ["/", "/hochzeitscatering", "/firmencatering", "/private-feiern", "/menues", "/liefergebiet", "/ueber-uns", "/faq", "/kontakt", "/anfrage", "/impressum", "/datenschutz",
-  "/eventlocation-wedel", "/weihnachtsfeier-catering", "/sommerfest-catering", "/geburtstag-catering", "/trauerfeier-catering",
+  "/eventlocation-wedel", "/seminare-wedel", "/weihnachtsfeier-catering", "/sommerfest-catering", "/geburtstag-catering", "/trauerfeier-catering",
   "/fingerfood-catering", "/weihnachts-catering", "/weihnachts-catering/wedel", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese"];
 
 for (const path of PAGES) {
@@ -138,4 +138,18 @@ test("header dropdowns open and lead to service pages", async ({ page }, info) =
   await nav.getByRole("button", { name: "Catering" }).click();
   await nav.getByRole("link", { name: "Weihnachtsfeier" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Weihnachtsfeier");
+});
+
+test("seminar page leads to the configurator with Al Sole as venue", async ({ page }) => {
+  await page.goto("/seminare-wedel");
+  await page.getByRole("link", { name: "Seminar anfragen" }).first().click();
+  await expect(page).toHaveURL(/anlass=tagung&ort=al-sole/);
+  await expect(page.getByRole("radio", { name: /Firmen-Event/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /^Meeting, Tagung/ })).toBeChecked();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await page.getByRole("radio", { name: /^Business-Lunch/ }).check();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await page.getByRole("radio", { name: /Nur Lieferung/ }).check();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await expect(page.getByRole("radio", { name: /Bei uns im Al Sole/ })).toBeChecked();
 });

@@ -78,6 +78,7 @@ export default async function Page() {
             ["/firmencatering", "Firmenfeier"],
             ["/private-feiern", "Familienfeier"],
             ["/trauerfeier-catering", "Trauerkaffee"],
+            ["/seminare-wedel", "Seminar & Workshop"],
           ].map(([href, label]) => (
             <li key={href}>
               <Link href={href} className="inline-flex items-center gap-2 rounded-full border border-sand bg-white px-4 py-2 font-medium hover:border-terracotta hover:text-terracotta">

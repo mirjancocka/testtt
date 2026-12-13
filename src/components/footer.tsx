@@ -7,6 +7,7 @@ import { Wordmark } from "./logo";
 const KULINARIK = [...SERVICES.map((x) => ({ href: `/${x.slug}`, label: x.navLabel })), { href: "/menues", label: "Menüs & Pakete" }];
 const INFO = [
   { href: "/eventlocation-wedel", label: "Eventlocation" },
+  { href: "/seminare-wedel", label: "Seminare & Workshops" },
   { href: "/ueber-uns", label: "Über uns" },
   { href: "/liefergebiet", label: "Liefergebiet" },
   { href: "/faq", label: "Häufige Fragen" },

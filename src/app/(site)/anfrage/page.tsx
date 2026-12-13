@@ -1,5 +1,5 @@
 import { QuoteForm } from "@/components/quote-form";
-import { FORMATS, OCCASIONS } from "@/lib/enquiry-schema";
+import { FORMATS, OCCASIONS, VENUES } from "@/lib/enquiry-schema";
 import { getPublishedPackages } from "@/lib/packages";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -19,6 +19,7 @@ export default async function AnfragePage({ searchParams }: { searchParams: SP }
   const occasion = OCCASIONS.some((o) => o.value === one("anlass")) ? one("anlass") : "";
   const format = FORMATS.some((f) => f.value === one("art") && f.value !== "dessert") ? one("art") : "";
   const plz = /^\d{5}$/.test(one("plz")) ? one("plz") : "";
+  const venue = VENUES.some((v) => v.value === one("ort")) ? one("ort") : "";
   const menue = packages.some((p) => p.slug === one("menue")) ? one("menue") : "";
 
   return (
@@ -32,7 +33,7 @@ export default async function AnfragePage({ searchParams }: { searchParams: SP }
         </p>
         <div className="mt-10">
           <QuoteForm
-            initial={{ occasion, format, postalCode: plz, packageSlug: menue }}
+            initial={{ occasion, format, postalCode: plz, packageSlug: menue, ...(venue ? { venue } : {}) }}
             packages={packages.map((p) => ({ slug: p.slug, name: p.name }))}
             areas={settings.serviceAreas}
             minLeadDays={settings.minLeadDays}

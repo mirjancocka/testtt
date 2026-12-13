@@ -194,6 +194,7 @@ export const SERVICES: Service[] = [
     ],
     goodFor: [
       { label: "Firmencatering", href: "/firmencatering" },
+      { label: "Seminar im Al Sole", href: "/seminare-wedel" },
       { label: "Weihnachtsfeier", href: "/weihnachtsfeier-catering" },
       { label: "Sommerfest", href: "/sommerfest-catering" },
     ],

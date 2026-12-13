@@ -13,6 +13,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "/sommerfest-catering", priority: 0.8, changeFrequency: "monthly" },
   { path: "/trauerfeier-catering", priority: 0.7, changeFrequency: "monthly" },
   { path: "/eventlocation-wedel", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/seminare-wedel", priority: 0.8, changeFrequency: "monthly" },
   ...SERVICES.map((s) => ({ path: `/${s.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
   ...SERVICES.flatMap((s) => TOWNS.map((t) => ({ path: `/${s.slug}/${t.slug}`, priority: 0.6, changeFrequency: "monthly" as const }))),
   ...TOWNS.map((t) => ({ path: `/liefergebiet/${t.slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
