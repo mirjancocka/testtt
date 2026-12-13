@@ -67,6 +67,8 @@ export default async function SettingsPage() {
           <div className="grid gap-5 sm:grid-cols-2">
             <F name="instagram" label="Instagram-Link" value={s.instagram} placeholder="https://instagram.com/…" />
             <F name="facebook" label="Facebook-Link" value={s.facebook} placeholder="https://facebook.com/…" />
+            <F name="restaurantUrl" label="Website des Restaurants" value={s.restaurantUrl} placeholder="https://alsole.de" hint="Wird in der Fußzeile verlinkt" />
+            <F name="googleProfileUrl" label="Google-Unternehmensprofil" value={s.googleProfileUrl} placeholder="https://maps.app.goo.gl/…" hint="Im Profil auf „Teilen“ → Link kopieren" />
           </div>
         </Section>
 

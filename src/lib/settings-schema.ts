@@ -49,6 +49,8 @@ export const settingsSchema = z.object({
   openingHours: z.array(z.string().trim().min(1).max(80)).max(10),
   instagram: optionalText(200),
   facebook: optionalText(200),
+  restaurantUrl: optionalText(200),
+  googleProfileUrl: optionalText(300),
   notificationEmail: optionalText(120).refine(
     (v) => v === null || z.string().email().safeParse(v).success,
     "Ungültige E-Mail",
@@ -82,6 +84,8 @@ export const defaultSettings: Settings = {
   openingHours: [],
   instagram: null,
   facebook: null,
+  restaurantUrl: "https://alsole.de",
+  googleProfileUrl: null,
   notificationEmail: null,
   minLeadDays: 5,
   minGuests: 10,

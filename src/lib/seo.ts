@@ -47,7 +47,11 @@ export function localBusinessJsonLd(s: Settings) {
       addressCountry: "DE",
     };
   }
-  const sameAs = [s.instagram, s.facebook].filter(Boolean);
+  const sameAs = [s.googleProfileUrl, s.instagram, s.facebook].filter(Boolean);
+  // catering and restaurant are one business at one address
+  if (s.restaurantUrl) {
+    data.parentOrganization = { "@type": "Restaurant", name: s.businessName.replace(/ Catering$/i, ""), url: s.restaurantUrl, ...(data.address ? { address: data.address } : {}) };
+  }
   if (sameAs.length) data.sameAs = sameAs;
   return data;
 }

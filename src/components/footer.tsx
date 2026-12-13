@@ -58,8 +58,17 @@ export function Footer({ settings }: { settings: Settings }) {
           <div className="text-sm font-semibold uppercase tracking-widest text-saffron">Ihr Event planen</div>
           <p className="mt-3 text-cream/75">Sagen Sie uns Datum, Gästezahl und Ort – Sie erhalten ein unverbindliches Angebot.</p>
           <Link href="/anfrage" className="btn btn-light mt-5">Angebot anfragen</Link>
-          {(s.instagram || s.facebook) && (
-            <div className="mt-6 flex gap-4 text-cream/85">
+          {s.restaurantUrl && (
+            <p className="mt-6 text-cream/75">
+              Besuchen Sie auch unser Restaurant:{" "}
+              <a href={s.restaurantUrl} className="font-semibold text-cream underline underline-offset-4 hover:text-saffron">
+                {s.restaurantUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+              </a>
+            </p>
+          )}
+          {(s.instagram || s.facebook || s.googleProfileUrl) && (
+            <div className="mt-4 flex flex-wrap gap-4 text-cream/85">
+              {s.googleProfileUrl && <a href={s.googleProfileUrl} rel="noopener" target="_blank" className="hover:text-saffron">Google-Bewertungen</a>}
               {s.instagram && <a href={s.instagram} rel="noopener" target="_blank" className="hover:text-saffron">Instagram</a>}
               {s.facebook && <a href={s.facebook} rel="noopener" target="_blank" className="hover:text-saffron">Facebook</a>}
             </div>

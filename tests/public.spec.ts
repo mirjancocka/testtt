@@ -80,6 +80,9 @@ test("robots, sitemap and structured data", async ({ page, request }) => {
   // no invented facts: without owner input there is no address or phone
   expect(business?.address).toBeUndefined();
   expect(business?.telephone).toBeUndefined();
+  // catering belongs to the Al Sole restaurant, which is linked from the footer
+  expect(business?.parentOrganization).toMatchObject({ "@type": "Restaurant", name: "Al Sole", url: "https://alsole.de" });
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "alsole.de" })).toHaveAttribute("href", "https://alsole.de");
   const og = await request.get("/opengraph-image");
   expect(og.headers()["content-type"]).toContain("image/png");
 });

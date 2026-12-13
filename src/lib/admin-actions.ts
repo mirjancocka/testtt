@@ -222,6 +222,8 @@ export async function saveSettingsAction(_: FormState, fd: FormData): Promise<Fo
     openingHours: lines(str(fd, "openingHours")),
     instagram: str(fd, "instagram"),
     facebook: str(fd, "facebook"),
+    restaurantUrl: str(fd, "restaurantUrl"),
+    googleProfileUrl: str(fd, "googleProfileUrl"),
     notificationEmail: str(fd, "notificationEmail"),
     minLeadDays: str(fd, "minLeadDays"),
     minGuests: str(fd, "minGuests"),
@@ -235,8 +237,9 @@ export async function saveSettingsAction(_: FormState, fd: FormData): Promise<Fo
     }
     return { errors, message: "Bitte Eingaben prüfen." };
   }
-  for (const url of [parsed.data.instagram, parsed.data.facebook]) {
-    if (url && !/^https:\/\//.test(url)) return { errors: { instagram: "Links müssen mit https:// beginnen" }, message: "Bitte Eingaben prüfen." };
+  const links = { instagram: parsed.data.instagram, facebook: parsed.data.facebook, restaurantUrl: parsed.data.restaurantUrl, googleProfileUrl: parsed.data.googleProfileUrl };
+  for (const [field, url] of Object.entries(links)) {
+    if (url && !/^https:\/\//.test(url)) return { errors: { [field]: "Links müssen mit https:// beginnen" }, message: "Bitte Eingaben prüfen." };
   }
   await saveSettings(parsed.data);
   revalidateTag(SETTINGS_TAG);
