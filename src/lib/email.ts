@@ -1,9 +1,38 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { renderEmail, preheaderFrom, textToBlocks, type Brand } from "./email-html";
 import { smtpConfig, type SmtpConfig } from "./mail-settings";
+import { getSettings } from "./settings";
 
 export type Attachment = { filename: string; content: Buffer; contentType?: string };
-export type Mail = { to: string; subject: string; text: string; replyTo?: string; bcc?: string | null; attachments?: Attachment[] };
+export type Mail = {
+  to: string;
+  subject: string;
+  text: string;
+  /** Ready HTML; without it the text is rendered into the branded layout. */
+  html?: string;
+  /** Label for a button made from a URL standing alone on a line. */
+  buttonLabel?: (url: string) => string;
+  replyTo?: string;
+  bcc?: string | null;
+  attachments?: Attachment[];
+};
+
+export async function emailBrand(): Promise<Brand> {
+  const s = await getSettings();
+  return { name: s.businessName, legalName: s.legalName, street: s.street, postalCode: s.postalCode, city: s.city, phone: s.phone, email: s.email };
+}
+
+async function htmlFor(mail: Mail): Promise<string | undefined> {
+  if (mail.html) return mail.html;
+  try {
+    return renderEmail({ brand: await emailBrand(), blocks: textToBlocks(mail.text, { buttonLabel: mail.buttonLabel }), preheader: preheaderFrom(mail.text) });
+  } catch (err) {
+    // never lose an e-mail over its decoration
+    console.error("[mail] html render failed", (err as Error).message);
+    return undefined;
+  }
+}
 export type MailResult = { ok: true; via: "smtp" | "resend" } | { ok: false; error: string };
 
 /** Which transport would be used right now (for status displays). */
@@ -46,6 +75,7 @@ export async function verifySmtp(): Promise<MailResult> {
  */
 export async function deliverMail(mail: Mail): Promise<MailResult> {
   const smtp = await smtpConfig();
+  const html = smtp || (process.env.RESEND_API_KEY && process.env.MAIL_FROM) ? await htmlFor(mail) : undefined;
   if (smtp) {
     try {
       await transporter(smtp).sendMail({
@@ -56,6 +86,7 @@ export async function deliverMail(mail: Mail): Promise<MailResult> {
         replyTo: mail.replyTo ?? smtp.replyTo ?? undefined,
         subject: mail.subject,
         text: mail.text,
+        html,
         attachments: mail.attachments?.map((a) => ({ filename: a.filename, content: a.content, contentType: a.contentType })),
       });
       return { ok: true, via: "smtp" };
@@ -77,6 +108,7 @@ export async function deliverMail(mail: Mail): Promise<MailResult> {
           bcc: mail.bcc ? [mail.bcc] : undefined,
           subject: mail.subject,
           text: mail.text,
+          html,
           reply_to: mail.replyTo,
           attachments: mail.attachments?.map((a) => ({ filename: a.filename, content: a.content.toString("base64") })),
         }),

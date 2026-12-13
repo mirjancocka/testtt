@@ -1,9 +1,11 @@
+import { createHash } from "node:crypto";
 import { ActionForm, AInput, ATextarea, FieldError, SubmitButton } from "@/components/admin/action-form";
 import { SmtpFields } from "@/components/admin/smtp-fields";
 import { purgeOldEnquiriesAction, saveSettingsAction } from "@/lib/admin-actions";
 import { requireUser } from "@/lib/auth";
 import { getBilling } from "@/lib/billing";
-import { saveBillingAction, saveMailSettingsAction, testMailAction } from "@/lib/document-actions";
+import { saveBillingAction, saveMailSettingsAction, saveMailTemplatesAction, sendConfirmationPreviewAction, testMailAction } from "@/lib/document-actions";
+import { getMailTemplates } from "@/lib/mail-templates";
 import { mailTransport } from "@/lib/email";
 import { getMailSettings } from "@/lib/mail-settings";
 import { paymentsEnabled } from "@/lib/payments";
@@ -24,8 +26,10 @@ function F({ name, label, value, hint, type = "text", placeholder }: { name: str
 
 export default async function SettingsPage() {
   await requireUser("owner");
-  const [s, mailCfg, billing, transport] = await Promise.all([getSettings(), getMailSettings(), getBilling(), mailTransport()]);
+  const [s, mailCfg, billing, transport, tpl] = await Promise.all([getSettings(), getMailSettings(), getBilling(), mailTransport(), getMailTemplates()]);
   const mailOn = transport !== null;
+  // remount the template form and preview when the saved texts change (e.g. after "Standardtexte")
+  const tplKey = createHash("sha1").update(JSON.stringify([tpl, s])).digest("hex");
   return (
     <div className="max-w-3xl space-y-8">
       <div>
@@ -116,6 +120,63 @@ export default async function SettingsPage() {
           </div>
           <SubmitButton variant="secondary">Test-E-Mail senden</SubmitButton>
         </ActionForm>
+      </section>
+
+      <section id="email-texte" className="space-y-5 rounded-xl bg-white p-6 ring-1 ring-sand" aria-labelledby="tpl-h">
+        <div>
+          <h2 id="tpl-h" className="text-xl font-semibold">Bestätigungs-E-Mail an Kunden</h2>
+          <p className="mt-1 text-sm text-ink-soft">
+            Diese E-Mail bekommt jeder Kunde direkt nach dem Absenden des Anfrageformulars – im Al-Sole-Design mit Logo, Foto und Ihren Kontaktdaten.
+            Platzhalter: <code className="rounded bg-linen px-1">{"{name}"}</code> (voller Name), <code className="rounded bg-linen px-1">{"{vorname}"}</code>,{" "}
+            <code className="rounded bg-linen px-1">{"{nummer}"}</code> (Anfragenummer).
+          </p>
+        </div>
+        <ActionForm action={saveMailTemplatesAction} className="space-y-5">
+          <div key={tplKey} className="space-y-5">
+          <F name="confirmSubject" label="Betreff" value={tpl.confirmSubject} />
+          <F name="confirmHeading" label="Überschrift" value={tpl.confirmHeading} hint="Große Zeile oben in der E-Mail – leer lassen zum Weglassen" />
+          <F name="confirmGreeting" label="Anrede" value={tpl.confirmGreeting} />
+          <div>
+            <label htmlFor="confirmIntro" className="field-label">Text</label>
+            <ATextarea id="confirmIntro" name="confirmIntro" rows={4} defaultValue={tpl.confirmIntro} />
+            <FieldError name="confirmIntro" />
+          </div>
+          <label className="flex items-center gap-3 text-[0.95rem]">
+            <input type="checkbox" name="confirmShowDetails" defaultChecked={tpl.confirmShowDetails} className="h-5 w-5 accent-[var(--color-terracotta)]" />
+            Angaben des Kunden (Anlass, Datum, Gäste …) als Übersicht anzeigen
+          </label>
+          <div>
+            <label htmlFor="confirmOutro" className="field-label">Text unter der Übersicht</label>
+            <ATextarea id="confirmOutro" name="confirmOutro" rows={3} defaultValue={tpl.confirmOutro} />
+            <FieldError name="confirmOutro" />
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <F name="confirmButtonLabel" label="Button-Text" value={tpl.confirmButtonLabel} hint="Leer = kein Button" />
+            <F name="confirmButtonUrl" label="Button-Link" value={tpl.confirmButtonUrl} hint="z. B. /menues oder https://instagram.com/…" />
+            <F name="signatureGreeting" label="Grußformel" value={tpl.signatureGreeting} />
+            <F name="signatureName" label="Unterschrift" value={tpl.signatureName} placeholder={s.businessName} hint="z. B. „Maria & das Al-Sole-Team“ – leer = Firmenname" />
+          </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <SubmitButton>Texte speichern</SubmitButton>
+            <SubmitButton variant="secondary" name="reset" value="1" confirm="Alle Texte auf den Standard zurücksetzen?">Standardtexte</SubmitButton>
+          </div>
+        </ActionForm>
+        <div className="border-t border-sand pt-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="font-semibold">Vorschau (mit Beispieldaten)</h3>
+            <a href="/admin/einstellungen/email-vorschau" target="_blank" className="text-sm font-medium text-terracotta underline underline-offset-4">In neuem Fenster öffnen</a>
+          </div>
+          <iframe key={tplKey} title="Vorschau der Bestätigungs-E-Mail" src="/admin/einstellungen/email-vorschau" className="mt-3 h-[44rem] w-full rounded-lg ring-1 ring-sand" />
+          <ActionForm action={sendConfirmationPreviewAction} className="mt-4 flex flex-wrap items-end gap-3">
+            <div className="min-w-[16rem] flex-1">
+              <label htmlFor="previewTo" className="field-label">Vorschau senden an</label>
+              <AInput id="previewTo" name="previewTo" type="email" placeholder="leer = Ihre Login-E-Mail" />
+              <FieldError name="previewTo" />
+            </div>
+            <SubmitButton variant="secondary">Vorschau senden</SubmitButton>
+          </ActionForm>
+        </div>
       </section>
 
       <section id="rechnungsdaten" className="space-y-5 rounded-xl bg-white p-6 ring-1 ring-sand" aria-labelledby="billing-h">

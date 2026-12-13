@@ -31,7 +31,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => {
   const sql = testDb();
-  await sql`delete from settings where key in ('mail', 'billing')`;
+  await sql`delete from settings where key in ('mail', 'billing', 'mailTemplates')`;
   await sql`delete from documents where customer_email like '%@example.test'`;
   await sql.end();
   await new Promise<void>((r) => server.close(() => r()));
@@ -75,7 +75,35 @@ test("SMTP settings: save, verify and send a test mail", async ({ page }) => {
   await smtp.getByLabel("Test-E-Mail senden an").fill("owner-test@example.test");
   await smtp.getByRole("button", { name: "Test-E-Mail senden" }).click();
   await expect(smtp.getByText(/Test-E-Mail an owner-test@example.test gesendet \(SMTP\)/)).toBeVisible();
-  await waitForMail("owner-test@example.test", /Test-E-Mail/);
+  const testMail = await waitForMail("owner-test@example.test", /Test-E-Mail/);
+  // every e-mail goes out branded, with a plain-text part
+  expect(testMail.html).toContain("CATERING");
+  expect(testMail.html).toContain("/email/header.jpg");
+  expect(testMail.text).toContain("Test-E-Mail bestätigt");
+
+  // editable confirmation e-mail
+  const tpl = page.locator("#email-texte");
+  await tpl.getByLabel("Überschrift").fill("Grazie, {vorname}!");
+  await tpl.getByLabel("Text", { exact: true }).fill("wir haben Ihre Anfrage {nummer} erhalten und melden uns heute noch.");
+  await tpl.getByLabel("Unterschrift").fill("Maria & das Al-Sole-Team");
+  await tpl.getByRole("button", { name: "Texte speichern" }).click();
+  await expect(tpl.getByText("E-Mail-Texte gespeichert.")).toBeVisible();
+  const preview = await page.request.get("/admin/einstellungen/email-vorschau");
+  const previewHtml = await preview.text();
+  expect(previewHtml).toContain("Grazie, Erika!");
+  expect(previewHtml).toContain("AS-2026-MUSTR erhalten und melden uns heute noch.");
+  expect(previewHtml).toContain("Maria &amp; das Al-Sole-Team");
+  await expect(tpl.frameLocator("iframe").getByText("Grazie, Erika!")).toBeVisible();
+  await tpl.getByLabel("Vorschau senden an").fill("preview-test@example.test");
+  await tpl.getByRole("button", { name: "Vorschau senden" }).click();
+  await expect(tpl.getByText("Vorschau an preview-test@example.test gesendet.")).toBeVisible();
+  const previewMail = await waitForMail("preview-test@example.test", /\[Vorschau\] Ihre Anfrage bei/);
+  expect(previewMail.html).toContain("Ihre Angaben");
+  expect(previewMail.text).toContain("Ihre Anfragenummer: AS-2026-MUSTR");
+  page.once("dialog", (d) => d.accept());
+  await tpl.getByRole("button", { name: "Standardtexte" }).click();
+  await expect(tpl.getByText("Standardtexte wiederhergestellt.")).toBeVisible();
+  await expect(tpl.getByLabel("Überschrift")).toHaveValue("Vielen Dank für Ihre Anfrage!");
 
   const billing = page.locator("#rechnungsdaten");
   await billing.getByLabel("Steuernummer").fill("18/123/45678");

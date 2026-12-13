@@ -13,6 +13,8 @@ import { sendDocument } from "./document-mail";
 import { cancelInvoice, copyToDraft, createDocument, finalizeDocument, getDocument, isUuid, logDocEvent, updateDraft, type DocumentInput } from "./documents";
 import { deliverMail, verifySmtp } from "./email";
 import { getMailSettings, mailSettingsSchema, saveMailSettings } from "./mail-settings";
+import { defaultMailTemplates, mailTemplatesSchema, saveMailTemplates } from "./mail-templates";
+import { buildConfirmation, SAMPLE_CONFIRMATION } from "./enquiry-mail";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "");
 const opt = (v: string) => (v.trim() === "" ? null : v.trim());
@@ -259,4 +261,38 @@ export async function testMailAction(_: FormState, fd: FormData): Promise<FormSt
     text: `Hallo ${user.name},\n\ndiese Test-E-Mail bestätigt, dass der E-Mail-Versand funktioniert${s.enabled ? ` (SMTP: ${s.host})` : ""}.\n\nViele Grüße\nIhre Website`,
   });
   return res.ok ? { ok: true, message: `Test-E-Mail an ${to} gesendet (${res.via === "smtp" ? "SMTP" : "Resend"}).` } : { message: `Fehlgeschlagen: ${res.error}` };
+}
+
+export async function saveMailTemplatesAction(_: FormState, fd: FormData): Promise<FormState> {
+  await requireUser("owner");
+  if (fd.get("reset") === "1") {
+    await saveMailTemplates(defaultMailTemplates);
+    revalidatePath("/admin/einstellungen");
+    return { ok: true, message: "Standardtexte wiederhergestellt." };
+  }
+  const parsed = mailTemplatesSchema.safeParse({
+    confirmSubject: str(fd, "confirmSubject"),
+    confirmHeading: str(fd, "confirmHeading"),
+    confirmGreeting: str(fd, "confirmGreeting"),
+    confirmIntro: str(fd, "confirmIntro"),
+    confirmShowDetails: fd.get("confirmShowDetails") === "on",
+    confirmOutro: str(fd, "confirmOutro"),
+    confirmButtonLabel: str(fd, "confirmButtonLabel"),
+    confirmButtonUrl: str(fd, "confirmButtonUrl"),
+    signatureGreeting: str(fd, "signatureGreeting"),
+    signatureName: str(fd, "signatureName"),
+  });
+  if (!parsed.success) return { errors: zodErrors(parsed.error), message: "Bitte Eingaben prüfen." };
+  await saveMailTemplates(parsed.data);
+  revalidatePath("/admin/einstellungen");
+  return { ok: true, message: "E-Mail-Texte gespeichert. Die Vorschau unten zeigt den neuen Stand." };
+}
+
+export async function sendConfirmationPreviewAction(_: FormState, fd: FormData): Promise<FormState> {
+  const user = await requireUser("owner");
+  const to = str(fd, "previewTo").trim() || user.email;
+  if (!z.string().email().safeParse(to).success) return { errors: { previewTo: "Ungültige E-Mail" } };
+  const mail = await buildConfirmation(SAMPLE_CONFIRMATION);
+  const res = await deliverMail({ to, bcc: null, ...mail, subject: `[Vorschau] ${mail.subject}` });
+  return res.ok ? { ok: true, message: `Vorschau an ${to} gesendet.` } : { message: `Fehlgeschlagen: ${res.error}` };
 }

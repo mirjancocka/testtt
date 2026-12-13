@@ -1,6 +1,7 @@
 import "server-only";
 import { randomInt } from "node:crypto";
 import { db } from "./db";
+import { sendConfirmation } from "./enquiry-mail";
 import { sendMail } from "./email";
 import { dateDe, siteUrl } from "./format";
 import { getSettings, deliveryAreaFor } from "./settings";
@@ -87,28 +88,7 @@ export async function createQuoteEnquiry(input: QuoteInput): Promise<CreateResul
   ].filter(Boolean) as string[];
 
   await notify(settings.notificationEmail ?? settings.email, reference, row.id, input, lines);
-  await sendMail({
-    to: input.email,
-    subject: `Ihre Anfrage bei ${settings.businessName} (${reference})`,
-    replyTo: settings.email ?? undefined,
-    text: [
-      `Guten Tag ${input.name},`,
-      "",
-      `vielen Dank für Ihre Anfrage. Wir haben sie unter der Nummer ${reference} erhalten und melden uns in der Regel innerhalb von einem Werktag mit Rückfragen oder einem Angebot.`,
-      "",
-      "Ihre Angaben:",
-      ...lines.map((l) => `• ${l}`),
-      "",
-      "Ihre Anfrage ist unverbindlich. Erst mit Ihrer Bestätigung unseres Angebots wird eine Buchung daraus.",
-      "",
-      `Herzliche Grüße`,
-      settings.businessName,
-      settings.phone ? `Telefon ${settings.phone}` : null,
-      siteUrl(),
-    ]
-      .filter((l) => l !== null)
-      .join("\n"),
-  });
+  await sendConfirmation({ to: input.email, name: input.name, reference, lines, replyTo: settings.email ?? undefined });
   return { ok: true, reference, inDeliveryArea, shortNotice };
 }
 

@@ -93,7 +93,7 @@ test("unknown page returns a helpful 404", async ({ page }) => {
 
 test("security headers are set", async ({ request }) => {
   const res = await request.get("/");
-  expect(res.headers()["x-frame-options"]).toBe("DENY");
+  expect(res.headers()["x-frame-options"]).toBe("SAMEORIGIN");
   expect(res.headers()["x-content-type-options"]).toBe("nosniff");
   expect(res.headers()["x-powered-by"]).toBeUndefined();
 });

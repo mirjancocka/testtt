@@ -58,12 +58,14 @@ export async function sendDocument(id: string, to: string, subject: string, text
   const pdf = await renderDocumentPdf(row, await sellerSnapshot());
   let body = text.includes("{link}") ? text.replaceAll("{link}", documentLink(row)) : `${text}\n\n${documentLink(row)}`;
   const payLink = await ensurePaymentLink(row);
-  if (payLink) body += `\n\nBequem online bezahlen: ${payLink}`;
+  if (payLink) body += `\n\nBequem online bezahlen:\n${payLink}`;
   const s = await getSettings();
   const res = await deliverMail({
     to,
     subject,
     text: body,
+    buttonLabel: (url) =>
+      url.includes("/zahlung/") ? "Jetzt online bezahlen" : row.kind === "offer" ? "Angebot ansehen & annehmen" : "Rechnung online ansehen",
     replyTo: s.email ?? undefined,
     attachments: [{ filename: pdfFilename(row), content: Buffer.from(pdf), contentType: "application/pdf" }],
   });
