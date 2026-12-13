@@ -204,6 +204,41 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    slug: "weihnachts-catering",
+    name: "Weihnachts-Catering",
+    navLabel: "Weihnachten",
+    eyebrow: "Kulinarik · Weihnachten",
+    title: "Weihnachts-Catering: festlich essen, entspannt feiern",
+    intro:
+      "Weihnachtsmenü, Weihnachtsbuffet oder festliches Fingerfood – für die Weihnachtsfeier im Büro, das Fest mit der Familie oder den Jahresabschluss mit Kunden. Mediterran gekocht, mit saisonalen Zutaten.",
+    pitch: "ein festliches Weihnachtsmenü, Weihnachtsbuffet oder Fingerfood für Weihnachtsfeier und Familienfest.",
+    image: PHOTOS.abendgesellschaft,
+    included: [
+      "Weihnachtsmenü mit drei oder mehr Gängen, am Tisch serviert",
+      "Weihnachtsbuffet mit warmen und kalten Speisen",
+      "Festliches Fingerfood für den Stehempfang",
+      "Saisonale Zutaten und winterliche Desserts",
+      "Vegetarische und vegane Alternativen",
+      "Auf Wunsch Servicepersonal, Geschirr und Dekoration",
+    ],
+    ideas: [
+      { title: "Weihnachtsmenü", text: "Mehrere Gänge an der festlich gedeckten Tafel – serviert von unserem Team.", image: PHOTOS.festtafel },
+      { title: "Weihnachtsbuffet", text: "Vielfalt für alle: Antipasti, warme Hauptgerichte und Süßes.", image: PHOTOS.buffet },
+      { title: "Winterliche Desserts", text: "Süßes im Glas als festlicher Abschluss.", image: PHOTOS.dessert },
+    ],
+    goodFor: [
+      { label: "Weihnachtsfeier im Unternehmen", href: "/weihnachtsfeier-catering" },
+      { label: "Familienfeier", href: "/private-feiern" },
+      { label: "Feiern im Al Sole", href: "/eventlocation-wedel" },
+      { label: "Firmencatering", href: "/firmencatering" },
+    ],
+    faqs: [
+      { q: "Wann sollte ich Weihnachts-Catering anfragen?", a: "So früh wie möglich – Termine im Dezember sind schnell vergeben. Viele Firmen planen ihre Weihnachtsfeier schon im Spätsommer oder Herbst." },
+      { q: "Liefern Sie auch an den Feiertagen?", a: "Termine rund um Heiligabend und die Feiertage sprechen wir individuell ab. Fragen Sie mit Ihrem Wunschdatum an, dann sagen wir Ihnen, was möglich ist." },
+      { q: "Weihnachtsmenü oder Weihnachtsbuffet – was passt besser?", a: "Ein Menü wirkt festlicher und ruhiger, ein Buffet ist geselliger und bietet mehr Auswahl. Bei größeren Gruppen empfehlen wir oft das Buffet – wir beraten Sie gern." },
+    ],
+  },
+  {
     slug: "dessert-catering",
     name: "Dessert-Catering",
     navLabel: "Desserts",

@@ -132,7 +132,7 @@ function OtherServices({ current, town }: { current: Service; town?: Town }) {
     <section className="container-page mt-20">
       <p className="eyebrow">Weitere Kulinarik</p>
       <h2 className="mt-2 text-3xl md:text-4xl">{town ? <>Mehr Catering in <span translate="no" className="notranslate">{shortTown(town)}</span></> : "Unsere weiteren Catering-Arten"}</h2>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <ul className="mt-8 grid gap-4 grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
         {others.map((o) => (
           <li key={o.slug}>
             <Link href={servicePath(o, town)} className="group block overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-sand hover:ring-terracotta">

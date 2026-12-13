@@ -22,6 +22,8 @@ export type OccasionContent = {
   planning: { title: string; text: string }[];
   faqs: Faq[];
   cta: { title: string; text: string };
+  /** replaces the "Menüs ansehen" button in the hero */
+  secondary?: { href: string; label: string };
 };
 
 export function OccasionPage({ c }: { c: OccasionContent }) {
@@ -29,7 +31,7 @@ export function OccasionPage({ c }: { c: OccasionContent }) {
     <>
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} image={c.image}>
         <Link href={`/anfrage?anlass=${c.occasion}`} className="btn btn-primary">Angebot anfragen <IconArrow /></Link>
-        <Link href="/menues" className="btn btn-secondary">Menüs ansehen</Link>
+        <Link href={c.secondary?.href ?? "/menues"} className="btn btn-secondary">{c.secondary?.label ?? "Menüs ansehen"}</Link>
       </PageHero>
 
       <section className="container-page mt-20 grid gap-12 lg:grid-cols-2 lg:gap-20">

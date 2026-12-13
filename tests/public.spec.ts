@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PAGES = ["/", "/hochzeitscatering", "/firmencatering", "/private-feiern", "/menues", "/liefergebiet", "/ueber-uns", "/faq", "/kontakt", "/anfrage", "/impressum", "/datenschutz",
   "/eventlocation-wedel", "/weihnachtsfeier-catering", "/sommerfest-catering", "/geburtstag-catering", "/trauerfeier-catering",
-  "/fingerfood-catering", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese"];
+  "/fingerfood-catering", "/weihnachts-catering", "/weihnachts-catering/wedel", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese"];
 
 for (const path of PAGES) {
   test(`page ${path} renders with SEO basics and no console errors`, async ({ page }) => {
