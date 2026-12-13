@@ -52,7 +52,7 @@ export default async function KontaktPage() {
             {address && (
               <div>
                 <dt className="text-sm font-semibold uppercase tracking-widest text-ink-soft">Adresse</dt>
-                <dd className="text-lg">{address}</dd>
+                <dd translate="no" className="notranslate text-lg">{address}</dd>
                 <dd className="mt-1">
                   <a href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} rel="noopener" target="_blank" className="font-medium text-terracotta underline underline-offset-4">Route planen</a>
                 </dd>

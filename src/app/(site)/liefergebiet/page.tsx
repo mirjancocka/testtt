@@ -30,7 +30,7 @@ export default async function LiefergebietPage() {
               <li key={a.name} className="flex gap-3 rounded-2xl border border-sand bg-white p-4">
                 <IconTruck className="mt-0.5 h-6 w-6 shrink-0 text-terracotta" />
                 <div>
-                  <p className="font-semibold">{a.name}</p>
+                  <p translate="no" className="notranslate font-semibold">{a.name}</p>
                   <p className="text-sm text-ink-soft">PLZ {a.postalCodes.join(", ")}</p>
                 </div>
               </li>

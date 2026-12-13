@@ -52,7 +52,7 @@ export function PostcodeChecker({ areas, tone = "light" }: { areas: ServiceArea[
       <div aria-live="polite" className="min-h-[1rem]">
         {result?.kind === "in" && (
           <div className={`mt-4 rounded-2xl p-4 ${dark ? "bg-cream/10 text-cream" : "bg-olive/10 text-olive-dark"}`}>
-            <p className="font-semibold">Ja – {plz} gehört zu unserem Liefergebiet ({result.area}).</p>
+            <p className="font-semibold">Ja – {plz} gehört zu unserem Liefergebiet (<span translate="no" className="notranslate">{result.area}</span>).</p>
             <Link href={`/anfrage?plz=${plz}`} className={`mt-2 inline-block font-semibold underline underline-offset-4 ${dark ? "text-[#f6cf8f]" : "text-terracotta"}`}>
               Jetzt unverbindlich anfragen →
             </Link>

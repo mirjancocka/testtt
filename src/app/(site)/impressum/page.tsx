@@ -21,7 +21,7 @@ export default async function ImpressumPage() {
           {s.legalName ?? s.businessName}
           {s.owner && <><br />Inhaber/in bzw. vertreten durch: {s.owner}</>}
           {s.street && <><br />{s.street}</>}
-          {(s.postalCode || s.city) && <><br />{[s.postalCode, s.city].filter(Boolean).join(" ")}</>}
+          {(s.postalCode || s.city) && <><br /><span translate="no" className="notranslate">{[s.postalCode, s.city].filter(Boolean).join(" ")}</span></>}
         </p>
         <h2>Kontakt</h2>
         <p>

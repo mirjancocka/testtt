@@ -6,7 +6,7 @@ export function Wordmark({ name, tagline = "Catering · Events · Wedel", size =
   const brand = name.replace(/ Catering$/i, "");
   const words = tagline.split("·").map((w) => w.trim());
   return (
-    <span className="inline-flex flex-col items-center leading-none">
+    <span translate="no" className="notranslate inline-flex flex-col items-center leading-none">
       <span className={`font-brand font-normal tracking-[0.01em] ${size === "lg" ? "text-[2.6rem]" : "text-[1.9rem]"}`}>{brand}</span>
       <span className={`mt-1 flex items-center gap-[0.55em] font-sans font-medium uppercase tracking-[0.34em] opacity-80 ${size === "lg" ? "text-[0.7rem]" : "text-[0.56rem]"}`}>
         {words.map((w, i) => (

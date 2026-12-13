@@ -27,7 +27,7 @@ export function Footer({ settings }: { settings: Settings }) {
           <p className="mt-4 max-w-sm text-cream/75">
             Catering mit Lieferung aus Wedel – für Hochzeiten, Firmen und Feiern zwischen Elbe und Hamburg-West.
           </p>
-          <address className="mt-6 space-y-1 not-italic text-cream/85">
+          <address translate="no" className="notranslate mt-6 space-y-1 not-italic text-cream/85">
             {address.map((line) => (
               <div key={line}>{line}</div>
             ))}
