@@ -45,6 +45,26 @@ async function login(page: Page) {
   await expect(page).toHaveURL(/\/admin$/);
 }
 
+const TEAM = "team-notify@example.test";
+let savedSite: unknown = undefined;
+/** Points the team notification at the test inbox; restored in afterAll. */
+async function setTeamAddress() {
+  const sql = testDb();
+  const [row] = await sql<{ value: Record<string, unknown> }[]>`select value from settings where key = 'site'`;
+  savedSite = row?.value ?? null;
+  const next = { ...(row?.value ?? {}), notificationEmail: TEAM };
+  await sql`insert into settings (key, value, updated_at) values ('site', ${sql.json(next as never)}, now())
+    on conflict (key) do update set value = excluded.value, updated_at = now()`;
+  await sql.end();
+}
+test.afterAll(async () => {
+  if (savedSite === undefined) return;
+  const sql = testDb();
+  if (savedSite === null) await sql`delete from settings where key = 'site'`;
+  else await sql`update settings set value = ${sql.json(savedSite as never)} where key = 'site'`;
+  await sql.end();
+});
+
 async function waitForMail(to: string, subject: RegExp) {
   await expect.poll(() => inbox.find((m) => JSON.stringify(m.to).includes(to) && subject.test(m.subject ?? "")), { timeout: 15_000 }).toBeTruthy();
   return inbox.find((m) => JSON.stringify(m.to).includes(to) && subject.test(m.subject ?? ""))!;
@@ -163,6 +183,7 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Catering Geburtstag");
     await page.getByLabel("Ich nehme dieses Angebot verbindlich an.").check();
     // a signature is required
+    await setTeamAddress();
     await page.getByRole("button", { name: "Angebot verbindlich annehmen" }).click();
     await expect(page.getByText("Bitte unterschreiben Sie im Feld oben.")).toBeVisible();
     const pad = page.getByTestId("signature-canvas");
@@ -180,6 +201,13 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     const [doc] = await sql<{ id: string; status: string }[]>`select id, status from documents where number = ${number}`;
     await sql.end();
     expect(doc.status).toBe("accepted");
+
+    // the team gets a notification with the signed PDF attached
+    const note = await waitForMail(TEAM, new RegExp(`Angebot ${number} unterschrieben`));
+    expect(note.text).toContain("Erika Kundin hat soeben das Angebot");
+    expect(note.text).toContain("handschriftlich");
+    expect(note.html).toContain("Im Admin öffnen");
+    expect(note.attachments.map((a) => a.contentType)).toContain("application/pdf");
     await page.goto(`/admin/dokumente/${doc.id}`);
     await expect(page.getByText(/Online angenommen und handschriftlich unterschrieben von Erika Kundin/)).toBeVisible();
     await expect(page.getByTestId("signature-image")).toBeVisible();

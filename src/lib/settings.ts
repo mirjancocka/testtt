@@ -19,6 +19,16 @@ const cachedSettings = unstable_cache(loadSettings, ["site-settings"], {
   revalidate: 3600,
 });
 
+/** Uncached read, for rare server-side events (e.g. who gets a notification right now). */
+export async function getSettingsFresh(): Promise<Settings> {
+  if (!hasDatabase()) return defaultSettings;
+  try {
+    return await loadSettings();
+  } catch {
+    return getSettings();
+  }
+}
+
 /** A failed query is thrown inside the cache and caught here, so defaults are never cached in place of real settings. */
 export async function getSettings(): Promise<Settings> {
   if (!hasDatabase()) return defaultSettings;

@@ -3,11 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { db } from "./db";
-import { documentByToken, logDocEvent } from "./documents";
+import { documentByToken, getDocument, logDocEvent, sellerSnapshot } from "./documents";
+import { renderDocumentPdf, pdfFilename } from "./document-pdf";
 import { sendMail } from "./email";
-import { siteUrl } from "./format";
+import { dateDe, dateTimeDe, euro, siteUrl } from "./format";
 import { clientIp, rateLimit } from "./rate-limit";
-import { getSettings } from "./settings";
+import { getSettingsFresh } from "./settings";
 
 export type AcceptState = { ok?: boolean; error?: string } | undefined;
 
@@ -38,15 +39,7 @@ export async function acceptOfferAction(_: AcceptState, fd: FormData): Promise<A
     await db()`insert into enquiry_events (enquiry_id, type, detail) values (${doc.enquiry_id}, 'document', ${`Angebot ${doc.number} online angenommen von ${name}`})`;
     await db()`update enquiries set status = 'booked', updated_at = now() where id = ${doc.enquiry_id} and status in ('new','contacted','quoted')`;
   }
-  const s = await getSettings();
-  const to = s.notificationEmail ?? s.email;
-  if (to) {
-    await sendMail({
-      to,
-      subject: `Angebot ${doc.number} angenommen – ${doc.customer_name}`,
-      text: `${name} hat das Angebot ${doc.number} (${doc.title || "ohne Betreff"}) online angenommen.\n\nIm Admin ansehen: ${siteUrl()}/admin/dokumente/${doc.id}`,
-    });
-  }
+  await notifyOfferAccepted(doc.id, name, signatureKind);
   revalidatePath(`/dokument/${token}`);
   return { ok: true };
 }
@@ -65,4 +58,46 @@ function checkSignature(dataUrl: string): string | null {
   if (width > 2000 || height > 1000) return invalid;
   if (width < 60 && height < 60) return "Die Unterschrift ist zu klein. Bitte unterschreiben Sie im Feld.";
   return null;
+}
+
+/** Tells the team (Einstellungen → Benachrichtigungs-E-Mail) that an offer was signed, with the signed PDF attached. */
+async function notifyOfferAccepted(id: string, signer: string, kind: "drawn" | "typed") {
+  try {
+    const s = await getSettingsFresh();
+    const to = s.notificationEmail ?? s.email;
+    if (!to) return;
+    const doc = (await getDocument(id))?.row;
+    if (!doc) return;
+    let eventLine: string | null = null;
+    if (doc.enquiry_id) {
+      const [e] = await db()<{ event_date: string | null; event_time: string | null; guests: number | null; reference: string }[]>`
+        select to_char(event_date, 'YYYY-MM-DD') as event_date, event_time, guests, reference from enquiries where id = ${doc.enquiry_id}`;
+      if (e?.event_date) eventLine = `${dateDe(e.event_date)}${e.event_time ? `, ${e.event_time} Uhr` : ""}${e.guests ? ` · ${e.guests} Gäste` : ""} (${e.reference})`;
+    }
+    const pdf = await renderDocumentPdf(doc, await sellerSnapshot());
+    const lines = [
+      "Guten Tag,",
+      "",
+      `${signer} hat soeben das Angebot ${doc.number} online angenommen und unterschrieben.`,
+      "",
+      `• Angebot: ${doc.number}${doc.title ? ` – ${doc.title}` : ""}`,
+      `• Kunde: ${doc.customer_name}${doc.customer_email ? ` (${doc.customer_email})` : ""}`,
+      `• Betrag: ${euro(doc.gross_cents)} brutto`,
+      ...(eventLine ? [`• Termin: ${eventLine}`] : []),
+      `• Unterschrift: ${kind === "typed" ? "mit Namen" : "handschriftlich"}, ${dateTimeDe(new Date())} Uhr`,
+      "",
+      "Die unterschriebene Fassung liegt als PDF bei. Die Anfrage steht jetzt auf „Gebucht“ und erscheint im Buchungskalender.",
+      "",
+      `${siteUrl()}/admin/dokumente/${doc.id}`,
+    ];
+    await sendMail({
+      to,
+      subject: `✔ Angebot ${doc.number} unterschrieben – ${doc.customer_name}`,
+      text: lines.join("\n"),
+      buttonLabel: () => "Im Admin öffnen",
+      attachments: [{ filename: pdfFilename(doc), content: Buffer.from(pdf), contentType: "application/pdf" }],
+    });
+  } catch (err) {
+    console.error("offer accepted notification failed", err);
+  }
 }
