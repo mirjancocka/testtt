@@ -22,6 +22,8 @@ export function db(): Sql {
       max: Number(process.env.DATABASE_POOL_MAX ?? 5),
       prepare: false,
       idle_timeout: 20,
+      // fail fast instead of hanging a page render (or a build worker) when the pooler is unreachable
+      connect_timeout: 10,
       onnotice: () => {},
     });
   }

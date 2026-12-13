@@ -60,21 +60,26 @@ export type PackageInput = z.infer<typeof packageSchema>;
 
 
 async function loadPublished(): Promise<Package[]> {
+  return db()<Package[]>`
+    select id, slug, name, category, summary, items, dietary, price_per_person_cents, min_guests, published, sort_order, updated_at
+    from packages where published order by sort_order, name`;
+}
+
+const cachedPublished = unstable_cache(loadPublished, ["published-packages"], {
+  tags: [PACKAGES_TAG],
+  revalidate: 3600,
+});
+
+/** Errors are thrown inside the cache and caught outside, so a failed query is never cached as "no packages". */
+export async function getPublishedPackages(): Promise<Package[]> {
   if (!hasDatabase()) return [];
   try {
-    return await db()<Package[]>`
-      select id, slug, name, category, summary, items, dietary, price_per_person_cents, min_guests, published, sort_order, updated_at
-      from packages where published order by sort_order, name`;
+    return await cachedPublished();
   } catch (err) {
     console.error("[packages] load failed:", (err as Error).message);
     return [];
   }
 }
-
-export const getPublishedPackages = unstable_cache(loadPublished, ["published-packages"], {
-  tags: [PACKAGES_TAG],
-  revalidate: 3600,
-});
 
 export async function getAllPackages(): Promise<Package[]> {
   return db()<Package[]>`
