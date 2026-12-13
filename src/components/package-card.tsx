@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { euro } from "@/lib/format";
+import { MenuList } from "./menu-list";
 import { CATEGORY_LABELS, DIETARY_LABELS, type Package } from "@/lib/packages";
 
 export function PackageCard({ pkg }: { pkg: Package }) {
@@ -8,16 +9,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
       <p className="eyebrow !text-olive">{CATEGORY_LABELS[pkg.category] ?? pkg.category}</p>
       <h3 className="mt-2 text-2xl">{pkg.name}</h3>
       {pkg.summary && <p className="mt-2 leading-relaxed text-ink-soft">{pkg.summary}</p>}
-      {pkg.items.length > 0 && (
-        <ul className="mt-5 space-y-1.5 border-t border-dashed border-sand pt-5">
-          {pkg.items.map((item) => (
-            <li key={item} className="flex gap-2.5">
-              <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-saffron" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <MenuList items={pkg.items} />
       {pkg.dietary.length > 0 && (
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Ernährungshinweise">
           {pkg.dietary.map((d) => (

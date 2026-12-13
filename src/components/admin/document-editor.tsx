@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { saveDocumentAction } from "@/lib/document-actions";
 import { centsToInput, computeTotals, euroDe, parseEuro, type DocItem, type VatRate } from "@/lib/document-math";
 import { ActionForm, AInput, ATextarea, FieldError, SubmitButton } from "./action-form";
+import { menuAsText } from "@/lib/menu-format";
 
 export type EditorValues = {
   id?: string;
@@ -83,7 +84,7 @@ export function DocumentEditor({
   const addPackage = (id: string) => {
     const p = packages.find((x) => x.id === id);
     if (!p) return;
-    const desc = [p.name, p.items.length ? p.items.join(", ") : p.summary].filter(Boolean).join("\n");
+    const desc = [p.name, p.items.length ? menuAsText(p.items) : p.summary].filter(Boolean).join("\n");
     add({ description: desc, price: p.priceCents !== null ? centsToInput(p.priceCents) : "", unit: "Pers." });
   };
 

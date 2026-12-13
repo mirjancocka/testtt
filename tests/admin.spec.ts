@@ -105,7 +105,7 @@ test("menus: publish a package and see it on the site", async ({ page }) => {
   await page.getByRole("button", { name: "Speichern" }).click();
   await expect(page.getByText("Nur Kleinbuchstaben, Ziffern und Bindestriche")).toBeVisible();
   await page.getByLabel(/Kurzbezeichnung/).fill("e2e-testbuffet");
-  await page.getByLabel("Speisen (eine pro Zeile)").fill("Caponata\nFocaccia");
+  await page.getByLabel("Speisen (eine pro Zeile)").fill("Vorspeisen:\nCaponata\nFocaccia\nHauptgang:\nLachs\noder\nRavioli");
   await page.getByLabel(/Preis ab/).fill("29,90");
   await page.getByRole("checkbox", { name: "vegan möglich" }).check();
   await page.getByRole("checkbox", { name: /Auf der Website veröffentlichen/ }).check();
@@ -116,6 +116,9 @@ test("menus: publish a package and see it on the site", async ({ page }) => {
   const card = page.locator("article", { hasText: "E2E Testbuffet" });
   await expect(card).toBeVisible();
   await expect(card.getByText("29,90 €")).toBeVisible();
+  // section titles become headings, "oder" becomes a divider instead of a bullet
+  await expect(card.getByRole("heading", { name: "Vorspeisen" })).toBeVisible();
+  await expect(card.getByRole("region", { name: "Hauptgang" }).getByRole("listitem")).toHaveText(["Lachs", "oder", "Ravioli"]);
   await card.getByRole("link", { name: /Anfragen/ }).click();
   await expect(page).toHaveURL(/menue=e2e-testbuffet/);
 

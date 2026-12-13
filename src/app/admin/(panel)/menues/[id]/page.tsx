@@ -54,7 +54,11 @@ export default async function PackageEdit({ params }: { params: Promise<{ id: st
         </div>
         <div>
           <label htmlFor="items" className="field-label">Speisen (eine pro Zeile)</label>
-          <ATextarea id="items" name="items" rows={8} defaultValue={pkg?.items.join("\n")} />
+          <ATextarea id="items" name="items" rows={14} defaultValue={pkg?.items.join("\n")} aria-describedby="items-hint" />
+          <p id="items-hint" className="field-hint">
+            Eine Speise pro Zeile. <strong>Überschrift:</strong> Zeile mit Doppelpunkt am Ende, z. B. „Warmes Buffet:“ oder „1. Gang · Vorspeise:“.
+            <strong> Auswahl:</strong> eine Zeile nur mit „oder“ zwischen zwei Gerichten.
+          </p>
           <FieldError name="items" />
         </div>
         <fieldset>
