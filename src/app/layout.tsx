@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     "Catering aus Wedel für Hochzeiten, Firmen und private Feiern – geliefert in Wedel, ganz Hamburg und den Kreis Pinneberg. Unverbindlich anfragen.",
   applicationName: "Al Sole Catering",
   formatDetection: { telephone: false },
+  // Google Search Console ownership check (GOOGLE_SITE_VERIFICATION = the content value of Google's meta tag)
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = {
