@@ -111,6 +111,21 @@
     color: var(--color-ink);
     transition: border-color 140ms ease, box-shadow 140ms ease;
   }
+  /* iOS Safari gives date/time inputs an intrinsic width that ignores width:100% and overflows the card */
+  .input[type="date"],
+  .input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .input[type="date"]::-webkit-date-and-time-value,
+  .input[type="time"]::-webkit-date-and-time-value {
+    text-align: inherit;
+    margin: 0;
+  }
   .input:hover { border-color: #cdb894; }
   .input:focus { outline: none; border-color: var(--color-terracotta); box-shadow: 0 0 0 3px rgb(184 73 42 / 0.18); }
   .input[aria-invalid="true"] { border-color: #a3261a; }
