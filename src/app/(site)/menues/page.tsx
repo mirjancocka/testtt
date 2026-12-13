@@ -3,7 +3,7 @@ import { IconArrow } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { PackageCard } from "@/components/package-card";
 import { CtaBand, PageHero } from "@/components/sections";
-import { CATEGORY_LABELS, getPublishedPackages } from "@/lib/packages";
+import { getPublishedPackages } from "@/lib/packages";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -15,7 +15,6 @@ export const metadata = pageMetadata({
 
 export default async function MenuesPage() {
   const packages = await getPublishedPackages();
-  const categories = [...new Set(packages.map((p) => p.category))];
 
   return (
     <>
@@ -37,31 +36,14 @@ export default async function MenuesPage() {
             <Link href="/anfrage" className="btn btn-primary mt-8">Menüvorschlag anfragen</Link>
           </div>
         ) : (
-          <>
-            {categories.length > 1 && (
-              <nav aria-label="Kategorien" className="mb-10 flex flex-wrap gap-2">
-                {categories.map((c) => (
-                  <a key={c} href={`#${c}`} className="rounded-full bg-linen px-4 py-2 font-medium hover:bg-sand">
-                    {CATEGORY_LABELS[c] ?? c}
-                  </a>
-                ))}
-              </nav>
-            )}
-            <div className="space-y-16">
-              {categories.map((c) => (
-                <section key={c} id={c} aria-labelledby={`h-${c}`} className="scroll-mt-28">
-                  <h2 id={`h-${c}`} className="text-3xl md:text-4xl">{CATEGORY_LABELS[c] ?? c}</h2>
-                  <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    {packages
-                      .filter((p) => p.category === c)
-                      .map((p) => (
-                        <PackageCard key={p.id} pkg={p} />
-                      ))}
-                  </div>
-                </section>
+          <section aria-labelledby="menues-liste">
+            <h2 id="menues-liste" className="sr-only">Unsere Menüs</h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {packages.map((p) => (
+                <PackageCard key={p.id} pkg={p} />
               ))}
             </div>
-          </>
+          </section>
         )}
 
         <aside className="mt-16 rounded-[var(--radius-card)] bg-linen p-6 md:p-8">
