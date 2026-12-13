@@ -7,9 +7,9 @@ Volume = average monthly searches. CPC = what advertisers typically pay per clic
 
 | File | Contents |
 |---|---|
-| `1-campaigns.csv` | 4 search campaigns, budgets, bid strategy. All **paused**. |
-| `2-keywords.csv` | 87 keywords (exact and phrase match) with landing page and max CPC, plus negative keywords per campaign |
-| `3-ads.csv` | 17 responsive search ads in German: up to 15 headlines and 4 descriptions each, all within Google's limits |
+| `1-campaigns.csv` | 6 search campaigns (4 year-round + 2 Christmas), budgets, bid strategy. All **paused**. |
+| `2-keywords.csv` | 115 keywords (exact and phrase match) with landing page and max CPC, plus negative keywords per campaign |
+| `3-ads.csv` | 22 responsive search ads in German: up to 15 headlines and 4 descriptions each, all within Google's limits |
 
 Import them with **Google Ads Editor** (free, from Google):
 Account → *Import* → *From file* → pick the three files one after another → *Review changes* → *Keep* → *Post*.
@@ -25,16 +25,30 @@ Everything arrives **paused**, so nothing is spent until you switch it on.
 | **Hochzeitslocation** | 7 | hochzeitslocation schleswig-holstein (480, cheap: €1.53), hochzeitslocation hamburg (2,400), wedel (50), am Wasser (50), Umland (50), Nähe Hamburg, Pinneberg | /eventlocation-wedel |
 | **Feier-Location** | 3 | location geburtstag hamburg (110), eventlocation wedel | /eventlocation-wedel |
 
+### Christmas campaigns (seasonal, switch on and off by date)
+
+| Campaign | €/day | When to run | What it targets | Landing page |
+|---|---|---|---|---|
+| **Weihnachtsfeier (Sep-Dez)** | 10 | **1 Sept – 10 Dec** | weihnachtsfeier hamburg (590, peak 1,600 in Sept/Oct), catering weihnachtsfeier (140, peak 590 in Nov), weihnachtsfeier restaurant hamburg (110), weihnachtsfeier location (90/70), weihnachtsfeier wedel/pinneberg, firma/firmenweihnachtsfeier | /weihnachtsfeier-catering, /eventlocation-wedel |
+| **Weihnachtsessen (Nov-Dez)** | 8 | **1 Nov – ~22 Dec** | weihnachtsessen bestellen (1,300, **8,100 in Dec**, €1.70), weihnachtsmenü bestellen hamburg (110, 720 in Dec), weihnachtsbuffet hamburg/bestellen, weihnachtsessen liefern | /weihnachts-catering |
+
+- Christmas parties are booked from **September**, so start that campaign on 1 September.
+  In November and December, cost per click goes up to €8–22.
+- Christmas dinner orders peak in **December**, and clicks are cheap (€1.30–2.20).
+  **Before switching this campaign on, confirm** that you take orders for Christmas Eve and the holidays, and from how many people. The site's minimum is 10 guests, but many searchers are families of 4–6.
+  "Gans"/goose searches are excluded, because the site doesn't promise goose.
+- Locations for both: **Hamburg + Kreis Pinneberg**.
+
 The cheapest opportunities: in Wedel, Pinneberg and the surrounding towns a click costs €1.25–3.50, compared with €7–9 in Hamburg. Wedding-venue clicks cost about €1.50–2.80.
 
 ## Left out on purpose
 
 - **Seminar / Tagungsraum Hamburg** (170 searches each): €17–21 per click. Too expensive for a first test. "seminarraum wedel" has almost no searches.
-- **Weihnachtsfeier**: this season is over. Restart in **September 2027** (budget ~€10/day, location: Hamburg). Searches peak from September to November, and clicks cost €11–22.
 - **"buffet hamburg"** (720): mostly people looking for buffet restaurants, not catering.
 - **"eventlocation hamburg"** (880): very broad (rooms to rent), €5.80 per click. Add it later if wedding and party enquiries work well.
 - **Elmshorn** (170 searches, "catering elmshorn"): not in your delivery area yet. If you deliver there, I can add it.
 - **Room-size searches** ("hochzeitslocation 50/80/100 personen"): add them once the room capacity is on the website.
+- **"weihnachtsfeier ideen hamburg"** (390): people looking for activity ideas, at €8.55 per click. Excluded.
 - **Competitor names, jobs, sushi/Turkish/vegan-only food, food trucks** etc. are excluded as negative keywords.
 
 ## Settings to make by hand after import (Editor or the website)
