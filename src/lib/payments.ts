@@ -81,6 +81,13 @@ async function setStatus(sessionId: string, paymentId: string | undefined, statu
     returning id, enquiry_id, status`;
   for (const r of rows) {
     await sql`insert into enquiry_events (enquiry_id, type, detail) values (${r.enquiry_id}, 'payment', ${`Zahlung: ${status}`})`;
+    if (status === "paid") {
+      // an online-paid invoice is marked paid as well
+      const docs = await sql<{ id: string }[]>`
+        update documents set status = 'paid', paid_at = now(), updated_at = now()
+        where id = (select document_id from payments where id = ${r.id}) and status = 'open' returning id`;
+      for (const d of docs) await sql`insert into document_events (document_id, type, detail) values (${d.id}, 'event', 'Online bezahlt (Stripe)')`;
+    }
   }
 }
 

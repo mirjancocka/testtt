@@ -8,6 +8,7 @@ export default async function globalSetup() {
   const sql = testDb();
   try {
     await sql`delete from rate_limits`;
+    await sql`delete from documents where customer_email like '%@example.test'`;
     await sql`delete from enquiries where email like '%@example.test'`;
     await sql`delete from packages where slug like 'e2e-%'`;
     for (const [u, role] of [[OWNER, "owner"], [STAFF, "staff"]] as const) {

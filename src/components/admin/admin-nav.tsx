@@ -8,6 +8,7 @@ export function AdminNav({ isOwner }: { isOwner: boolean }) {
   const items = [
     { href: "/admin", label: "Übersicht", exact: true },
     { href: "/admin/anfragen", label: "Anfragen" },
+    { href: "/admin/dokumente", label: "Angebote & Rechnungen" },
     { href: "/admin/menues", label: "Menüs" },
     ...(isOwner ? [{ href: "/admin/einstellungen", label: "Einstellungen" }, { href: "/admin/benutzer", label: "Benutzer" }] : []),
     { href: "/admin/konto", label: "Mein Konto" },

@@ -1,0 +1,171 @@
+import { expect, test, type Page } from "@playwright/test";
+import { simpleParser, type ParsedMail } from "mailparser";
+import { SMTPServer } from "smtp-server";
+import { testDb } from "./db";
+import { OWNER } from "./global-setup";
+
+/*
+ * Offer → send → customer accepts → invoice → send → cancel, against a local
+ * SMTP sink so the real mail path (SMTP settings, PDF attachment) is exercised.
+ */
+
+const SMTP_PORT = 2526;
+const inbox: ParsedMail[] = [];
+let server: SMTPServer;
+
+test.describe.configure({ mode: "serial" });
+
+test.beforeAll(async () => {
+  server = new SMTPServer({
+    authOptional: true,
+    disabledCommands: ["STARTTLS"],
+    onData(stream, _session, cb) {
+      simpleParser(stream).then((m) => {
+        inbox.push(m);
+        cb();
+      }, cb);
+    },
+  });
+  await new Promise<void>((r) => server.listen(SMTP_PORT, "127.0.0.1", r));
+});
+
+test.afterAll(async () => {
+  const sql = testDb();
+  await sql`delete from settings where key in ('mail', 'billing')`;
+  await sql`delete from documents where customer_email like '%@example.test'`;
+  await sql.end();
+  await new Promise<void>((r) => server.close(() => r()));
+});
+
+async function login(page: Page) {
+  await page.goto("/admin/login");
+  await page.getByLabel("E-Mail").fill(OWNER.email);
+  await page.getByLabel("Passwort").fill(OWNER.password);
+  await page.getByRole("button", { name: "Anmelden" }).click();
+  await expect(page).toHaveURL(/\/admin$/);
+}
+
+async function waitForMail(to: string, subject: RegExp) {
+  await expect.poll(() => inbox.find((m) => JSON.stringify(m.to).includes(to) && subject.test(m.subject ?? "")), { timeout: 15_000 }).toBeTruthy();
+  return inbox.find((m) => JSON.stringify(m.to).includes(to) && subject.test(m.subject ?? ""))!;
+}
+
+test("SMTP settings: save, verify and send a test mail", async ({ page }) => {
+  await login(page);
+  await page.goto("/admin/einstellungen");
+  const smtp = page.locator("#smtp");
+  await smtp.getByLabel("SMTP-Versand einschalten").check();
+  await smtp.getByLabel("SMTP-Server").fill("127.0.0.1");
+  await smtp.getByLabel("Port").fill(String(SMTP_PORT));
+  await smtp.getByLabel("Verschlüsselung").selectOption("none");
+  await smtp.getByLabel("Benutzername").fill("");
+  await smtp.getByLabel("Absender-E-Mail").fill("info@example.test");
+  await smtp.getByRole("button", { name: "SMTP speichern & prüfen" }).click();
+  await expect(smtp.getByText("Verbindung zum SMTP-Server erfolgreich geprüft")).toBeVisible();
+  await smtp.getByLabel("Test-E-Mail senden an").fill("owner-test@example.test");
+  await smtp.getByRole("button", { name: "Test-E-Mail senden" }).click();
+  await expect(smtp.getByText(/Test-E-Mail an owner-test@example.test gesendet \(SMTP\)/)).toBeVisible();
+  await waitForMail("owner-test@example.test", /Test-E-Mail/);
+
+  const billing = page.locator("#rechnungsdaten");
+  await billing.getByLabel("Steuernummer").fill("18/123/45678");
+  await billing.getByLabel("IBAN").fill("DE02 1203 0000 0000 2020 51");
+  await billing.getByRole("button", { name: "Rechnungsdaten speichern" }).click();
+  await expect(billing.getByText("Rechnungsdaten gespeichert.")).toBeVisible();
+});
+
+test("offer: create, finalize, send, accept online, invoice and cancel", async ({ page }) => {
+  await login(page);
+  // the seller address is required on documents
+  await page.goto("/admin/einstellungen");
+  const street = page.getByLabel("Straße und Hausnummer");
+  const plz = page.getByLabel("PLZ", { exact: true });
+  const original = { street: await street.inputValue(), plz: await plz.inputValue() };
+  const needsAddress = !original.street || !original.plz;
+  if (needsAddress) {
+    await street.fill(original.street || "Teststraße 1");
+    await plz.fill(original.plz || "22880");
+    await page.getByRole("button", { name: "Einstellungen speichern" }).click();
+    await expect(page.getByText("Einstellungen gespeichert.")).toBeVisible();
+  }
+  try {
+
+    await page.goto("/admin/dokumente/neu?art=angebot");
+    await page.getByLabel("Name *").fill("Erika Kundin");
+    await page.getByLabel("E-Mail").fill("kundin@example.test");
+    await page.getByLabel("Betreff").fill("Catering Geburtstag");
+    await page.getByRole("button", { name: "+ Position" }).click();
+    const pos1 = page.getByRole("listitem", { name: "Position 1" });
+    await pos1.getByLabel("Beschreibung").fill("Mediterranes Buffet");
+    await pos1.getByLabel("Menge").fill("40");
+    await pos1.getByLabel("Einzelpreis (€)").fill("29,50");
+    await page.getByRole("button", { name: "+ Lieferung" }).click();
+    await page.getByRole("listitem", { name: "Position 2" }).getByLabel("Einzelpreis (€)").fill("59");
+    // 40 × 29,50 = 1.180,00 + 59,00 = 1.239,00 (gross)
+    await expect(page.getByTestId("doc-total")).toHaveText(/1\.239,00/);
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Abschließen & Nummer vergeben" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Angebot AN-\d{4}-\d{4}/);
+    const number = (await page.getByRole("heading", { level: 1 }).textContent())!.match(/AN-\d{4}-\d{4}/)![0];
+
+    const pdf = await page.request.get(page.url().split("?")[0] + "/pdf");
+    expect(pdf.headers()["content-type"]).toBe("application/pdf");
+    expect((await pdf.body()).subarray(0, 4).toString()).toBe("%PDF");
+
+    await page.getByRole("button", { name: "Angebot senden" }).click();
+    await expect(page.getByText("Gesendet an kundin@example.test.")).toBeVisible();
+    const mail = await waitForMail("kundin@example.test", new RegExp(number));
+    expect(mail.attachments.map((a) => a.filename)).toContain(`Angebot-${number}.pdf`);
+    expect(mail.attachments[0].content.subarray(0, 4).toString()).toBe("%PDF");
+    const link = mail.text!.match(/https?:\/\/\S+\/dokument\/[A-Za-z0-9_-]+/)![0];
+
+    // customer side
+    const publicPath = new URL(link).pathname;
+    await page.goto(publicPath);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Catering Geburtstag");
+    await page.getByLabel("Ich nehme dieses Angebot verbindlich an.").check();
+    await page.getByRole("button", { name: "Angebot annehmen" }).click();
+    await expect(page.getByRole("status").filter({ hasText: /Angebot (wurde )?angenommen/ })).toBeVisible();
+
+    // back in the admin: accepted, then invoice from offer
+    const sql = testDb();
+    const [doc] = await sql<{ id: string; status: string }[]>`select id, status from documents where number = ${number}`;
+    await sql.end();
+    expect(doc.status).toBe("accepted");
+    await page.goto(`/admin/dokumente/${doc.id}`);
+    await expect(page.getByText(/Online angenommen von Erika Kundin/)).toBeVisible();
+    await page.getByRole("button", { name: "Rechnung aus Angebot erstellen" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Rechnung \(Entwurf\)/);
+
+    // invoices need an address and a service date
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Abschließen & Nummer vergeben" }).click();
+    await expect(page.getByText(/Bitte ergänzen: .*Rechnungsanschrift.*Leistungsdatum/)).toBeVisible();
+    await page.getByLabel("Straße und Hausnummer").fill("Elbstraße 5");
+    await page.getByLabel("PLZ").fill("22880");
+    await page.getByLabel("Ort", { exact: true }).fill("Wedel");
+    await page.getByLabel("Leistungsdatum").fill("12.06.2027");
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Abschließen & Nummer vergeben" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Rechnung RE-\d{4}-\d{4}/);
+    const invNumber = (await page.getByRole("heading", { level: 1 }).textContent())!.match(/RE-\d{4}-\d{4}/)![0];
+    await page.getByRole("button", { name: "Rechnung senden" }).click();
+    await expect(page.getByText("Gesendet an kundin@example.test.")).toBeVisible();
+    const inv = await waitForMail("kundin@example.test", new RegExp(invNumber));
+    expect(inv.attachments[0].filename).toBe(`Rechnung-${invNumber}.pdf`);
+
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Rechnung stornieren" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Stornorechnung RE-\d{4}-\d{4}/);
+    await expect(page.getByText("-1.239,00 €").first()).toBeVisible();
+
+  } finally {
+    if (needsAddress) {
+      await page.goto("/admin/einstellungen");
+      await page.getByLabel("Straße und Hausnummer").fill(original.street);
+      await page.getByLabel("PLZ", { exact: true }).fill(original.plz);
+      await page.getByRole("button", { name: "Einstellungen speichern" }).click();
+      await expect(page.getByText("Einstellungen gespeichert.")).toBeVisible();
+    }
+  }
+});

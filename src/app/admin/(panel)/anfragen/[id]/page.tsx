@@ -8,6 +8,9 @@ import { requireUser } from "@/lib/auth";
 import { BUDGETS, FORMATS, OCCASIONS, SERVICE_LEVELS, STATUS_LABELS, labelFor, detailLines } from "@/lib/enquiry-schema";
 import { dateDe, dateTimeDe, euro, siteUrl, telHref } from "@/lib/format";
 import { PAYMENT_STATUS_LABELS, paymentsEnabled, paymentsForEnquiry } from "@/lib/payments";
+import { DocStatus } from "@/components/admin/doc-status";
+import { euroDe } from "@/lib/document-math";
+import { documentsForEnquiry } from "@/lib/documents";
 
 export const metadata = { title: "Anfrage" };
 
@@ -17,7 +20,7 @@ export default async function EnquiryDetail({ params }: { params: Promise<{ id: 
   const data = await getEnquiry(id);
   if (!data) notFound();
   const { row: e, events } = data;
-  const payments = await paymentsForEnquiry(e.id);
+  const [payments, docs] = await Promise.all([paymentsForEnquiry(e.id), documentsForEnquiry(e.id)]);
   const isQuote = e.kind === "quote";
   const mailSubject = encodeURIComponent(`Ihre Anfrage ${e.reference}${e.event_date ? ` für den ${dateDe(e.event_date)}` : ""}`);
 
@@ -94,6 +97,28 @@ export default async function EnquiryDetail({ params }: { params: Promise<{ id: 
         </div>
 
         <div className="space-y-8">
+          <section className="rounded-xl bg-white p-6 ring-1 ring-sand" aria-labelledby="docs-h">
+            <h2 id="docs-h" className="text-xl font-semibold">Angebote & Rechnungen</h2>
+            {docs.length > 0 && (
+              <ul className="mt-4 divide-y divide-sand">
+                {docs.map((d) => (
+                  <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                    <Link href={`/admin/dokumente/${d.id}`} className="font-semibold text-terracotta underline underline-offset-4">
+                      {d.kind === "offer" ? "Angebot" : "Rechnung"} {d.number ?? "(Entwurf)"}
+                    </Link>
+                    <span className="flex items-center gap-2 text-sm">
+                      {euroDe(d.gross_cents)} <DocStatus status={d.status} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href={`/admin/dokumente/neu?art=angebot&anfrage=${e.id}`} className="btn btn-primary !min-h-10 !py-2 text-sm">Angebot erstellen</Link>
+              <Link href={`/admin/dokumente/neu?art=rechnung&anfrage=${e.id}`} className="btn btn-secondary !min-h-10 !py-2 text-sm">Rechnung erstellen</Link>
+            </div>
+          </section>
+
           <section className="rounded-xl bg-white p-6 ring-1 ring-sand">
             <h2 className="text-xl font-semibold">Bearbeiten</h2>
             <ActionForm action={updateEnquiryAction} className="mt-4 grid gap-4">

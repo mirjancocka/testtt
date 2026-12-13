@@ -40,7 +40,10 @@ export function ActionForm({
         onSubmit={(e) => {
           e.preventDefault();
           if (confirm && !window.confirm(confirm)) return;
-          const fd = new FormData(e.currentTarget);
+          // keep the clicked button's name/value (e.g. intent=finalize)
+          const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+          if (submitter?.dataset.confirm && !window.confirm(submitter.dataset.confirm)) return;
+          const fd = new FormData(e.currentTarget, submitter);
           startTransition(() => formAction(fd));
         }}
       >
@@ -74,11 +77,23 @@ export function ATextarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElemen
   return <textarea {...props} aria-invalid={bad || undefined} aria-describedby={bad ? `${props.name}-error` : undefined} className={`input ${props.className ?? ""}`} />;
 }
 
-export function SubmitButton({ children, variant = "primary" }: { children: React.ReactNode; variant?: "primary" | "secondary" | "danger" }) {
+export function SubmitButton({
+  children,
+  variant = "primary",
+  name,
+  value,
+  confirm,
+}: {
+  children: React.ReactNode;
+  variant?: "primary" | "secondary" | "danger";
+  name?: string;
+  value?: string;
+  confirm?: string;
+}) {
   const { pending } = useFormStatus();
   const cls = variant === "danger" ? "btn bg-[#a3261a] text-white hover:bg-[#7d1c12]" : `btn btn-${variant}`;
   return (
-    <button type="submit" className={`${cls} !min-h-11 !py-2.5`} disabled={pending}>
+    <button type="submit" name={name} value={value} data-confirm={confirm} className={`${cls} !min-h-11 !py-2.5`} disabled={pending}>
       {pending ? "Bitte warten …" : children}
     </button>
   );
