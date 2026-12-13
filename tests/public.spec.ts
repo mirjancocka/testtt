@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/hochzeitscatering", "/firmencatering", "/private-feiern", "/menues", "/liefergebiet", "/ueber-uns", "/faq", "/kontakt", "/anfrage", "/impressum", "/datenschutz"];
+const PAGES = ["/", "/hochzeitscatering", "/firmencatering", "/private-feiern", "/menues", "/liefergebiet", "/ueber-uns", "/faq", "/kontakt", "/anfrage", "/impressum", "/datenschutz",
+  "/eventlocation-wedel", "/weihnachtsfeier-catering", "/sommerfest-catering", "/geburtstag-catering", "/trauerfeier-catering",
+  "/fingerfood-catering", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese"];
 
 for (const path of PAGES) {
   test(`page ${path} renders with SEO basics and no console errors`, async ({ page }) => {
@@ -29,6 +31,7 @@ for (const path of PAGES) {
 }
 
 test("all internal links resolve", async ({ page, request }) => {
+  test.setTimeout(300_000); // crawls every service × town page
   const seen = new Set<string>();
   const queue = ["/"];
   while (queue.length) {
@@ -47,7 +50,7 @@ test("all internal links resolve", async ({ page, request }) => {
     const res = await request.get(path, { maxRedirects: 0 });
     expect.soft(res.status(), path).toBeLessThan(400);
   }
-  expect(seen.size).toBeGreaterThan(10);
+  expect(seen.size).toBeGreaterThan(100);
 });
 
 test("robots, sitemap and structured data", async ({ page, request }) => {
@@ -64,6 +67,7 @@ test("robots, sitemap and structured data", async ({ page, request }) => {
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/hochzeitscatering");
+  expect(sitemap).toContain("/fingerfood-catering/blankenese");
   expect(sitemap).not.toContain("/admin");
   await page.goto("/");
   const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent ?? "{}")));
@@ -105,4 +109,33 @@ test("postcode checker answers for in- and out-of-area codes", async ({ page }) 
   await expect(page).toHaveURL(/\/anfrage\?plz=80331/);
   // the postcode is carried into the configurator (shown in the selection summary)
   await expect(page.getByText("80331", { exact: true })).toBeVisible();
+});
+
+test("service pages: unknown slugs 404, town pages link out and prefill the configurator", async ({ page }) => {
+  expect((await page.goto("/fingerfood-catering/muenchen"))?.status()).toBe(404);
+  expect((await page.goto("/sushi-catering"))?.status()).toBe(404);
+  await page.goto("/fingerfood-catering/blankenese");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fingerfood-Catering in Blankenese");
+  await expect(page.getByRole("link", { name: "Buffet-Catering Blankenese" })).toHaveAttribute("href", "/buffet-catering/blankenese");
+  await expect(page.getByRole("link", { name: /Fingerfood-Catering Rissen/ })).toBeVisible();
+  await page.getByRole("link", { name: "Angebot für Blankenese anfragen" }).click();
+  await expect(page).toHaveURL(/art=fingerfood&plz=22587/);
+  await page.getByRole("radio", { name: /Private Feier/ }).check();
+  await page.getByRole("radio", { name: "Geburtstag / Jubiläum" }).check();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await expect(page.getByRole("radio", { name: /^Fingerfood/ })).toBeChecked();
+});
+
+test("header dropdowns open and lead to service pages", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "desktop navigation");
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Hauptnavigation" });
+  await nav.getByRole("button", { name: "Kulinarik" }).click();
+  await expect(nav.getByRole("button", { name: "Kulinarik" })).toHaveAttribute("aria-expanded", "true");
+  await nav.getByRole("link", { name: "Grill & BBQ" }).click();
+  await expect(page).toHaveURL(/\/grill-catering$/);
+  await page.keyboard.press("Escape");
+  await nav.getByRole("button", { name: "Catering" }).click();
+  await nav.getByRole("link", { name: "Weihnachtsfeier" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Weihnachtsfeier");
 });

@@ -5,6 +5,7 @@ import { PostcodeChecker } from "@/components/postcode-checker";
 import { CtaBand, PageHero } from "@/components/sections";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+import { TOWNS, shortTown } from "@/lib/services";
 
 export const metadata = pageMetadata({
   title: "Liefergebiet: Catering in Wedel, Hamburg-West & Kreis Pinneberg",
@@ -76,6 +77,17 @@ export default async function LiefergebietPage() {
         <p className="mt-6 max-w-3xl leading-relaxed text-ink-soft">
           Schenefeld, Halstenbek, Rellingen, Pinneberg, Appen, Moorrege und Uetersen gehören zu unserem regelmäßigen Liefergebiet. Ob Firmen-Lunch in Pinneberg oder Familienfeier in Uetersen – fragen Sie unverbindlich an.
         </p>
+        <h2 id="orte-seiten" className="mt-16 text-3xl md:text-4xl">Catering-Angebote nach Ort</h2>
+        <ul aria-labelledby="orte-seiten" className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {TOWNS.map((t) => (
+            <li key={t.slug}>
+              <Link href={`/liefergebiet/${t.slug}`} className="flex items-center justify-between gap-3 rounded-2xl border border-sand bg-white p-4 font-medium hover:border-terracotta">
+                <span>Catering <span translate="no" className="notranslate">{shortTown(t)}</span></span>
+                <span aria-hidden="true" className="text-terracotta">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
         <Link href="/anfrage" className="btn btn-primary mt-10">Angebot für meinen Ort anfragen <IconArrow /></Link>
       </section>
 

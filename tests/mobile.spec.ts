@@ -10,7 +10,7 @@ test("mobile menu opens, traps nothing, closes with Escape", async ({ page }) =>
   await expect(menu).toBeHidden();
   await expect(page.getByRole("button", { name: "Menü öffnen" })).toBeFocused();
   await page.getByRole("button", { name: "Menü öffnen" }).click();
-  await menu.getByRole("link", { name: /Hochzeiten/ }).click();
+  await menu.getByRole("link", { name: "Hochzeitscatering" }).click();
   await expect(page).toHaveURL(/hochzeitscatering/);
   await expect(menu).toBeHidden();
 });

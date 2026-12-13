@@ -1,8 +1,16 @@
-export const MAIN_NAV = [
-  { href: "/hochzeitscatering", label: "Hochzeiten" },
-  { href: "/firmencatering", label: "Firmen" },
-  { href: "/private-feiern", label: "Private Feiern" },
-  { href: "/menues", label: "Menüs" },
+import { OCCASION_NAV, SERVICES } from "@/lib/services";
+
+export type NavLink = { href: string; label: string };
+export type NavItem = NavLink & { children?: NavLink[] };
+
+export const MAIN_NAV: NavItem[] = [
+  {
+    href: "/menues",
+    label: "Kulinarik",
+    children: [...SERVICES.map((s) => ({ href: `/${s.slug}`, label: s.navLabel })), { href: "/menues", label: "Alle Menüs & Pakete" }],
+  },
+  { href: "/firmencatering", label: "Catering", children: [...OCCASION_NAV] },
+  { href: "/eventlocation-wedel", label: "Eventlocation" },
   { href: "/liefergebiet", label: "Liefergebiet" },
   { href: "/ueber-uns", label: "Über uns" },
-] as const;
+];

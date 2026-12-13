@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SERVICES } from "@/lib/services";
 import { SunRow } from "@/components/illustrations";
 import { IconArrow, IconBuffet, IconFingerfood, IconLunch, IconMenu } from "@/components/icons";
 import { PackageCard } from "@/components/package-card";
@@ -134,6 +135,24 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="kulinarik" className="container-page mt-24 md:mt-32">
+        <p className="eyebrow">Kulinarik</p>
+        <h2 id="kulinarik" className="mt-2 text-3xl md:text-5xl">Was darf es sein?</h2>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((sv) => (
+            <li key={sv.slug}>
+              <Link href={`/${sv.slug}`} className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-sand bg-white p-3 pr-5 hover:border-terracotta">
+                <Image src={sv.image.src} alt="" placeholder="blur" sizes="96px" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
+                <span>
+                  <span className="block text-xl font-display group-hover:text-terracotta">{sv.name}</span>
+                  <span className="mt-0.5 block text-sm text-ink-soft">Mehr erfahren →</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="ablauf" className="container-page mt-24 md:mt-32">
