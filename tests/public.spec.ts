@@ -103,5 +103,6 @@ test("postcode checker answers for in- and out-of-area codes", async ({ page }) 
   await expect(page.getByText("80331 liegt außerhalb unseres Standard-Liefergebiets.")).toBeVisible();
   await page.getByRole("link", { name: "Anfrage stellen →" }).click();
   await expect(page).toHaveURL(/\/anfrage\?plz=80331/);
-  await expect(page.getByLabel(/PLZ Veranstaltungsort/)).toHaveValue("80331");
+  // the postcode is carried into the configurator (shown in the selection summary)
+  await expect(page.getByText("80331", { exact: true })).toBeVisible();
 });

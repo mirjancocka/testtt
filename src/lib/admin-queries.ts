@@ -18,6 +18,7 @@ export type EnquiryRow = {
   package_id: string | null;
   package_name: string | null;
   dietary_notes: string | null;
+  details: import("./enquiry-schema").EnquiryDetails | null;
   budget: string | null;
   name: string;
   email: string;

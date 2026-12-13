@@ -5,7 +5,7 @@ import { StatusBadge } from "@/components/admin/status-badge";
 import { cancelPaymentAction, createPaymentAction, deleteEnquiryAction, updateEnquiryAction } from "@/lib/admin-actions";
 import { getEnquiry } from "@/lib/admin-queries";
 import { requireUser } from "@/lib/auth";
-import { BUDGETS, FORMATS, OCCASIONS, SERVICE_LEVELS, STATUS_LABELS, labelFor } from "@/lib/enquiry-schema";
+import { BUDGETS, FORMATS, OCCASIONS, SERVICE_LEVELS, STATUS_LABELS, labelFor, detailLines } from "@/lib/enquiry-schema";
 import { dateDe, dateTimeDe, euro, siteUrl, telHref } from "@/lib/format";
 import { PAYMENT_STATUS_LABELS, paymentsEnabled, paymentsForEnquiry } from "@/lib/payments";
 
@@ -32,6 +32,7 @@ export default async function EnquiryDetail({ params }: { params: Promise<{ id: 
         ["Menü", e.package_name ?? "–"],
         ["Budget", e.budget ? labelFor(BUDGETS, e.budget) : "–"],
         ["Ernährung / Allergien", e.dietary_notes ?? "–"],
+        ...detailLines(e.details ?? {}),
       ]
     : [];
 

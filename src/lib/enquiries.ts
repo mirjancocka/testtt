@@ -9,7 +9,9 @@ import {
   FORMATS,
   OCCASIONS,
   SERVICE_LEVELS,
+  detailLines,
   earliestDate,
+  type EnquiryDetails,
   labelFor,
   type ContactInput,
   type QuoteInput,
@@ -33,7 +35,23 @@ export async function createQuoteEnquiry(input: QuoteInput): Promise<CreateResul
     return { ok: false, fieldErrors: { eventDate: "Das Datum liegt in der Vergangenheit." } };
   }
   const shortNotice = input.eventDate < earliestDate(settings.minLeadDays);
-  const area = deliveryAreaFor(settings, input.postalCode);
+  // A party at Al Sole needs no delivery; otherwise the postcode decides.
+  const atRestaurant = input.venue === "al-sole";
+  const postalCode = atRestaurant ? (settings.postalCode ?? input.postalCode) : input.postalCode;
+  const city = atRestaurant ? (settings.city ?? input.city) : input.city;
+  const area = postalCode ? deliveryAreaFor(settings, postalCode) : null;
+  const inDeliveryArea = atRestaurant || !postalCode ? null : area !== null;
+  const details: EnquiryDetails = {
+    eventType: input.eventType,
+    eventEnd: input.eventEnd || undefined,
+    venue: input.venue,
+    street: atRestaurant ? undefined : input.street || undefined,
+    scope: input.scope,
+    drinks: input.drinks,
+    equipment: input.equipment,
+    staff: input.staff,
+    allergens: input.allergens,
+  };
   const sql = db();
   let pkg: { id: string; name: string } | undefined;
   if (input.packageSlug) {
@@ -42,11 +60,11 @@ export async function createQuoteEnquiry(input: QuoteInput): Promise<CreateResul
   const reference = newReference();
   const [row] = await sql<{ id: string }[]>`
     insert into enquiries (reference, kind, occasion, event_date, event_time, guests, postal_code, city, in_delivery_area,
-      service_level, formats, package_id, dietary_notes, budget, name, email, phone, company, message, consent_at)
+      service_level, formats, package_id, dietary_notes, budget, name, email, phone, company, message, details, consent_at)
     values (${reference}, 'quote', ${input.occasion}, ${input.eventDate}, ${input.eventTime || null}, ${input.guests},
-      ${input.postalCode}, ${input.city || null}, ${area !== null}, ${input.serviceLevel}, ${input.formats},
+      ${postalCode || null}, ${city || null}, ${inDeliveryArea}, ${input.serviceLevel}, ${input.formats},
       ${pkg?.id ?? null}, ${input.dietaryNotes || null}, ${input.budget || null}, ${input.name}, ${input.email},
-      ${input.phone || null}, ${input.company || null}, ${input.message || null}, now())
+      ${input.phone || null}, ${input.company || null}, ${input.message || null}, ${sql.json(details as never)}, now())
     returning id`;
   await sql`insert into enquiry_events (enquiry_id, type, detail) values (${row.id}, 'created', 'Anfrage über die Website')`;
 
@@ -54,11 +72,16 @@ export async function createQuoteEnquiry(input: QuoteInput): Promise<CreateResul
     `Anlass: ${labelFor(OCCASIONS, input.occasion)}`,
     `Datum: ${dateDe(input.eventDate)}${input.eventTime ? `, ${input.eventTime} Uhr` : ""}${shortNotice ? " (kurzfristig!)" : ""}`,
     `Gäste: ${input.guests}`,
-    `Ort: ${input.postalCode} ${input.city}${area ? ` – Liefergebiet ${area}` : " – außerhalb des Standard-Liefergebiets"}`,
+    atRestaurant
+      ? "Ort: im Al Sole"
+      : postalCode
+        ? `Ort: ${[input.street, `${postalCode} ${city}`.trim()].filter(Boolean).join(", ")}${area ? ` – Liefergebiet ${area}` : " – außerhalb des Standard-Liefergebiets"}`
+        : "Ort: steht noch nicht fest",
     `Service: ${labelFor(SERVICE_LEVELS, input.serviceLevel)}`,
     input.formats.length ? `Formate: ${input.formats.map((f) => labelFor(FORMATS, f)).join(", ")}` : null,
     pkg ? `Menü: ${pkg.name}` : null,
     input.budget ? `Budget: ${labelFor(BUDGETS, input.budget)}` : null,
+    ...detailLines({ ...details, venue: undefined, street: undefined }).map(([k, v]) => `${k}: ${v}`),
     input.dietaryNotes ? `Ernährung/Allergien: ${input.dietaryNotes}` : null,
     input.message ? `Nachricht: ${input.message}` : null,
   ].filter(Boolean) as string[];
@@ -86,7 +109,7 @@ export async function createQuoteEnquiry(input: QuoteInput): Promise<CreateResul
       .filter((l) => l !== null)
       .join("\n"),
   });
-  return { ok: true, reference, inDeliveryArea: area !== null, shortNotice };
+  return { ok: true, reference, inDeliveryArea, shortNotice };
 }
 
 export async function createContactEnquiry(input: ContactInput): Promise<CreateResult> {
