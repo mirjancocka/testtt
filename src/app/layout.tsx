@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/fraunces/soft.css";
 import "@fontsource-variable/fraunces/soft-italic.css";
 import "@fontsource-variable/figtree";
+import "@fontsource-variable/bodoni-moda/opsz.css";
 import "./globals.css";
 import { siteUrl } from "@/lib/format";
 

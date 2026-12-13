@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AdminNav } from "@/components/admin/admin-nav";
-import { SunMark } from "@/components/logo";
+import { Wordmark } from "@/components/logo";
 import { logoutAction } from "@/lib/admin-actions";
 import { requireUser } from "@/lib/auth";
 
@@ -10,9 +10,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <div className="lg:grid lg:min-h-screen lg:grid-cols-[15rem_1fr]">
       <aside className="border-b border-sand bg-ink text-cream lg:border-b-0">
         <div className="flex items-center justify-between gap-3 px-5 py-4 lg:block lg:py-6">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <SunMark className="h-7 w-7 text-saffron" />
-            <span className="font-display text-xl">Al Sole</span>
+          <Link href="/admin" aria-label="Al Sole Verwaltung – Übersicht">
+            <Wordmark name="Al Sole" tagline="Verwaltung" />
           </Link>
           <div className="text-right text-sm text-cream/70 lg:mt-6 lg:text-left">
             <div className="font-medium text-cream">{user.name}</div>

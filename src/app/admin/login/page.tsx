@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { ActionForm, AInput, SubmitButton } from "@/components/admin/action-form";
-import { SunMark } from "@/components/logo";
+import { Wordmark } from "@/components/logo";
 import { loginAction } from "@/lib/admin-actions";
 import { currentUser } from "@/lib/auth";
 
@@ -11,9 +11,8 @@ export default async function LoginPage() {
   return (
     <main className="grid min-h-screen place-items-center px-5 py-12">
       <div className="w-full max-w-sm">
-        <div className="flex items-center gap-3">
-          <SunMark className="h-9 w-9 text-saffron" />
-          <span className="font-display text-2xl">Al Sole · Verwaltung</span>
+        <div className="text-center">
+          <Wordmark name="Al Sole" tagline="Verwaltung" size="lg" />
         </div>
         <div className="mt-8 rounded-2xl bg-white p-7 ring-1 ring-sand">
           <h1 className="text-2xl">Anmelden</h1>

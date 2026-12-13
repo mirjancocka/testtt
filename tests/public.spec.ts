@@ -51,9 +51,17 @@ test("all internal links resolve", async ({ page, request }) => {
 });
 
 test("robots, sitemap and structured data", async ({ page, request }) => {
-  const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Disallow: /admin");
-  expect(robots).toContain("Sitemap:");
+  const res = await request.get("/robots.txt");
+  const robots = await res.text();
+  if (process.env.ALLOW_INDEXING === "true") {
+    expect(robots).toContain("Disallow: /admin");
+    expect(robots).toContain("Sitemap:");
+    expect(res.headers()["x-robots-tag"]).toBeUndefined();
+  } else {
+    // before launch everything is blocked
+    expect(robots).toMatch(/Disallow: \/\s*$/);
+    expect((await request.get("/")).headers()["x-robots-tag"]).toBe("noindex, nofollow");
+  }
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/hochzeitscatering");
   expect(sitemap).not.toContain("/admin");

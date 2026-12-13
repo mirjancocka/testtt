@@ -93,7 +93,7 @@ async function main() {
     fonts.add(m);
     return "";
   });
-  css += ':root{--font-display:"Fraunces",ui-serif,Georgia,serif;--font-sans:"Figtree",ui-sans-serif,system-ui,sans-serif}';
+  css += ':root{--font-brand:"Bodoni Moda",ui-serif,serif;--font-display:"Fraunces",ui-serif,Georgia,serif;--font-sans:"Figtree",ui-sans-serif,system-ui,sans-serif}';
   writeFileSync(join(OUT, "styles.css"), css);
 
   const header = rewriteLinks(between(home, "<header", "</header>"));
@@ -136,7 +136,7 @@ async function main() {
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Figtree:wght@300..900&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&display=swap">
 <link rel="stylesheet" href="styles.css">
 <style>
 .preview-bar{background:#2b2119;color:#fbf6ee;font:500 14px/1.4 "Figtree",system-ui,sans-serif;padding:8px 16px;text-align:center}

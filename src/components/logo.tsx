@@ -1,27 +1,20 @@
-export function SunMark({ className = "h-9 w-9" }: { className?: string }) {
-  const rays = Array.from({ length: 12 }, (_, i) => i * 30);
+/**
+ * Typographic logo modelled on the Al Sole restaurant mark: the name in a
+ * high-contrast Didone serif over a widely spaced line of small capitals.
+ */
+export function Wordmark({ name, tagline = "Catering · Events · Wedel", size = "md" }: { name: string; tagline?: string; size?: "md" | "lg" }) {
+  const brand = name.replace(/ Catering$/i, "");
+  const words = tagline.split("·").map((w) => w.trim());
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <g transform="translate(24 24)">
-        {rays.map((deg) => (
-          <rect key={deg} x="-1.6" y="-22" width="3.2" height="7" rx="1.6" fill="currentColor" transform={`rotate(${deg})`} />
+    <span className="inline-flex flex-col items-center leading-none">
+      <span className={`font-brand font-normal tracking-[0.01em] ${size === "lg" ? "text-[2.6rem]" : "text-[1.9rem]"}`}>{brand}</span>
+      <span className={`mt-1 flex items-center gap-[0.55em] font-sans font-medium uppercase tracking-[0.34em] opacity-80 ${size === "lg" ? "text-[0.7rem]" : "text-[0.56rem]"}`}>
+        {words.map((w, i) => (
+          <span key={w} className="flex items-center gap-[0.55em]">
+            {i > 0 && <span aria-hidden="true" className="h-[0.32em] w-[0.32em] rounded-full bg-saffron" />}
+            {w}
+          </span>
         ))}
-        <circle r="10.5" fill="currentColor" />
-      </g>
-    </svg>
-  );
-}
-
-export function Wordmark({ name }: { name: string }) {
-  const [first, ...rest] = name.replace(/ Catering$/i, "").split(" ");
-  return (
-    <span className="flex items-center gap-2.5">
-      <SunMark className="h-8 w-8 text-saffron" />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35rem] font-semibold tracking-tight">
-          {first} <span className="italic font-normal">{rest.join(" ")}</span>
-        </span>
-        <span className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-ink-soft">Catering · Wedel</span>
       </span>
     </span>
   );

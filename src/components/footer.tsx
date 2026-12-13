@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Settings } from "@/lib/settings-schema";
 import { telHref } from "@/lib/format";
-import { SunMark } from "./logo";
+import { Wordmark } from "./logo";
 
 const SERVICES = [
   { href: "/hochzeitscatering", label: "Hochzeitscatering" },
@@ -23,10 +23,7 @@ export function Footer({ settings }: { settings: Settings }) {
     <footer className="mt-24 bg-ink text-cream">
       <div className="container-page grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <div className="flex items-center gap-3">
-            <SunMark className="h-9 w-9 text-saffron" />
-            <span className="font-display text-2xl">{s.businessName}</span>
-          </div>
+          <Wordmark name={s.businessName} size="lg" />
           <p className="mt-4 max-w-sm text-cream/75">
             Catering mit Lieferung aus Wedel – für Hochzeiten, Firmen und Feiern zwischen Elbe und Hamburg-West.
           </p>

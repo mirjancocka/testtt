@@ -15,6 +15,7 @@
     "check:launch": "tsx --env-file-if-exists=.env.local scripts/check-launch.ts"
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.1",
     "bcryptjs": "^3.0.3",
