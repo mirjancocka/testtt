@@ -1,9 +1,12 @@
+import { ConsentBanner } from "@/components/consent";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { MobileCta } from "@/components/mobile-cta";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+
+const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GTM_ID ?? "") ? process.env.NEXT_PUBLIC_GTM_ID! : null;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
@@ -14,6 +17,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer settings={settings} />
       <MobileCta phone={settings.phone} />
       <JsonLd data={localBusinessJsonLd(settings)} />
+      {GTM_ID && <ConsentBanner gtmId={GTM_ID} />}
     </>
   );
 }

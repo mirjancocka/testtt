@@ -11,6 +11,7 @@ import { BUDGETS, FORMATS, OCCASIONS, SERVICE_LEVELS, earliestDate, labelFor, qu
 import { telHref } from "@/lib/format";
 import { findArea, type ServiceArea } from "@/lib/settings-schema";
 import * as I from "./funnel-icons";
+import { trackEvent } from "./consent";
 import { Honeypot } from "./form-fields";
 
 type PackageOption = { slug: string; name: string };
@@ -275,6 +276,7 @@ export function QuoteForm({
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setSuccess(data as Success);
+        trackEvent("generate_lead", { form: "anfrage", occasion: values.occasion, guests: Number(values.guests) || null });
         setStatus("idle");
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;

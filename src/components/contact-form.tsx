@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { contactSchema } from "@/lib/enquiry-schema";
+import { trackEvent } from "./consent";
 import { Field, Honeypot } from "./form-fields";
 
 export function ContactForm() {
@@ -37,6 +38,7 @@ export function ContactForm() {
       if (res.ok) {
         setReference(body.reference);
         setState("done");
+        trackEvent("generate_lead", { form: "kontakt" });
         return;
       }
       if (body.fieldErrors) setErrors(body.fieldErrors);

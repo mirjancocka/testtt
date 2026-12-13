@@ -3,6 +3,7 @@ import type { Settings } from "@/lib/settings-schema";
 import { telHref } from "@/lib/format";
 import { OCCASION_NAV, SERVICES, TOWNS, shortTown } from "@/lib/services";
 import { Wordmark } from "./logo";
+import { ConsentSettingsLink } from "./consent";
 
 const KULINARIK = [...SERVICES.map((x) => ({ href: `/${x.slug}`, label: x.navLabel })), { href: "/menues", label: "Menüs & Pakete" }];
 const INFO = [
@@ -93,6 +94,7 @@ export function Footer({ settings }: { settings: Settings }) {
           <nav aria-label="Rechtliches" className="flex gap-5">
             <Link href="/impressum" className="hover:text-cream">Impressum</Link>
             <Link href="/datenschutz" className="hover:text-cream">Datenschutz</Link>
+            {process.env.NEXT_PUBLIC_GTM_ID && <ConsentSettingsLink className="hover:text-cream" />}
           </nav>
         </div>
       </div>

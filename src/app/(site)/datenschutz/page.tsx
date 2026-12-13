@@ -8,6 +8,7 @@ export default async function DatenschutzPage() {
   const s = await getSettings();
   const emailOn = Boolean(process.env.RESEND_API_KEY);
   const paymentsOn = Boolean(process.env.STRIPE_SECRET_KEY);
+  const gtmOn = Boolean(process.env.NEXT_PUBLIC_GTM_ID);
   return (
     <div className="container-page max-w-3xl py-16">
       <h1 className="text-4xl md:text-5xl">Datenschutzerklärung</h1>
@@ -30,9 +31,31 @@ export default async function DatenschutzPage() {
         <p>Hosting: {PROVIDERS.hosting.name}. {PROVIDERS.hosting.note} Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung.</p>
 
         <h2>3. Cookies und Tracking</h2>
-        <p>
-          Wir setzen auf dieser Website keine Analyse-, Werbe- oder Tracking-Cookies ein und binden keine Inhalte von Drittanbietern (etwa Karten oder Videos) ein, die beim Aufruf Daten übertragen. Lediglich im passwortgeschützten Verwaltungsbereich wird ein technisch notwendiges Sitzungs-Cookie gesetzt (§ 25 Abs. 2 TDDDG). Eine Einwilligungsabfrage ist daher nicht erforderlich.
-        </p>
+        {gtmOn ? (
+          <>
+            <p>
+              Ohne Ihre Einwilligung setzen wir keine Analyse-, Werbe- oder Tracking-Cookies ein. Technisch notwendig sind nur die Speicherung Ihrer
+              Cookie-Auswahl im Browser (localStorage) und, im passwortgeschützten Verwaltungsbereich, ein Sitzungs-Cookie (§ 25 Abs. 2 TDDDG).
+            </p>
+            <p>
+              <strong>Google Tag Manager und Google-Dienste (nur mit Einwilligung):</strong> Wenn Sie im Cookie-Hinweis auf „Akzeptieren“ klicken, laden wir
+              den Google Tag Manager der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Darüber können Google Ads
+              (Conversion-Messung und Remarketing) und Google Analytics eingebunden werden. Dabei werden Cookies gesetzt und Daten wie IP-Adresse,
+              Geräte- und Browserinformationen, aufgerufene Seiten sowie die Information, dass eine Anfrage abgeschickt wurde (ohne Ihren Namen oder
+              Ihre Kontaktdaten), an Google übertragen – auch an Google LLC in den USA. Google ist unter dem EU-US Data Privacy Framework zertifiziert.
+              Zweck ist zu messen, wie Besucher unsere Website finden, und unsere Werbung zu verbessern. Rechtsgrundlage ist Ihre Einwilligung
+              (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
+            </p>
+            <p>
+              Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie unten auf der Seite „Cookie-Einstellungen“
+              öffnen und „Ablehnen“ wählen. Mehr zum Umgang mit Daten bei Google: policies.google.com/privacy.
+            </p>
+          </>
+        ) : (
+          <p>
+            Wir setzen auf dieser Website keine Analyse-, Werbe- oder Tracking-Cookies ein und binden keine Inhalte von Drittanbietern (etwa Karten oder Videos) ein, die beim Aufruf Daten übertragen. Lediglich im passwortgeschützten Verwaltungsbereich wird ein technisch notwendiges Sitzungs-Cookie gesetzt (§ 25 Abs. 2 TDDDG). Eine Einwilligungsabfrage ist daher nicht erforderlich.
+          </p>
+        )}
 
         <h2>4. Angebotsanfrage und Kontaktformular</h2>
         <p>
