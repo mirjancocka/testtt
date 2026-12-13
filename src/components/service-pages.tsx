@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { SERVICES, TOWNS, getTown, servicePath, shortTown, type Service, type Town } from "@/lib/services";
+import { OCCASION_SERVICES, SERVICES, TOWNS, getOccasionService, getTown, servicePath, shortTown, type OccasionService, type Service, type Town } from "@/lib/services";
 import { siteUrl } from "@/lib/format";
 import type { Faq } from "@/lib/content";
 import { IconArrow, IconTruck } from "./icons";
@@ -230,7 +230,13 @@ export function ServiceTownPage({ s, t }: { s: Service; t: Town }) {
       <section className="container-page mt-20">
         <p className="eyebrow">Anlässe</p>
         <h2 className="mt-2 text-3xl md:text-4xl">Passende Anlässe für Ihre Feier</h2>
-        <div className="mt-8"><LinkPills links={s.goodFor} /></div>
+        <div className="mt-8">
+          <LinkPills
+            links={s.goodFor.map((g) =>
+              getOccasionService(g.href.slice(1)) ? { href: `${g.href}/${t.slug}`, label: `${g.label} in ${where}` } : g,
+            )}
+          />
+        </div>
       </section>
 
       <section className="container-page mt-20">
@@ -294,6 +300,12 @@ export function TownHub({ t }: { t: Town }) {
         </ul>
         <p className="mt-8 text-ink-soft">PLZ {t.postalCodes.join(", ")} · regelmäßiges Liefergebiet</p>
       </section>
+      <section className="container-page mt-16">
+        <h2 className="text-3xl md:text-4xl">Catering nach Anlass in <span translate="no" className="notranslate">{where}</span></h2>
+        <div className="mt-8">
+          <LinkPills links={OCCASION_SERVICES.map((o) => ({ href: `/${o.slug}/${t.slug}`, label: `${o.name} ${where}` }))} />
+        </div>
+      </section>
       {nearby.length > 0 && (
         <section className="container-page mt-16">
           <h2 className="text-2xl md:text-3xl">Catering in der Nachbarschaft</h2>
@@ -303,5 +315,123 @@ export function TownHub({ t }: { t: Town }) {
       <CtaBand title={`Ihre Feier in ${where}?`} text="Im Catering-Konfigurator stellen Sie Speisen, Getränke und Service zusammen – unverbindlich und in wenigen Minuten." />
       <JsonLd data={breadcrumbJsonLd([{ name: "Startseite", path: "/" }, { name: "Liefergebiet", path: "/liefergebiet" }, { name: where, path: `/liefergebiet/${t.slug}` }])} />
     </>
+  );
+}
+
+/** /hochzeitscatering/blankenese etc. – occasion pages per town */
+export function OccasionTownPage({ o, t }: { o: OccasionService; t: Town }) {
+  const path = `/${o.slug}/${t.slug}`;
+  const where = shortTown(t);
+  const href = `/anfrage?anlass=${o.anlass}${t.postalCodes.length === 1 ? `&plz=${t.postalCodes[0]}` : ""}`;
+  const faqs: Faq[] = [
+    {
+      q: `Bieten Sie ${o.name} in ${where} an?`,
+      a: `Ja. ${t.name} (PLZ ${t.postalCodes.join(", ")}) gehört zu unserem regelmäßigen Liefergebiet. Wir kochen in Wedel und bringen alles frisch zu Ihnen.`,
+    },
+    ...o.faqs,
+  ];
+  const nearby = t.nearby.map(getTown).filter((x): x is Town => Boolean(x));
+  const services = o.services.map((slug) => SERVICES.find((x) => x.slug === slug)).filter((x): x is Service => Boolean(x));
+  return (
+    <>
+      <ServiceHero
+        eyebrow={`Catering · ${o.navLabel} · ${where}`}
+        title={`${o.name} in ${where}`}
+        intro={`${o.name} in ${t.name}: ${o.pitch} ${t.settings} – wir kommen aus Wedel direkt zu Ihnen.`}
+        image={o.image}
+        primary={{ href, label: `Angebot für ${where} anfragen` }}
+        secondary={{ href: `/${o.slug}`, label: `Mehr zu ${o.navLabel}` }}
+      />
+      <FactStrip areaCount={TOWNS.length} />
+
+      <section className="container-page mt-20 grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <p className="eyebrow">Catering vor Ort</p>
+          <h2 className="mt-2 text-3xl md:text-4xl">Ihre Feier in <span translate="no" className="notranslate">{where}</span></h2>
+          <p className="mt-4 leading-relaxed text-ink-soft">{t.about}</p>
+          <div className="mt-6 flex gap-3 rounded-2xl border border-sand bg-white p-5">
+            <IconTruck className="mt-0.5 h-6 w-6 shrink-0 text-terracotta" />
+            <p>
+              <strong>Im Liefergebiet:</strong> <span translate="no" className="notranslate">{t.name}</span>, PLZ {t.postalCodes.join(", ")}.
+              <span className="block text-sm text-ink-soft">Lieferung, Aufbau oder Service – Sie wählen im Konfigurator, was Sie brauchen.</span>
+            </p>
+          </div>
+        </div>
+        <div>
+          <h3 className="text-xl font-semibold">Das übernehmen wir</h3>
+          <div className="mt-5"><Checklist items={o.included} /></div>
+        </div>
+      </section>
+
+      <section className="mt-20 bg-linen/70 py-20">
+        <div className="container-page">
+          <p className="eyebrow">So kann es aussehen</p>
+          <h2 className="mt-2 text-3xl md:text-4xl">Ideen für Ihre Feier in <span translate="no" className="notranslate">{where}</span></h2>
+          <Ideas s={{ ideas: o.ideas } as Service} />
+        </div>
+      </section>
+
+      <section className="container-page mt-20">
+        <p className="eyebrow">Passende Kulinarik</p>
+        <h2 className="mt-2 text-3xl md:text-4xl">Was wir dafür kochen</h2>
+        <div className="mt-8">
+          <LinkPills links={services.map((x) => ({ href: servicePath(x, t), label: `${x.name} ${where}` }))} />
+        </div>
+      </section>
+
+      <Promises />
+      <Comparison />
+      <Steps href={href} />
+      <Scope />
+      <Reviews />
+
+      <section className="container-page mt-20">
+        <h2 className="text-3xl md:text-4xl">{o.name} <span translate="no" className="notranslate">{where}</span> – häufige Fragen</h2>
+        <div className="mt-8"><FaqList items={faqs} /></div>
+      </section>
+
+      <section className="container-page mt-20">
+        <p className="eyebrow">Weitere Anlässe</p>
+        <h2 className="mt-2 text-3xl md:text-4xl">Mehr Catering in <span translate="no" className="notranslate">{where}</span></h2>
+        <div className="mt-8">
+          <LinkPills links={OCCASION_SERVICES.filter((x) => x.slug !== o.slug).map((x) => ({ href: `/${x.slug}/${t.slug}`, label: `${x.name} ${where}` }))} />
+        </div>
+        {nearby.length > 0 && (
+          <>
+            <h3 className="mt-12 text-2xl">{o.name} in Nachbarorten</h3>
+            <div className="mt-6">
+              <LinkPills links={nearby.map((n) => ({ href: `/${o.slug}/${n.slug}`, label: `${o.name} ${shortTown(n)}` }))} />
+            </div>
+          </>
+        )}
+      </section>
+
+      <CtaBand title={`${o.name} für ${where} planen`} text="Sagen Sie uns Datum, Gästezahl und Ort – im Konfigurator geht das in wenigen Minuten. Sie erhalten ein unverbindliches Angebot." />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Startseite", path: "/" }, { name: o.name, path: `/${o.slug}` }, { name: where, path }])} />
+      <JsonLd data={serviceJsonLd({ name: o.name } as Service, [t.name], path)} />
+      <JsonLd data={faqJsonLd(faqs)} />
+    </>
+  );
+}
+
+/** Town links for the bottom of an occasion page. */
+export function OccasionTownLinks({ slug }: { slug: string }) {
+  const o = getOccasionService(slug);
+  if (!o) return null;
+  return (
+    <section className="container-page mt-20" aria-labelledby="occ-orte">
+      <p className="eyebrow">Liefergebiet</p>
+      <h2 id="occ-orte" className="mt-2 text-3xl md:text-4xl">{o.name} in Ihrer Nähe</h2>
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {TOWNS.map((t) => (
+          <li key={t.slug}>
+            <Link href={`/${o.slug}/${t.slug}`} className="flex items-center gap-3 rounded-2xl border border-sand bg-white p-4 font-medium hover:border-terracotta">
+              <IconTruck className="h-6 w-6 shrink-0 text-terracotta" />
+              <span>{o.name} <span translate="no" className="notranslate">{shortTown(t)}</span></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

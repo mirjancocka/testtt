@@ -417,3 +417,207 @@ export const OCCASION_NAV = [
   { href: "/sommerfest-catering", label: "Sommerfest" },
   { href: "/trauerfeier-catering", label: "Trauerfeier" },
 ] as const;
+
+/** Occasion (Catering) pages that also get one page per town, e.g. /hochzeitscatering/blankenese. */
+export type OccasionService = {
+  slug: string;
+  name: string;
+  navLabel: string;
+  /** configurator occasion (?anlass=) */
+  anlass: string;
+  pitch: string;
+  image: Photo;
+  included: string[];
+  ideas: { title: string; text: string; image?: Photo }[];
+  /** culinary services that suit this occasion */
+  services: string[];
+  faqs: Faq[];
+};
+
+export const OCCASION_SERVICES: OccasionService[] = [
+  {
+    slug: "hochzeitscatering",
+    name: "Hochzeitscatering",
+    navLabel: "Hochzeit",
+    anlass: "hochzeit",
+    pitch: "vom Sektempfang über Buffet oder Menü bis zum Mitternachtssnack – mediterran und mit Service, der Ihnen den Tag freihält.",
+    image: PHOTOS.festtafel,
+    included: [
+      "Aperitivo und Fingerfood zum Sektempfang",
+      "Buffet oder gesetztes Menü am Abend",
+      "Desserts oder Dessertbuffet",
+      "Servicepersonal, Geschirr und Gläser auf Anfrage",
+      "Abstimmung des Ablaufs mit Reden und Programm",
+      "Vegetarische, vegane und allergiegerechte Alternativen",
+    ],
+    ideas: [
+      { title: "Sektempfang", text: "Kleine Happen nach der Trauung, während die Fotos entstehen.", image: PHOTOS.lachstatar },
+      { title: "Buffet oder Menü", text: "Mediterran, festlich und für jede Gästezahl.", image: PHOTOS.buffet },
+      { title: "Festtafel", text: "Eingedeckt, dekoriert und am Tisch serviert.", image: PHOTOS.festsaal },
+    ],
+    services: ["fingerfood-catering", "buffet-catering", "menue-catering", "dessert-catering"],
+    faqs: [
+      { q: "Wie früh sollten wir das Hochzeitscatering anfragen?", a: "Für Samstage im Sommer am besten sechs bis zwölf Monate vorher. Fragen Sie aber auch kurzfristiger an – wir sagen Ihnen ehrlich, ob Ihr Termin frei ist." },
+      { q: "Können wir auch bei Ihnen im Al Sole feiern?", a: "Ja, fragen Sie im Konfigurator „Bei uns im Al Sole“ an. Wir prüfen die Verfügbarkeit für Ihren Termin." },
+    ],
+  },
+  {
+    slug: "firmencatering",
+    name: "Firmencatering",
+    navLabel: "Firmen",
+    anlass: "firmenfeier",
+    pitch: "Lunch für Meetings, Fingerfood für Empfänge und Buffets für Firmenfeiern – pünktlich geliefert und mit Rechnung an Ihre Firma.",
+    image: PHOTOS.fingerfoodBuffet,
+    included: [
+      "Business-Lunch für Meetings und Schulungen",
+      "Fingerfood für Empfang, Messe und After-Work",
+      "Buffet oder Menü für Sommerfest und Weihnachtsfeier",
+      "Vegetarische und vegane Optionen",
+      "Allergenkennzeichnung",
+      "Rechnung mit ausgewiesener Mehrwertsteuer",
+    ],
+    ideas: [
+      { title: "Pranzo im Büro", text: "Pasta, Salat, Focaccia und etwas Süßes.", image: PHOTOS.vitello },
+      { title: "Empfang & Networking", text: "Fingerfood für eine Hand – die andere hält das Glas.", image: PHOTOS.miniBurgerCaprese },
+      { title: "Firmenfeier", text: "Buffet oder Menü, auf Wunsch mit Servicepersonal.", image: PHOTOS.buffet },
+    ],
+    services: ["business-lunch", "fingerfood-catering", "buffet-catering", "grill-catering"],
+    faqs: [
+      { q: "Bekommen wir eine Rechnung auf die Firma?", a: "Ja, Sie erhalten eine ordnungsgemäße Rechnung mit ausgewiesener Mehrwertsteuer an Ihre Firmenadresse." },
+      { q: "Liefern Sie auch regelmäßig?", a: "Sprechen Sie uns auf wiederkehrende Termine an – wir stimmen Rhythmus und Auswahl mit Ihnen ab." },
+    ],
+  },
+  {
+    slug: "private-feiern",
+    name: "Catering für private Feiern",
+    navLabel: "Private Feiern",
+    anlass: "familienfeier",
+    pitch: "für Taufe, Konfirmation, Familienfest oder Gartenparty – mediterrane Küche, die Gastgeber entlastet.",
+    image: PHOTOS.abendgesellschaft,
+    included: [
+      "Fingerfood, Buffet oder Menü – passend zu Ihrer Feier",
+      "Desserts und Kaffee auf Wunsch",
+      "Lieferung, Aufbau oder Servicepersonal",
+      "Geschirr und Gläser auf Anfrage",
+      "Kindgerechte Portionen nach Absprache",
+      "Rücksicht auf Allergien und Ernährungswünsche",
+    ],
+    ideas: [
+      { title: "Familienfest", text: "Ein Buffet, an dem sich alle bedienen können.", image: PHOTOS.buffet },
+      { title: "Gartenparty", text: "Grill und Fingerfood unter freiem Himmel.", image: PHOTOS.garnelen },
+      { title: "Festtafel", text: "Für den besonderen Anlass am Tisch serviert.", image: PHOTOS.festtafel },
+    ],
+    services: ["buffet-catering", "fingerfood-catering", "grill-catering", "dessert-catering"],
+    faqs: [
+      { q: "Ab wie vielen Gästen liefern Sie?", a: "Fragen Sie auch für kleinere Runden an – wir sagen Ihnen, welches Format dafür passt." },
+      { q: "Können wir die Feier bei Ihnen machen?", a: "Gern – fragen Sie im Konfigurator „Bei uns im Al Sole“ an, wir prüfen die Verfügbarkeit." },
+    ],
+  },
+  {
+    slug: "geburtstag-catering",
+    name: "Geburtstags-Catering",
+    navLabel: "Geburtstag",
+    anlass: "geburtstag",
+    pitch: "für runde Geburtstage und Jubiläen – Fingerfood, Buffet oder Menü, damit Sie mit Ihren Gästen feiern statt in der Küche zu stehen.",
+    image: PHOTOS.geburtstag,
+    included: [
+      "Fingerfood, Buffet oder Menü",
+      "Desserts oder Dessertbuffet",
+      "Getränke vom Aperitivo bis zum Kaffee",
+      "Geschirr, Gläser und Tischwäsche auf Anfrage",
+      "Servicepersonal, damit Sie Gastgeber sein können",
+      "Rücksicht auf Allergien und Ernährungswünsche",
+    ],
+    ideas: [
+      { title: "Festtafel", text: "Eingedeckt und dekoriert – für den runden Geburtstag.", image: PHOTOS.geburtstag },
+      { title: "Fingerfood-Party", text: "Kleine Happen für den lockeren Abend.", image: PHOTOS.baellchen },
+      { title: "Dessert", text: "Süßes im Glas als krönender Abschluss.", image: PHOTOS.dessert },
+    ],
+    services: ["fingerfood-catering", "buffet-catering", "menue-catering", "dessert-catering"],
+    faqs: [
+      { q: "Dürfen wir eine eigene Torte mitbringen?", a: "Sprechen Sie uns darauf an – das klären wir gern individuell." },
+      { q: "Können wir den Geburtstag bei Ihnen feiern?", a: "Ja, fragen Sie im Konfigurator „Bei uns im Al Sole“ an." },
+    ],
+  },
+  {
+    slug: "weihnachtsfeier-catering",
+    name: "Weihnachtsfeier-Catering",
+    navLabel: "Weihnachtsfeier",
+    anlass: "firmenfeier",
+    pitch: "Buffet, Menü oder Fingerfood für die Weihnachtsfeier – ins Büro, in Ihre Location oder als Feier bei uns im Al Sole.",
+    image: PHOTOS.abendgesellschaft,
+    included: [
+      "Festliches Buffet, Menü oder Fingerfood",
+      "Vegetarische und vegane Gerichte fest eingeplant",
+      "Getränke vom Aperitivo bis zum Kaffee",
+      "Servicepersonal, Geschirr und Gläser auf Anfrage",
+      "Rechnung an Ihre Firma",
+      "Auf Wunsch Feier in unseren Räumen",
+    ],
+    ideas: [
+      { title: "Festliches Buffet", text: "Warm und kalt, für jeden Geschmack.", image: PHOTOS.buffet },
+      { title: "Menü am Tisch", text: "Drei Gänge, serviert von unserem Team.", image: PHOTOS.festtafel },
+      { title: "Fingerfood", text: "Für die lockere Feier im Büro.", image: PHOTOS.miniBurgerCaprese },
+    ],
+    services: ["weihnachts-catering", "buffet-catering", "menue-catering", "fingerfood-catering"],
+    faqs: [
+      { q: "Wie früh sollten wir die Weihnachtsfeier anfragen?", a: "Für Termine im Dezember am besten schon im Spätsommer oder Herbst – die Termine sind schnell vergeben." },
+      { q: "Können wir bei Ihnen feiern?", a: "Gern – fragen Sie im Konfigurator „Bei uns im Al Sole“ an." },
+    ],
+  },
+  {
+    slug: "sommerfest-catering",
+    name: "Sommerfest-Catering",
+    navLabel: "Sommerfest",
+    anlass: "firmenfeier",
+    pitch: "Grill, mediterranes Buffet und Fingerfood für Firmen-Sommerfest und Gartenparty unter freiem Himmel.",
+    image: PHOTOS.garnelen,
+    included: [
+      "Grill mit Fleisch, Fisch, Garnelen und Gemüse",
+      "Mediterranes Buffet mit Salaten und Antipasti",
+      "Fingerfood für Stehtische",
+      "Erfrischende Getränke und Aperitivo",
+      "Servicepersonal und Stehtische auf Anfrage",
+      "Wetter-Plan B gemeinsam abgestimmt",
+    ],
+    ideas: [
+      { title: "Grill", text: "Garnelen, Spieße und Gemüse frisch vom Grill.", image: PHOTOS.garnelen },
+      { title: "Buffet", text: "Antipasti, Salate und Meeresfrüchte.", image: PHOTOS.buffet },
+      { title: "Fingerfood", text: "Mini-Burger und Spieße für die Stehtische.", image: PHOTOS.miniBurgerBunt },
+    ],
+    services: ["grill-catering", "buffet-catering", "fingerfood-catering"],
+    faqs: [
+      { q: "Was brauchen wir vor Ort?", a: "Eine ebene Fläche, idealerweise Strom und Wasser in der Nähe – wir klären das vorab mit Ihnen." },
+      { q: "Was passiert bei Regen?", a: "Wir besprechen vorab eine Ausweichlösung, etwa ein Zelt oder einen überdachten Bereich." },
+    ],
+  },
+  {
+    slug: "trauerfeier-catering",
+    name: "Trauerfeier-Catering",
+    navLabel: "Trauerfeier",
+    anlass: "trauerfeier",
+    pitch: "für Trauerkaffee und Beisammensein nach der Trauerfeier – zurückhaltend, verlässlich und auch kurzfristig.",
+    image: PHOTOS.festsaal,
+    included: [
+      "Kaffee, Tee und Süßes für den Trauerkaffee",
+      "Belegte Happen oder Fingerfood",
+      "Auf Wunsch ein warmes Essen oder Buffet",
+      "Kurzfristige Planung",
+      "Lieferung ins Gemeindehaus, nach Hause oder in Ihre Location",
+      "Diskreter Service auf Anfrage",
+    ],
+    ideas: [
+      { title: "Trauerkaffee", text: "Kaffee, Tee und Süßes in ruhiger Runde.", image: PHOTOS.dessert },
+      { title: "Kleine Happen", text: "Herzhaftes, unkompliziert gereicht.", image: PHOTOS.blaetterteig },
+      { title: "Gemeinsames Essen", text: "Ein Buffet oder Menü für die Familie.", image: PHOTOS.festtafel },
+    ],
+    services: ["dessert-catering", "fingerfood-catering", "buffet-catering"],
+    faqs: [
+      { q: "Wie kurzfristig ist ein Trauerkaffee möglich?", a: "Oft innerhalb weniger Tage. Rufen Sie uns am besten direkt an, dann klären wir die Möglichkeiten sofort." },
+    ],
+  },
+];
+
+export function getOccasionService(slug: string) {
+  return OCCASION_SERVICES.find((o) => o.slug === slug);
+}

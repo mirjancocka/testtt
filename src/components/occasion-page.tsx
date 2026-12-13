@@ -5,6 +5,7 @@ import type { Photo } from "@/lib/photos";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { IconArrow } from "./icons";
 import { JsonLd } from "./json-ld";
+import { OccasionTownLinks } from "./service-pages";
 import { Checklist, CtaBand, FaqList, PageHero, PhotoGallery } from "./sections";
 
 export type OccasionContent = {
@@ -87,6 +88,8 @@ export function OccasionPage({ c }: { c: OccasionContent }) {
         <h2 className="text-3xl md:text-4xl">Fragen zu {c.crumb}</h2>
         <div className="mt-8"><FaqList items={c.faqs} /></div>
       </section>
+
+      <OccasionTownLinks slug={c.path.slice(1)} />
 
       <CtaBand title={c.cta.title} text={c.cta.text} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Startseite", path: "/" }, { name: c.crumb, path: c.path }])} />

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/format";
-import { SERVICES, TOWNS } from "@/lib/services";
+import { OCCASION_SERVICES, SERVICES, TOWNS } from "@/lib/services";
 
 const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -16,6 +16,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "/seminare-wedel", priority: 0.8, changeFrequency: "monthly" },
   ...SERVICES.map((s) => ({ path: `/${s.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
   ...SERVICES.flatMap((s) => TOWNS.map((t) => ({ path: `/${s.slug}/${t.slug}`, priority: 0.6, changeFrequency: "monthly" as const }))),
+  ...OCCASION_SERVICES.flatMap((o) => TOWNS.map((t) => ({ path: `/${o.slug}/${t.slug}`, priority: 0.6, changeFrequency: "monthly" as const }))),
   ...TOWNS.map((t) => ({ path: `/liefergebiet/${t.slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
   { path: "/menues", priority: 0.8, changeFrequency: "weekly" },
   { path: "/liefergebiet", priority: 0.7, changeFrequency: "monthly" },

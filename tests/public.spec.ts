@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PAGES = ["/", "/hochzeitscatering", "/firmencatering", "/private-feiern", "/menues", "/liefergebiet", "/ueber-uns", "/faq", "/kontakt", "/anfrage", "/impressum", "/datenschutz",
   "/eventlocation-wedel", "/seminare-wedel", "/weihnachtsfeier-catering", "/sommerfest-catering", "/geburtstag-catering", "/trauerfeier-catering",
-  "/fingerfood-catering", "/weihnachts-catering", "/weihnachts-catering/wedel", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese"];
+  "/hochzeitscatering/blankenese", "/trauerfeier-catering/pinneberg", "/fingerfood-catering", "/weihnachts-catering", "/weihnachts-catering/wedel", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese"];
 
 for (const path of PAGES) {
   test(`page ${path} renders with SEO basics and no console errors`, async ({ page }) => {
@@ -152,4 +152,15 @@ test("seminar page leads to the configurator with Al Sole as venue", async ({ pa
   await page.getByRole("radio", { name: /Nur Lieferung/ }).check();
   await page.getByRole("button", { name: "Weiter" }).click();
   await expect(page.getByRole("radio", { name: /Bei uns im Al Sole/ })).toBeChecked();
+});
+
+test("occasion town pages: hochzeitscatering in Blankenese links services and prefills the configurator", async ({ page }) => {
+  await page.goto("/hochzeitscatering");
+  await page.getByRole("link", { name: "Hochzeitscatering Blankenese" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hochzeitscatering in Blankenese");
+  await expect(page.getByRole("link", { name: "Buffet-Catering Blankenese" }).first()).toHaveAttribute("href", "/buffet-catering/blankenese");
+  await expect(page.getByRole("link", { name: "Geburtstags-Catering Blankenese" })).toBeVisible();
+  await page.getByRole("link", { name: "Angebot für Blankenese anfragen" }).first().click();
+  await expect(page).toHaveURL(/anlass=hochzeit&plz=22587/);
+  expect((await page.goto("/hochzeitscatering/muenchen"))?.status()).toBe(404);
 });
