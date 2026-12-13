@@ -7,6 +7,7 @@ import type { Faq } from "@/lib/content";
 import { IconArrow, IconTruck } from "./icons";
 import { JsonLd } from "./json-ld";
 import { Checklist, CtaBand, FaqList, PageHero, faqJsonLd } from "./sections";
+import { Comparison, FactStrip, Promises, Reviews, Scope, ServiceHero, Steps } from "./service-sections";
 
 function anfrageHref(s: Service, t?: Town) {
   const qs = new URLSearchParams();
@@ -66,10 +67,15 @@ export function ServiceHub({ s }: { s: Service }) {
   const path = servicePath(s);
   return (
     <>
-      <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro} image={s.image}>
-        <Link href={anfrageHref(s)} className="btn btn-primary">Angebot konfigurieren <IconArrow /></Link>
-        <Link href="/menues" className="btn btn-secondary">Menüs ansehen</Link>
-      </PageHero>
+      <ServiceHero
+        eyebrow={s.eyebrow}
+        title={s.title}
+        intro={s.intro}
+        image={s.image}
+        primary={{ href: anfrageHref(s), label: "Angebot konfigurieren" }}
+        secondary={{ href: "/menues", label: "Menüs ansehen" }}
+      />
+      <FactStrip areaCount={TOWNS.length} />
 
       <section className="container-page mt-20 grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
@@ -89,6 +95,12 @@ export function ServiceHub({ s }: { s: Service }) {
           <Ideas s={s} />
         </div>
       </section>
+
+      <Promises />
+      <Comparison />
+      <Steps href={anfrageHref(s)} />
+      <Scope />
+      <Reviews />
 
       <section className="container-page mt-20">
         <p className="eyebrow">Passende Anlässe</p>
@@ -172,15 +184,15 @@ export function ServiceTownPage({ s, t }: { s: Service; t: Town }) {
   const nearby = t.nearby.map(getTown).filter((x): x is Town => Boolean(x));
   return (
     <>
-      <PageHero
+      <ServiceHero
         eyebrow={`${s.navLabel} · ${where}`}
         title={`${s.name} in ${where}`}
         intro={`${s.name} in ${t.name}: ${s.pitch} ${t.settings} – wir liefern aus unserer Küche in Wedel direkt zu Ihnen.`}
         image={s.image}
-      >
-        <Link href={anfrageHref(s, t)} className="btn btn-primary">Angebot für {where} anfragen <IconArrow /></Link>
-        <Link href={servicePath(s)} className="btn btn-secondary">Mehr zu {s.navLabel}</Link>
-      </PageHero>
+        primary={{ href: anfrageHref(s, t), label: `Angebot für ${where} anfragen` }}
+        secondary={{ href: servicePath(s), label: `Mehr zu ${s.navLabel}` }}
+      />
+      <FactStrip areaCount={TOWNS.length} />
 
       <section className="container-page mt-20 grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
@@ -208,6 +220,12 @@ export function ServiceTownPage({ s, t }: { s: Service; t: Town }) {
           <Ideas s={s} />
         </div>
       </section>
+
+      <Promises />
+      <Comparison />
+      <Steps href={anfrageHref(s, t)} />
+      <Scope />
+      <Reviews />
 
       <section className="container-page mt-20">
         <p className="eyebrow">Anlässe</p>
