@@ -1,11 +1,13 @@
 import { createHash } from "node:crypto";
 import { ActionForm, AInput, ATextarea, FieldError, SubmitButton } from "@/components/admin/action-form";
+import { CopyField } from "@/components/admin/copy-field";
 import { SmtpFields } from "@/components/admin/smtp-fields";
 import { purgeOldEnquiriesAction, saveSettingsAction } from "@/lib/admin-actions";
 import { requireUser } from "@/lib/auth";
 import { getBilling } from "@/lib/billing";
-import { saveBillingAction, saveMailSettingsAction, saveMailTemplatesAction, sendConfirmationPreviewAction, testMailAction } from "@/lib/document-actions";
+import { calendarFeedAction, saveBillingAction, saveMailSettingsAction, saveMailTemplatesAction, sendConfirmationPreviewAction, testMailAction } from "@/lib/document-actions";
 import { getMailTemplates } from "@/lib/mail-templates";
+import { calendarFeedUrl, getCalendarToken } from "@/lib/calendar-feed";
 import { mailTransport } from "@/lib/email";
 import { getMailSettings } from "@/lib/mail-settings";
 import { paymentsEnabled } from "@/lib/payments";
@@ -27,6 +29,7 @@ function F({ name, label, value, hint, type = "text", placeholder }: { name: str
 export default async function SettingsPage() {
   await requireUser("owner");
   const [s, mailCfg, billing, transport, tpl] = await Promise.all([getSettings(), getMailSettings(), getBilling(), mailTransport(), getMailTemplates()]);
+  const calToken = await getCalendarToken();
   const mailOn = transport !== null;
   // remount the template form and preview when the saved texts change (e.g. after "Standardtexte")
   const tplKey = createHash("sha1").update(JSON.stringify([tpl, s])).digest("hex");
@@ -179,6 +182,39 @@ export default async function SettingsPage() {
             <SubmitButton variant="secondary">Vorschau senden</SubmitButton>
           </ActionForm>
         </div>
+      </section>
+
+      <section id="kalender" className="space-y-5 rounded-xl bg-white p-6 ring-1 ring-sand" aria-labelledby="cal-h">
+        <div>
+          <h2 id="cal-h" className="text-xl font-semibold">Buchungen im Kalender (Outlook, Google, iPhone)</h2>
+          <p className="mt-1 text-sm text-ink-soft">
+            Alle Anfragen mit Status „Gebucht“ oder „Erledigt“ erscheinen als Termine in Ihrem Kalender – mit Uhrzeit, Gästezahl, Ort, Kontakt und Link zur Anfrage.
+            Der Kalender aktualisiert sich selbst (je nach Programm alle 30 Minuten bis einige Stunden). Er ist nur lesbar: Änderungen machen Sie hier im Admin.
+          </p>
+        </div>
+        <ActionForm action={calendarFeedAction} className="space-y-4">
+          {calToken ? (
+            <>
+              <CopyField id="calendarUrl" label="Ihr privater Kalender-Link" value={calendarFeedUrl(calToken)} />
+              <p className="field-hint">Geben Sie diesen Link nicht weiter – wer ihn kennt, sieht Ihre Buchungen mit Kundendaten. Falls doch: „Neuen Link erstellen“.</p>
+              <div className="flex flex-wrap gap-3">
+                <SubmitButton variant="secondary" name="op" value="rotate" confirm="Neuen Link erstellen? Der alte Link funktioniert dann nicht mehr.">Neuen Link erstellen</SubmitButton>
+                <SubmitButton variant="secondary" name="op" value="off" confirm="Kalender-Link deaktivieren?">Deaktivieren</SubmitButton>
+              </div>
+            </>
+          ) : (
+            <SubmitButton name="op" value="on">Kalender-Link erstellen</SubmitButton>
+          )}
+        </ActionForm>
+        <details className="rounded-lg bg-cream/60 p-4 text-sm">
+          <summary className="cursor-pointer font-semibold">So abonnieren Sie den Kalender</summary>
+          <dl className="mt-3 space-y-3">
+            <div><dt className="font-semibold">Outlook (Windows, klassisch)</dt><dd>Datei → Kontoeinstellungen → Kontoeinstellungen → Reiter „Internetkalender“ → Neu… → Link einfügen → OK.</dd></div>
+            <div><dt className="font-semibold">Neues Outlook / Outlook im Web / Outlook.com</dt><dd>Kalender → Kalender hinzufügen → Aus dem Internet abonnieren → Link einfügen, Namen vergeben → Importieren. Erscheint dann auch in der Outlook-App auf dem Handy.</dd></div>
+            <div><dt className="font-semibold">Google Kalender</dt><dd>calendar.google.com am Computer → links „Weitere Kalender“ → + → Per URL → Link einfügen → Kalender hinzufügen.</dd></div>
+            <div><dt className="font-semibold">iPhone / iPad</dt><dd>Einstellungen → Kalender → Accounts → Account hinzufügen → Andere → Kalenderabo hinzufügen → Link einfügen.</dd></div>
+          </dl>
+        </details>
       </section>
 
       <section id="rechnungsdaten" className="space-y-5 rounded-xl bg-white p-6 ring-1 ring-sand" aria-labelledby="billing-h">

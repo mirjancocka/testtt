@@ -296,3 +296,22 @@ export async function sendConfirmationPreviewAction(_: FormState, fd: FormData):
   const res = await deliverMail({ to, bcc: null, ...mail, subject: `[Vorschau] ${mail.subject}` });
   return res.ok ? { ok: true, message: `Vorschau an ${to} gesendet.` } : { message: `Fehlgeschlagen: ${res.error}` };
 }
+
+export async function calendarFeedAction(_: FormState, fd: FormData): Promise<FormState> {
+  await requireUser("owner");
+  const { disableCalendarFeed, rotateCalendarToken } = await import("./calendar-feed");
+  const op = fd.get("op");
+  if (op === "off") {
+    await disableCalendarFeed();
+    revalidatePath("/admin/einstellungen");
+    return { ok: true, message: "Kalender-Link deaktiviert. Abonnierte Kalender erhalten keine Buchungen mehr." };
+  }
+  await rotateCalendarToken();
+  revalidatePath("/admin/einstellungen");
+  return {
+    ok: true,
+    message: op === "rotate"
+      ? "Neuer Link erstellt. Der alte Link funktioniert nicht mehr – bitte im Kalender neu abonnieren."
+      : "Kalender-Link erstellt. Kopieren Sie ihn und abonnieren Sie ihn in Outlook oder Google Kalender.",
+  };
+}
