@@ -1,7 +1,10 @@
 # Backlinks for alsolecatering.de
 
 Research date: 14.12.2026. Data source: DataForSEO, using its backlink index and Google SERPs for Hamburg in German.
-The full list is in [`backlinks.csv`](backlinks.csv), sorted by priority.
+The full list is in [`backlinks.csv`](backlinks.csv), sorted by priority. It opens in Excel, with semicolons as the separator.
+Each row has the steps, who to contact, what to send and a ready-to-paste email.
+The email templates are also in [`email-templates.md`](email-templates.md).
+Use the `status` / `date_done` / `login` columns to track progress.
 
 ## Where the site stands
 

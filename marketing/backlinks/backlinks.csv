@@ -1,49 +1,332 @@
-priority,domain,category,competitors_linked (of 5),how_to_get_it,notes
-1,alsole.de,Own site,-,"Link from alsole.de/catering-service-wedel (ranks #4 for 'catering wedel'), homepage, footer and the catering popup to www.alsolecatering.de","Fastest, strongest link you control. Use anchor text such as 'Catering in Wedel & Hamburg'."
-1,google.com (Business Profile),Local profile,-,"Set the website / 'order' / 'menu' links in the Google Business Profile to alsolecatering.de (or create a separate 'Al Sole Catering' profile only if it is a separate business at the same address)",Biggest lever for the local pack (Höpermann/Barthmann/GOAT.Kitchen are shown there today)
-1,wedel.de,Official city,0,"Email the Stadt Wedel tourist information and ask to be added to the 'Catering & Partyservice' list: https://www.wedel.de/tourismus-freizeit/tourist-informationen/essen-trinken/catering-partyservice","Ranks #1 for 'catering wedel'. Free, trusted, very relevant."
-1,city-map.com / pinneberg.city-map.de,Local directory,4,Create a free business entry for Wedel (Kreis Pinneberg),Used by 4 of 5 competitors; pinneberg.city-map.de ranks for 'catering wedel'
-1,catering-magazin.de,Catering portal,4,Register as a caterer (Hamburg / Schleswig-Holstein),Used by 4 of 5 competitors
-1,gelbeseiten.de,Directory,3,Free basic entry (category Catering / Partyservice + Eventlocation),Also feeds dasoertliche.de and dastelefonbuch.de via the same publisher network
-1,hamburg.de,City portal,3,Business directory entry (Branchenbuch) for catering / event location,Used by 3 of 5; ranks for 'catering hamburg'
-1,hochzeitsportal24.de,Wedding portal,3,Venue listing for the Wedel room + catering supplier listing,Used by 3 of 5 incl. Schulauer Fährhaus
-2,catering-planer.de,Catering portal,3,Caterer profile,
-2,deincateringportal.de,Catering portal,3,Caterer profile,
-2,partyspeicher.de,Party service portal,3,Party service / catering profile,
-2,hamburg-web.de,Local directory,3,Free business entry,
-2,dasoertliche.de,Directory,2,Free entry (ranks for 'catering hamburg'),
-2,golocal.de,Directory + reviews,2,Free profile; ask real customers for reviews,
-2,cylex.de,Directory,2,Free profile,
-2,11880.com,Directory,0,Free profile,Big national directory; cheap consistency signal
-2,yelp.de,Reviews,0,Claim / create business page,Ranks for 'catering hamburg' and 'hochzeitslocation wedel'
-2,provenexpert.com,Reviews,2,Free profile; collect genuine reviews after events,Only use real reviews
-2,trustlocal.de,Local directory,0,Free profile,Ranks for 'catering wedel'
-2,listando.com,Local directory,0,Free profile,Ranks for 'catering wedel'
-2,branchenorte.de,Directory,2,Free entry,
-2,hamburg040.com,Local directory,2,Free entry,
-2,hamburgportal.de,Local directory,2,Free entry,
-2,speisekarte.de,Food directory,2,Entry with menu (already a natural fit for your packages),
-2,oeffnungszeitenbuch.de,Directory,2,alsole.de is already listed – add alsolecatering.de as website or a second entry,
-2,regional.de / sellwerk.de,Directory,1,Free entry,
-2,eventklar.com,Event portal,2,Supplier / venue profile,
-2,eventswow.com,Event portal,2,Supplier profile,
-2,marrywhere.de,Wedding venue portal,0,Venue listing,Ranks #1 organic for 'hochzeitslocation wedel'; lists 28GRAD Strandbad Wedel
-2,hochzeits-location.info,Wedding venue portal,0,Venue listing (page /hochzeit/wedel exists),Shows in image results for 'hochzeitslocation wedel'
-2,weddyplace.com,Wedding venue portal,0,Venue listing,Ranks for 'hochzeitslocation wedel'
-2,hochzeitshero.de,Wedding venue portal,0,Venue listing,Ranks for 'hochzeitslocation wedel'
-2,eventplanner.net,Event venue portal,0,Venue listing,Ranks for 'hochzeitslocation wedel'
-2,wir-sagen-ja.com,Wedding portal,2,Supplier listing,
-2,hochzeit-in-hamburg.de,Wedding portal,0,Supplier / venue listing,Shows in image results for 'hochzeitslocation wedel'
-2,raeume-zum-feiern.de,Venue portal,1,Room listing (private parties / Geburtstag),Used by Schulauer Fährhaus
-2,hamburger-seminarraum.de,Venue portal,1,Room listing for /seminare,
-2,heycater.com,Catering marketplace,0,Apply as catering partner,Ranks for 'catering hamburg'; brings orders as well as a link
-3,mein-wedel.de,Local news / guide,0,"Ask for a listing or a short feature (new catering + venue on the Strandbaddamm)",Shows in image results for 'catering wedel'
-3,shz.de (Wedel-Schulauer Tageblatt),Local press,1,"Press note: new catering service / event space, a seasonal event, a charity buffet",Only real news; one good article beats 20 directories
-3,genussguide-hamburg.com,Food guide,(links alsole.de),Ask to add / update the catering offer,Already links to alsole.de
-3,hanseatic-djs.com / dj-chris-hamburg.de,Partner (DJs),2,"Partner pages: 'recommended locations & caterers' – offer a reciprocal recommendation",
-3,Hochzeitsfotografen Hamburg (hochzeitsfotograf.hamburg / weddingpicturehamburg.de),Partner (photographers),1,"Invite photographers to a styled shoot at the venue; they publish the gallery with a link",
-3,Wedding planners in Wedel/Hamburg,Partner,-,Recommended-vendor pages,
-3,Venues without their own kitchen,Partner,-,"Offer to be their recommended caterer (their 'Catering' page links to you)",
-3,stilpunkte.de / ratgeber-gastro.de / gastroecho.de,Gastro magazines,2,Company news / guest article,
-3,urlaubsland-schleswig-holstein.info / maritime-elbe.de,Tourism,1,Listing as a venue on the Elbe,Used by Schulauer Fährhaus
-3,IHK / DEHOGA Schleswig-Holstein,Associations,-,Member directory link if you are (or become) a member,
+﻿priority;site;category;competitors_linked (of 5);steps;who_to_contact;what_to_send;email_text (copy & paste);cost;time;status;date_done;login / notes
+1;alsole.de;Own site;-;1) Log in to the alsole.de WordPress. 2) On the page /catering-service-wedel add a button or text link 'Catering anfragen' → https://www.alsolecatering.de/anfrage. 3) Add the new homepage section (image + text from marketing/popup/promo-text.md). 4) Add 'Catering' with a link to alsolecatering.de in the footer menu.;You / whoever manages the alsole.de website;Nothing – do it yourself;;Free;30 min;;;
+1;Google Business Profile;Local profile;-;1) Go to business.google.com and log in with the account that manages Al Sole. 2) Edit profile › Contact › Website: keep alsole.de, and add https://www.alsolecatering.de as the link for 'Bestellen' / 'Menü' / 'Termin' if offered. 3) Add 'Catering' as an additional category and as a Service. 4) Post an update with a buffet photo and the link to alsolecatering.de. 5) Ask happy customers for a Google review.;You (profile owner);Nothing;;Free;20 min;;;
+1;wedel.de;Official city;0;1) Open wedel.de › Tourismus & Freizeit › Tourist-Informationen › Essen & Trinken › Catering & Partyservice. 2) At the bottom of that page or on the 'Kontakt' page of the Tourist-Information, copy the email address. 3) Send the email (template STADT). 4) If no answer in 2 weeks, call the Tourist-Information.;Stadt Wedel – Tourist-Information (email address is on the wedel.de contact page);Email: template STADT;"Betreff: Bitte um Aufnahme in die Liste „Catering & Partyservice“
+
+Sehr geehrte Damen und Herren,
+
+auf wedel.de führen Sie unter Tourismus › Essen & Trinken eine Liste mit Catering- und Partyservice-Anbietern in Wedel. Wir würden uns freuen, dort ebenfalls aufgenommen zu werden.
+
+Al Sole Catering ist der Catering-Service des Al Sole am Strandbaddamm. Wir liefern Fingerfood, Buffets und Menüs zu Feiern in Wedel und Hamburg und bieten unseren Saal am Wasser für Hochzeiten, Geburtstage und Firmenfeiern an.
+
+Name: Al Sole Catering
+Adresse: Strandbaddamm 3, 22880 Wedel
+Telefon: 04103 9238406
+Website: https://www.alsolecatering.de
+
+Vielen Dank und Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Free;10 min;;;
+1;city-map.com / pinneberg.city-map.de;Local directory;4;"1) Open city-map.com (or pinneberg.city-map.de). 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard. City-map often calls with a paid offer – say you only want the free entry.";Online form;Form + DESCRIPTION;;Free basic;15 min;;;
+1;catering-magazin.de;Catering portal;4;1) Open catering-magazin.de and look for 'Caterer eintragen' / 'Für Anbieter'. 2) Register and fill in the profile: region Hamburg / Schleswig-Holstein, services, website. 3) If there is only a contact address (Impressum), send template PORTAL.;Online form, otherwise the email in the Impressum;Form + DESCRIPTION, or template PORTAL;"Betreff: Eintrag als Caterer / Eventlocation – Al Sole Catering, Wedel
+
+Guten Tag,
+
+wir möchten Al Sole Catering auf Ihrem Portal eintragen lassen. Falls kein Formular für Anbieter verfügbar ist, hier unsere Daten:
+
+Name: Al Sole Catering
+Adresse: Strandbaddamm 3, 22880 Wedel
+Telefon: 04103 9238406
+Website: https://www.alsolecatering.de
+Leistungen: Fingerfood, Buffet, Menü am Tisch, auf Wunsch Servicepersonal; Saal am Wasser für Feiern
+Liefergebiet: Wedel, Hamburg und Umgebung
+
+Fotos und Logo schicke ich Ihnen gern. Bitte teilen Sie mir mit, ob der Basiseintrag kostenlos ist.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Check (basic usually free);20 min;;;
+1;gelbeseiten.de;Directory;3;"1) Open gelbeseiten.de. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard. The free entry also appears in Das Örtliche and Das Telefonbuch. You will get sales calls for paid packages – not needed.";Online form;Form + DESCRIPTION;;Free basic;15 min;;;
+1;hamburg.de;City portal;3;1) Open hamburg.de and search the footer for 'Branchenbuch' / 'Firmeneintrag'. 2) Create the free company entry, category Catering + Eventlocation. 3) Paste standard details + DESCRIPTION.;Online form;Form + DESCRIPTION;;Free basic;15 min;;;
+1;hochzeitsportal24.de;Wedding portal;3;1) Open hochzeitsportal24.de › 'Für Dienstleister' / 'Eintrag'. 2) Make TWO entries if allowed: 'Hochzeitslocation' (the room in Wedel) and 'Catering'. 3) Upload real photos of the room and the buffet. 4) Link to https://www.alsolecatering.de/eventlocation-wedel and /hochzeitscatering.;Online form;Form + DESCRIPTION;;Free basic;30 min;;;
+2;catering-planer.de;Catering portal;3;1) Open catering-planer.de › 'Caterer werden' / 'Eintrag'. 2) Register, fill in services and region. 3) No form? Send template PORTAL to the Impressum email.;Online form / Impressum email;Form or template PORTAL;"Betreff: Eintrag als Caterer / Eventlocation – Al Sole Catering, Wedel
+
+Guten Tag,
+
+wir möchten Al Sole Catering auf Ihrem Portal eintragen lassen. Falls kein Formular für Anbieter verfügbar ist, hier unsere Daten:
+
+Name: Al Sole Catering
+Adresse: Strandbaddamm 3, 22880 Wedel
+Telefon: 04103 9238406
+Website: https://www.alsolecatering.de
+Leistungen: Fingerfood, Buffet, Menü am Tisch, auf Wunsch Servicepersonal; Saal am Wasser für Feiern
+Liefergebiet: Wedel, Hamburg und Umgebung
+
+Fotos und Logo schicke ich Ihnen gern. Bitte teilen Sie mir mit, ob der Basiseintrag kostenlos ist.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Check;20 min;;;
+2;deincateringportal.de;Catering portal;3;Same as catering-planer.de.;Online form / Impressum email;Form or template PORTAL;"Betreff: Eintrag als Caterer / Eventlocation – Al Sole Catering, Wedel
+
+Guten Tag,
+
+wir möchten Al Sole Catering auf Ihrem Portal eintragen lassen. Falls kein Formular für Anbieter verfügbar ist, hier unsere Daten:
+
+Name: Al Sole Catering
+Adresse: Strandbaddamm 3, 22880 Wedel
+Telefon: 04103 9238406
+Website: https://www.alsolecatering.de
+Leistungen: Fingerfood, Buffet, Menü am Tisch, auf Wunsch Servicepersonal; Saal am Wasser für Feiern
+Liefergebiet: Wedel, Hamburg und Umgebung
+
+Fotos und Logo schicke ich Ihnen gern. Bitte teilen Sie mir mit, ob der Basiseintrag kostenlos ist.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Check;20 min;;;
+2;partyspeicher.de;Party service portal;3;1) Open partyspeicher.de › 'Anbieter eintragen'. 2) Category Partyservice/Catering, region Hamburg. 3) Add photos + website.;Online form;Form + DESCRIPTION;;Check;15 min;;;
+2;hamburg-web.de;Local directory;3;"1) Open hamburg-web.de. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard.";Online form;Form + DESCRIPTION;;Free;10 min;;;
+2;dasoertliche.de;Directory;2;"Comes automatically with the free Gelbe Seiten / Telefonbuch entry. Check after 2–4 weeks that the website link is shown; if not, edit the entry in the same login.";-;-;;Free;5 min;;;
+2;golocal.de;Directory + reviews;2;"1) Open golocal.de. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard. Then ask 2–3 real customers for a review there.";Online form;Form + DESCRIPTION;;Free;10 min;;;
+2;cylex.de;Directory;2;"1) Open cylex.de. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard.";Online form;Form + DESCRIPTION;;Free;10 min;;;
+2;11880.com;Directory;0;"1) Open 11880.com. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard.";Online form;Form + DESCRIPTION;;Free basic;10 min;;;
+2;yelp.de;Reviews;0;1) Go to biz.yelp.de (Yelp for Business). 2) Search 'Al Sole' – claim the existing page or add 'Al Sole Catering'. 3) Category Caterer, add website + photos. 4) Never ask for reviews in exchange for discounts (Yelp rules).;Online form;Form + DESCRIPTION;;Free;15 min;;;
+2;provenexpert.com;Reviews;2;1) Register the free plan on provenexpert.com. 2) Fill in profile + website. 3) Send the review link to customers after each event (only real customers).;Online form;Form + DESCRIPTION;;Free plan;20 min;;;
+2;trustlocal.de;Local directory;0;"1) Open trustlocal.de. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard.";Online form;Form + DESCRIPTION;;Check;10 min;;;
+2;listando.com;Local directory;0;"1) Open listando.com. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard.";Online form;Form + DESCRIPTION;;Free;10 min;;;
+2;branchenorte.de;Directory;2;"1) Open branchenorte.de. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard.";Online form;Form + DESCRIPTION;;Free;10 min;;;
+2;hamburg040.com;Local directory;2;"1) Open hamburg040.com. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard.";Online form;Form + DESCRIPTION;;Free;10 min;;;
+2;hamburgportal.de;Local directory;2;"1) Open hamburgportal.de. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard.";Online form;Form + DESCRIPTION;;Free;10 min;;;
+2;speisekarte.de;Food directory;2;1) Search 'Al Sole Wedel' on speisekarte.de. 2) Use 'Eintrag bearbeiten' / 'Inhaber?' to claim it. 3) Add catering as offer and the link https://www.alsolecatering.de/menues.;Online form;Form;;Free;10 min;;;
+2;oeffnungszeitenbuch.de;Directory;2;alsole.de is already listed. 1) Open the Al Sole entry › 'Eintrag ändern'. 2) Add alsolecatering.de / Catering, or create a second entry 'Al Sole Catering'.;Online form;Form;;Free;10 min;;;
+2;regional.de / sellwerk.de;Directory;1;"1) Open regional.de. 2) Click 'Firma eintragen' / 'Unternehmen hinzufügen' (usually at the top or in the footer). 3) Search 'Al Sole Catering Wedel' first; if an entry exists, claim it instead of making a new one. 4) Choose the FREE basic entry. 5) Category: Catering / Partyservice (2nd: Eventlocation). 6) Paste the standard details + DESCRIPTION, add 3–5 real photos and the website https://www.alsolecatering.de. 7) Confirm by email / phone / postcard. sellwerk sells paid packages – only take the free listing.";Online form;Form + DESCRIPTION;;Free basic;10 min;;;
+2;eventklar.com;Event portal;2;1) eventklar.com › 'Anbieter werden'. 2) Profile as Catering + Location. 3) Photos + website.;Online form;Form + DESCRIPTION;;Check;15 min;;;
+2;eventswow.com;Event portal;2;Same as eventklar.com.;Online form;Form + DESCRIPTION;;Check;15 min;;;
+2;marrywhere.de;Wedding venue portal;0;1) marrywhere.de › 'Location eintragen'. 2) List the room: city Wedel, guest numbers (fill in real capacity), photos. 3) Link https://www.alsolecatering.de/eventlocation-wedel. 4) No form? Send template PORTAL.;Online form / Impressum email;Form or template PORTAL;"Betreff: Eintrag als Caterer / Eventlocation – Al Sole Catering, Wedel
+
+Guten Tag,
+
+wir möchten Al Sole Catering auf Ihrem Portal eintragen lassen. Falls kein Formular für Anbieter verfügbar ist, hier unsere Daten:
+
+Name: Al Sole Catering
+Adresse: Strandbaddamm 3, 22880 Wedel
+Telefon: 04103 9238406
+Website: https://www.alsolecatering.de
+Leistungen: Fingerfood, Buffet, Menü am Tisch, auf Wunsch Servicepersonal; Saal am Wasser für Feiern
+Liefergebiet: Wedel, Hamburg und Umgebung
+
+Fotos und Logo schicke ich Ihnen gern. Bitte teilen Sie mir mit, ob der Basiseintrag kostenlos ist.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Check (often paid upgrades);30 min;;;
+2;hochzeits-location.info;Wedding venue portal;0;1) hochzeits-location.info › 'Location eintragen'. 2) Make sure it appears under /hochzeit/wedel. 3) Photos + real capacity + website.;Online form;Form + DESCRIPTION;;Check;30 min;;;
+2;weddyplace.com;Wedding venue portal;0;1) weddyplace.com › 'Für Dienstleister' / 'Location eintragen'. 2) Fill in profile, photos, website.;Online form;Form + DESCRIPTION;;Check;30 min;;;
+2;hochzeitshero.de;Wedding venue portal;0;Same as weddyplace.com.;Online form;Form + DESCRIPTION;;Check;30 min;;;
+2;eventplanner.net;Event venue portal;0;1) eventplanner.net › 'Gratis eintragen'. 2) List as venue (Wedel) and as caterer.;Online form;Form + DESCRIPTION;;Free basic;20 min;;;
+2;wir-sagen-ja.com;Wedding portal;2;1) Look for 'Dienstleister eintragen'. 2) Category Catering + Location, region Hamburg.;Online form;Form + DESCRIPTION;;Check;20 min;;;
+2;hochzeit-in-hamburg.de;Wedding portal;0;1) Look for 'Eintrag' / 'Für Dienstleister'. 2) No form? Send template PORTAL to the Impressum email.;Online form / Impressum email;Form or template PORTAL;"Betreff: Eintrag als Caterer / Eventlocation – Al Sole Catering, Wedel
+
+Guten Tag,
+
+wir möchten Al Sole Catering auf Ihrem Portal eintragen lassen. Falls kein Formular für Anbieter verfügbar ist, hier unsere Daten:
+
+Name: Al Sole Catering
+Adresse: Strandbaddamm 3, 22880 Wedel
+Telefon: 04103 9238406
+Website: https://www.alsolecatering.de
+Leistungen: Fingerfood, Buffet, Menü am Tisch, auf Wunsch Servicepersonal; Saal am Wasser für Feiern
+Liefergebiet: Wedel, Hamburg und Umgebung
+
+Fotos und Logo schicke ich Ihnen gern. Bitte teilen Sie mir mit, ob der Basiseintrag kostenlos ist.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Check;20 min;;;
+2;raeume-zum-feiern.de;Venue portal;1;1) raeume-zum-feiern.de › 'Raum eintragen'. 2) Room for private parties/birthdays, Wedel, photos, real capacity. 3) Link https://www.alsolecatering.de/private-feiern.;Online form;Form + DESCRIPTION;;Check;20 min;;;
+2;hamburger-seminarraum.de;Venue portal;1;Same as raeume-zum-feiern.de, link https://www.alsolecatering.de/seminare-wedel.;Online form;Form + DESCRIPTION;;Check;20 min;;;
+2;heycater.com;Catering marketplace;0;1) heycater.com › footer 'Caterer werden' / 'Partner werden'. 2) Fill in the application (menus, prices, delivery area). 3) They check quality – brings orders + a profile page.;Online application;Application form;;Commission per order;45 min;;;
+3;mein-wedel.de;Local news / guide;0;1) Open mein-wedel.de › Kontakt / Impressum and copy the email. 2) Send template PRESSE (with real news) or ask for a business listing (template PORTAL).;Editorial team (email in Impressum);Email: template PRESSE or PORTAL;"Betreff: Pressemitteilung: [Thema, z. B. Neuer Catering-Service am Strandbaddamm in Wedel]
+
+Sehr geehrte Damen und Herren,
+
+anbei eine kurze Meldung aus Wedel, die für Ihre Leserinnen und Leser interessant sein könnte.
+
+[Überschrift]
+[3–5 Sätze: Was ist neu? Wer steckt dahinter? Seit wann? Was hat Wedel davon? Nur echte Fakten, z. B. ein Benefiz-Buffet, ein Fest, ein neues Angebot.]
+
+Fotos in Druckqualität schicke ich gern. Für Rückfragen bin ich unter 04103 9238406 erreichbar.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Free;30 min;;;
+3;shz.de – Wedel-Schulauer Tageblatt;Local press;1;1) On shz.de search 'Wedel Schulauer Tageblatt Redaktion Kontakt' and copy the local editorial email. 2) Send template PRESSE only with a real story (opening, charity buffet, event, anniversary). 3) Attach 2–3 photos.;Local editorial office Wedel (email on shz.de contact page);Email: template PRESSE + photos;"Betreff: Pressemitteilung: [Thema, z. B. Neuer Catering-Service am Strandbaddamm in Wedel]
+
+Sehr geehrte Damen und Herren,
+
+anbei eine kurze Meldung aus Wedel, die für Ihre Leserinnen und Leser interessant sein könnte.
+
+[Überschrift]
+[3–5 Sätze: Was ist neu? Wer steckt dahinter? Seit wann? Was hat Wedel davon? Nur echte Fakten, z. B. ein Benefiz-Buffet, ein Fest, ein neues Angebot.]
+
+Fotos in Druckqualität schicke ich gern. Für Rückfragen bin ich unter 04103 9238406 erreichbar.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Free;1 h;;;
+3;genussguide-hamburg.com;Food guide;(links alsole.de);1) Find the Al Sole entry on genussguide-hamburg.com. 2) Copy the email from the Impressum / Kontakt page. 3) Send template GUIDE.;Editorial team (Impressum email);Email: template GUIDE;"Betreff: Ergänzung zu Al Sole – neuer Catering-Service
+
+Hallo liebes Team,
+
+vielen Dank, dass Sie Al Sole (alsole.de) in Ihrem Guide erwähnen. Seit Kurzem bieten wir auch Catering für Feiern in Wedel und Hamburg an: Fingerfood, Buffets und Menüs, geliefert oder in unserem Saal am Wasser.
+
+Könnten Sie den Eintrag um einen Link zu https://www.alsolecatering.de ergänzen? Gern lade ich Sie zu einer Verkostung ein.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Free;10 min;;;
+3;hanseatic-djs.com;Partner (DJ);2;1) Look at their 'Locations' / 'Partner' page. 2) Copy the email from Kontakt. 3) Send template PARTNER. 4) Add them to a 'Partner' list on your site in return.;Owner (Kontakt page);Email: template PARTNER;"Betreff: Zusammenarbeit – Empfehlungen für Hochzeiten & Feiern
+
+Hallo [Name],
+
+wir sind Al Sole Catering aus Wedel und richten Hochzeiten, Geburtstage und Firmenfeiern aus – mit Catering bei den Gästen oder in unserem Saal am Wasser am Strandbaddamm.
+
+Wir empfehlen unseren Kunden regelmäßig Dienstleister wie [DJs / Fotografen / Hochzeitsplaner]. Hätten Sie Interesse, dass wir uns gegenseitig empfehlen? Konkret: Wir nehmen Sie auf unserer Website unter „Partner“ auf, und Sie verlinken uns auf Ihrer Seite mit Empfehlungen (Locations / Catering).
+
+Gern lade ich Sie auf einen Kaffee ein, damit Sie sich den Saal ansehen können.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Free;10 min;;;
+3;dj-chris-hamburg.de;Partner (DJ);2;Same as hanseatic-djs.com.;Owner (Kontakt page);Email: template PARTNER;"Betreff: Zusammenarbeit – Empfehlungen für Hochzeiten & Feiern
+
+Hallo [Name],
+
+wir sind Al Sole Catering aus Wedel und richten Hochzeiten, Geburtstage und Firmenfeiern aus – mit Catering bei den Gästen oder in unserem Saal am Wasser am Strandbaddamm.
+
+Wir empfehlen unseren Kunden regelmäßig Dienstleister wie [DJs / Fotografen / Hochzeitsplaner]. Hätten Sie Interesse, dass wir uns gegenseitig empfehlen? Konkret: Wir nehmen Sie auf unserer Website unter „Partner“ auf, und Sie verlinken uns auf Ihrer Seite mit Empfehlungen (Locations / Catering).
+
+Gern lade ich Sie auf einen Kaffee ein, damit Sie sich den Saal ansehen können.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Free;10 min;;;
+3;Hochzeitsfotografen Hamburg (e.g. hochzeitsfotograf.hamburg, weddingpicturehamburg.de);Partner (photographers);1;1) Pick 3–5 photographers who post wedding blogs. 2) Send template FOTO. 3) After the shoot, check that they link to alsolecatering.de.;Photographer (Kontakt page);Email: template FOTO;"Betreff: Einladung zum Fotoshooting in unserem Saal am Wasser (Wedel)
+
+Hallo [Name],
+
+wir sind Al Sole Catering am Strandbaddamm in Wedel. Wir möchten neue Bilder von unserem Saal und unserem Buffet machen und laden Sie zu einem Styled Shooting ein: Sie bekommen den Raum, eine eingedeckte Tafel und ein Buffet zum Fotografieren – kostenlos.
+
+Im Gegenzug wünschen wir uns die Nutzungsrechte für einige Bilder (mit Fotonachweis) und dass Sie die Galerie auf Ihrer Website / Ihrem Blog mit einem Link zu www.alsolecatering.de veröffentlichen.
+
+Hätten Sie in den nächsten Wochen Zeit?
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Food + room for 1 shoot;2 h;;;
+3;Wedding planners Wedel/Hamburg;Partner;-;1) Google 'Hochzeitsplaner Hamburg' / 'Hochzeitsplanerin Wedel'. 2) Pick those with a 'Dienstleister' / 'Partner' page. 3) Send template PARTNER.;Planner (Kontakt page);Email: template PARTNER;"Betreff: Zusammenarbeit – Empfehlungen für Hochzeiten & Feiern
+
+Hallo [Name],
+
+wir sind Al Sole Catering aus Wedel und richten Hochzeiten, Geburtstage und Firmenfeiern aus – mit Catering bei den Gästen oder in unserem Saal am Wasser am Strandbaddamm.
+
+Wir empfehlen unseren Kunden regelmäßig Dienstleister wie [DJs / Fotografen / Hochzeitsplaner]. Hätten Sie Interesse, dass wir uns gegenseitig empfehlen? Konkret: Wir nehmen Sie auf unserer Website unter „Partner“ auf, und Sie verlinken uns auf Ihrer Seite mit Empfehlungen (Locations / Catering).
+
+Gern lade ich Sie auf einen Kaffee ein, damit Sie sich den Saal ansehen können.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Free;1 h;;;
+3;Venues without their own kitchen;Partner;-;"1) Google 'Eventlocation Hamburg ohne Catering' / 'Location mit freier Caterer-Wahl'. 2) Check if they have a 'Caterer' list. 3) Send template LOCATION; offer a tasting.";Venue manager (Kontakt page);Email: template LOCATION;"Betreff: Catering für Ihre Veranstaltungen – Al Sole Catering, Wedel
+
+Guten Tag,
+
+wir sind Al Sole Catering aus Wedel. Für Locations ohne eigene Küche liefern wir Fingerfood, Buffets und Menüs, auf Wunsch mit Servicepersonal.
+
+Wenn Sie Ihren Gästen Caterer empfehlen, würden wir gern auf Ihre Empfehlungsliste bzw. Ihre Seite „Catering“ kommen. Wir schicken Ihnen gern unsere Menüs und kommen für eine Verkostung vorbei.
+
+Menüs: https://www.alsolecatering.de/menues
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Tasting;1 h;;;
+3;stilpunkte.de / ratgeber-gastro.de / gastroecho.de;Gastro magazines;2;1) Check if they accept company news / 'Pressemitteilung einreichen'. 2) Send template PRESSE with real news only.;Editorial team (Impressum);Email: template PRESSE;"Betreff: Pressemitteilung: [Thema, z. B. Neuer Catering-Service am Strandbaddamm in Wedel]
+
+Sehr geehrte Damen und Herren,
+
+anbei eine kurze Meldung aus Wedel, die für Ihre Leserinnen und Leser interessant sein könnte.
+
+[Überschrift]
+[3–5 Sätze: Was ist neu? Wer steckt dahinter? Seit wann? Was hat Wedel davon? Nur echte Fakten, z. B. ein Benefiz-Buffet, ein Fest, ein neues Angebot.]
+
+Fotos in Druckqualität schicke ich gern. Für Rückfragen bin ich unter 04103 9238406 erreichbar.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Free / check;30 min;;;
+3;urlaubsland-schleswig-holstein.info / maritime-elbe.de;Tourism;1;1) Look for 'Eintrag' / 'Kontakt'. 2) Send template PORTAL as an event venue on the Elbe.;Editorial team (Impressum);Email: template PORTAL;"Betreff: Eintrag als Caterer / Eventlocation – Al Sole Catering, Wedel
+
+Guten Tag,
+
+wir möchten Al Sole Catering auf Ihrem Portal eintragen lassen. Falls kein Formular für Anbieter verfügbar ist, hier unsere Daten:
+
+Name: Al Sole Catering
+Adresse: Strandbaddamm 3, 22880 Wedel
+Telefon: 04103 9238406
+Website: https://www.alsolecatering.de
+Leistungen: Fingerfood, Buffet, Menü am Tisch, auf Wunsch Servicepersonal; Saal am Wasser für Feiern
+Liefergebiet: Wedel, Hamburg und Umgebung
+
+Fotos und Logo schicke ich Ihnen gern. Bitte teilen Sie mir mit, ob der Basiseintrag kostenlos ist.
+
+Viele Grüße
+[Ihr Name]
+Al Sole Catering
+Strandbaddamm 3, 22880 Wedel
+Tel. 04103 9238406
+www.alsolecatering.de";Check;20 min;;;
+3;IHK zu Kiel / DEHOGA Schleswig-Holstein;Associations;-;Only if you are a member: log in to the member area and add the website alsolecatering.de to your company profile.;Member service;Member login;;Membership;10 min;;;
+
+STANDARD DETAILS (use exactly the same everywhere)
+Name;Al Sole Catering
+Adresse;Strandbaddamm 3, 22880 Wedel
+Telefon;04103 9238406
+Website;https://www.alsolecatering.de
+Kategorie;"Catering / Partyservice; Eventlocation"
+DESCRIPTION (Beschreibung);Al Sole Catering aus Wedel: Fingerfood, mediterrane Buffets und Menüs am Tisch für Hochzeiten, Geburtstage, Firmen- und Weihnachtsfeiern. Wir liefern in Wedel, Hamburg und Umgebung – auf Wunsch mit Servicepersonal – oder Sie feiern in unserem Saal am Wasser am Strandbaddamm.
