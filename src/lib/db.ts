@@ -1,5 +1,6 @@
 import "server-only";
 import postgres from "postgres";
+import { attachDatabasePool } from "@vercel/functions";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -24,8 +25,14 @@ export function db(): Sql {
       idle_timeout: 20,
       // fail fast instead of hanging a page render (or a build worker) when the pooler is unreachable
       connect_timeout: 10,
+      // recycle connections regularly so a half-finished one cannot hang around for ever
+      max_lifetime: 60 * 5,
       onnotice: () => {},
     });
+    // On Vercel (Fluid compute) keep the instance alive until queries finish and idle
+    // connections are closed, instead of freezing it mid-query (which left pooler
+    // connections stuck and the next requests waiting). No-op outside Vercel.
+    attachDatabasePool(globalForDb.__alsoleSql);
   }
   return globalForDb.__alsoleSql;
 }

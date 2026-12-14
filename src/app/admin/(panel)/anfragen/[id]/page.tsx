@@ -18,8 +18,11 @@ export default async function EnquiryDetail({ params }: { params: Promise<{ id: 
   const user = await requireUser();
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const [data, payments, docs] = await Promise.all([getEnquiry(id), paymentsForEnquiry(id), documentsForEnquiry(id)]);
+  // load the enquiry first: if it was just deleted we stop here instead of leaving
+  // payment/document queries in flight while the page is torn down
+  const data = await getEnquiry(id);
   if (!data) notFound();
+  const [payments, docs] = await Promise.all([paymentsForEnquiry(id), documentsForEnquiry(id)]);
   const { row: e, events } = data;
   const isQuote = e.kind === "quote";
   const mailSubject = encodeURIComponent(`Ihre Anfrage ${e.reference}${e.event_date ? ` für den ${dateDe(e.event_date)}` : ""}`);
