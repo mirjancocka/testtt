@@ -29,8 +29,9 @@ function F({ name, label, value, hint, type = "text", placeholder }: { name: str
 
 export default async function SettingsPage() {
   await requireUser("owner");
-  const [s, mailCfg, billing, transport, tpl] = await Promise.all([getSettings(), getMailSettings(), getBilling(), mailTransport(), getMailTemplates()]);
-  const [calToken, rem] = await Promise.all([getCalendarToken(), getReminderSettings()]);
+  const [s, mailCfg, billing, transport, tpl, calToken, rem] = await Promise.all([
+    getSettings(), getMailSettings(), getBilling(), mailTransport(), getMailTemplates(), getCalendarToken(), getReminderSettings(),
+  ]);
   const mailOn = transport !== null;
   // remount the template form and preview when the saved texts change (e.g. after "Standardtexte")
   const tplKey = createHash("sha1").update(JSON.stringify([tpl, s])).digest("hex");

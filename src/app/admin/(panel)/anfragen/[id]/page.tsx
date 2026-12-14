@@ -17,10 +17,10 @@ export const metadata = { title: "Anfrage" };
 export default async function EnquiryDetail({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   const { id } = await params;
-  const data = await getEnquiry(id);
+  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  const [data, payments, docs] = await Promise.all([getEnquiry(id), paymentsForEnquiry(id), documentsForEnquiry(id)]);
   if (!data) notFound();
   const { row: e, events } = data;
-  const [payments, docs] = await Promise.all([paymentsForEnquiry(e.id), documentsForEnquiry(e.id)]);
   const isQuote = e.kind === "quote";
   const mailSubject = encodeURIComponent(`Ihre Anfrage ${e.reference}${e.event_date ? ` für den ${dateDe(e.event_date)}` : ""}`);
 

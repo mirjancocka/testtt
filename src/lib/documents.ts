@@ -113,13 +113,15 @@ export async function listDocuments(opts: { kind?: string; status?: string; q?: 
 export async function getDocument(id: string) {
   if (!isUuid(id)) return null;
   const sql = db();
-  const [row] = await sql<DocumentRow[]>`select ${COLS(sql)} ${FROM(sql)} where d.id = ${id}`;
-  if (!row) return null;
-  const events = await sql<{ id: number; detail: string; created_at: string; actor_name: string | null }[]>`
+  const [[row], events, children] = await Promise.all([
+    sql<DocumentRow[]>`select ${COLS(sql)} ${FROM(sql)} where d.id = ${id}`,
+    sql<{ id: number; detail: string; created_at: string; actor_name: string | null }[]>`
     select ev.id, ev.detail, ev.created_at, u.name as actor_name from document_events ev
-    left join admin_users u on u.id = ev.actor where ev.document_id = ${id} order by ev.created_at desc`;
-  const children = await sql<{ id: string; kind: DocKind; number: string | null; status: DocStatus; title: string }[]>`
-    select id, kind, number, status, title from documents where source_id = ${id} order by created_at`;
+    left join admin_users u on u.id = ev.actor where ev.document_id = ${id} order by ev.created_at desc`,
+    sql<{ id: string; kind: DocKind; number: string | null; status: DocStatus; title: string }[]>`
+    select id, kind, number, status, title from documents where source_id = ${id} order by created_at`,
+  ]);
+  if (!row) return null;
   return { row, events, children };
 }
 

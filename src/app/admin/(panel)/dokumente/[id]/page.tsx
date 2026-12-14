@@ -70,8 +70,7 @@ export default async function DocumentPage({ params, searchParams }: { params: P
     );
   }
 
-  const mail = await defaultMail(d);
-  const transport = await mailTransport();
+  const [mail, transport] = await Promise.all([defaultMail(d), mailTransport()]);
   const totals = computeTotals(d.items, d.prices_gross, d.small_business);
   const link = documentLink(d);
   const statusButtons: { status: string; label: string }[] =

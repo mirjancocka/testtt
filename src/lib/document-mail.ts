@@ -12,10 +12,9 @@ import { getSettings } from "./settings";
 const fmt = (iso: string | null) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("de-DE") : "");
 
 export async function defaultMail(doc: DocumentRow) {
-  const s = await getSettings();
+  const [s, replaced] = await Promise.all([getSettings(), replacedInvoiceStorno(doc)]);
   const isOffer = doc.kind === "offer";
   const storno = doc.title.startsWith("Stornorechnung");
-  const replaced = await replacedInvoiceStorno(doc);
   const label = isOffer ? "Angebot" : storno ? "Stornorechnung" : "Rechnung";
   const subject = `Ihr${isOffer ? "" : "e"} ${label} ${doc.number ?? ""} von ${s.businessName}`.replace(/\s+/g, " ").trim();
   const lines = [

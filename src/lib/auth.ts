@@ -3,6 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { db } from "./db";
 
 export const SESSION_COOKIE = "alsole_admin";
@@ -59,7 +60,8 @@ export async function destroySession() {
   jar.delete(SESSION_COOKIE);
 }
 
-export async function currentUser(): Promise<AdminUser | null> {
+/** Cached per request: the admin layout and the page share one session lookup. */
+export const currentUser = cache(async function currentUser(): Promise<AdminUser | null> {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;
@@ -68,7 +70,7 @@ export async function currentUser(): Promise<AdminUser | null> {
     join admin_users u on u.id = s.user_id
     where s.token_hash = ${sha256(token)} and s.expires_at > now() and u.active`;
   return rows[0] ?? null;
-}
+});
 
 /** Use at the top of every admin page and server action. */
 export async function requireUser(role?: Role): Promise<AdminUser> {
