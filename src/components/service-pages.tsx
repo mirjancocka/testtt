@@ -76,8 +76,8 @@ export function ServiceHub({ s }: { s: Service }) {
         primary={{ href: anfrageHref(s), label: "Angebot konfigurieren" }}
         secondary={{ href: "/menues", label: "Menüs ansehen" }}
       />
-      <QuickFacts topic={s.name} categories={s.format ? [s.format] : undefined} />
       <FactStrip areaCount={TOWNS.length} />
+      <QuickFacts topic={s.name} categories={s.format ? [s.format] : undefined} />
 
       <section className="container-page mt-20 grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>

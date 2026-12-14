@@ -246,3 +246,13 @@ test("AI search: llms.txt, IndexNow key and 'Auf einen Blick' facts", async ({ p
     await expect(box).toContainText("Wedel");
   }
 });
+
+test("'Auf einen Blick' box is not covered by the fact strip on phones", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/fingerfood-catering");
+  const box = await page.getByRole("region", { name: "Auf einen Blick" }).boundingBox();
+  const strip = await page.getByText("Unverbindlich & schriftlich vorab").first().boundingBox();
+  expect(box && strip).toBeTruthy();
+  // the strip sits above the box and ends before it starts
+  expect(strip!.y + strip!.height).toBeLessThanOrEqual(box!.y);
+});
