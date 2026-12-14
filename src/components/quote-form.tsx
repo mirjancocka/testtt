@@ -117,7 +117,7 @@ export function QuoteForm({
   phone,
   email,
 }: {
-  initial: { occasion?: string; format?: string; postalCode?: string; packageSlug?: string; venue?: string };
+  initial: { occasion?: string; format?: string; postalCode?: string; packageSlug?: string; guests?: string; venue?: string };
   packages: PackageOption[];
   areas: ServiceArea[];
   minLeadDays: number;
@@ -130,7 +130,7 @@ export function QuoteForm({
     formats: initial.format ? [initial.format] : [],
     advice: false,
     eventDate: "",
-    guests: "",
+    guests: initial.guests ?? "",
     venue: initial.venue ?? (initial.postalCode ? "eigene" : ""),
     postalCode: initial.postalCode ?? "",
     serviceLevel: "",

@@ -19,6 +19,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "mon
   // Service×town and occasion×town pages are noindex and deliberately not listed.
   ...TOWNS.map((t) => ({ path: `/liefergebiet/${t.slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
   { path: "/menues", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/catering-kosten", priority: 0.8, changeFrequency: "weekly" },
   { path: "/liefergebiet", priority: 0.7, changeFrequency: "monthly" },
   { path: "/ueber-uns", priority: 0.5, changeFrequency: "yearly" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },

@@ -24,6 +24,8 @@ export default function FaqPage() {
       <div className="container-page mt-16 max-w-4xl">
         <FaqList items={FAQS} />
         <p className="mt-10 text-ink-soft">
+          Preise pro Person und Rechenbeispiele: <Link href="/catering-kosten" className="font-semibold text-terracotta underline underline-offset-4">Catering Kosten</Link>.
+          <br />
           Noch Fragen? <Link href="/kontakt" className="font-semibold text-terracotta underline underline-offset-4">Kontaktieren Sie uns</Link>.
         </p>
       </div>

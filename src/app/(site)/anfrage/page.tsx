@@ -23,6 +23,7 @@ export default async function AnfragePage({ searchParams }: { searchParams: SP }
   const plz = /^\d{5}$/.test(one("plz")) ? one("plz") : "";
   const venue = VENUES.some((v) => v.value === one("ort")) ? one("ort") : "";
   const menue = packages.some((p) => p.slug === one("menue")) ? one("menue") : "";
+  const gaeste = /^\d{1,4}$/.test(one("gaeste")) && Number(one("gaeste")) > 0 ? one("gaeste") : "";
 
   return (
     <div className="bg-linen/60">
@@ -34,7 +35,7 @@ export default async function AnfragePage({ searchParams }: { searchParams: SP }
         </div>
         <div className="mt-5 md:mt-10">
           <QuoteForm
-            initial={{ occasion, format, postalCode: plz, packageSlug: menue, venue: venue || undefined }}
+            initial={{ occasion, format, postalCode: plz, packageSlug: menue, guests: gaeste || undefined, venue: venue || undefined }}
             packages={packages.map((p) => ({ slug: p.slug, name: p.name }))}
             areas={settings.serviceAreas}
             minLeadDays={settings.minLeadDays}

@@ -5,7 +5,7 @@ import { OCCASION_NAV, SERVICES, TOWNS, shortTown } from "@/lib/services";
 import { Wordmark } from "./logo";
 import { ConsentSettingsLink } from "./consent";
 
-const KULINARIK = [...SERVICES.map((x) => ({ href: `/${x.slug}`, label: x.navLabel })), { href: "/menues", label: "Menüs & Pakete" }];
+const KULINARIK = [...SERVICES.map((x) => ({ href: `/${x.slug}`, label: x.navLabel })), { href: "/menues", label: "Menüs & Pakete" }, { href: "/catering-kosten", label: "Preise & Kosten" }];
 const INFO = [
   { href: "/eventlocation-wedel", label: "Eventlocation" },
   { href: "/seminare-wedel", label: "Seminare & Workshops" },

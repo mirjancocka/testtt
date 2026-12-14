@@ -26,6 +26,7 @@ export default async function MenuesPage() {
         intro="Unsere Menüs sind Vorschläge, kein starres Programm: Wir passen Speisen, Mengen und Service an Ihren Anlass an – inklusive vegetarischer, veganer und allergiegerechter Alternativen."
       >
         <Link href="/anfrage" className="btn btn-primary">Individuelles Angebot <IconArrow /></Link>
+        <Link href="/catering-kosten" className="btn btn-secondary">Preise & Rechenbeispiele</Link>
       </PageHero>
 
       <div className="container-page mt-16">

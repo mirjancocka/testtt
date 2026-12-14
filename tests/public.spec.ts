@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PAGES = ["/", "/hochzeitscatering", "/firmencatering", "/private-feiern", "/menues", "/liefergebiet", "/ueber-uns", "/faq", "/kontakt", "/anfrage", "/impressum", "/datenschutz",
   "/eventlocation-wedel", "/seminare-wedel", "/weihnachtsfeier-catering", "/sommerfest-catering", "/geburtstag-catering", "/trauerfeier-catering",
-  "/hochzeitscatering/blankenese", "/trauerfeier-catering/pinneberg", "/fingerfood-catering", "/weihnachts-catering", "/weihnachts-catering/wedel", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese", "/catering-hamburg"];
+  "/hochzeitscatering/blankenese", "/trauerfeier-catering/pinneberg", "/fingerfood-catering", "/weihnachts-catering", "/weihnachts-catering/wedel", "/grill-catering/pinneberg", "/menue-catering/altona", "/liefergebiet/blankenese", "/catering-hamburg", "/catering-kosten"];
 
 for (const path of PAGES) {
   test(`page ${path} renders with SEO basics and no console errors`, async ({ page }) => {
@@ -199,4 +199,28 @@ test("titles stay short and combination pages are noindex", async ({ page }) => 
   }
   await page.goto("/liefergebiet/blankenese");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+});
+
+test("price page: FAQ markup, calculator hands menu and guests to the configurator", async ({ page }) => {
+  await page.goto("/catering-kosten");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Was kostet Catering pro Person?");
+  const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(ld.some((s) => s.includes('"FAQPage"') && s.includes("Sind die Preise inklusive Mehrwertsteuer?"))).toBe(true);
+  await expect(page.locator('footer a[href="/catering-kosten"]')).toHaveCount(1);
+  const calc = page.locator("#rechner");
+  if (await calc.count()) {
+    const first = calc.locator('input[type="radio"]').first();
+    await first.check();
+    await calc.getByLabel("2. Anzahl Gäste").fill("30");
+    const href = await calc.getByRole("link", { name: "Genaues Angebot anfragen" }).getAttribute("href");
+    expect(href).toMatch(/^\/anfrage\?menue=[a-z0-9-]+&gaeste=30$/);
+    await expect(calc.getByText(/Speisen für 30 Gäste/)).toBeVisible();
+  }
+});
+
+test("configurator takes the guest count from the link", async ({ page }) => {
+  await page.goto("/anfrage?anlass=tagung&ort=al-sole&gaeste=15");
+  await page.locator("label").filter({ hasText: /^Business-Lunch/ }).click();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await expect(page.getByLabel(/Anzahl Gäste/)).toHaveValue("15");
 });

@@ -9,7 +9,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Was kostet Catering pro Person?",
-    a: "Das hängt vom Format ab: Fingerfood und Lunch liegen deutlich unter einem mehrgängigen Menü mit Servicepersonal. Gästezahl, Speisenauswahl, Lieferweg und Service bestimmen den Preis. Sie erhalten von uns ein schriftliches Angebot mit allen Positionen, bevor irgendetwas verbindlich wird.",
+    a: "Das hängt vom Format ab: Fingerfood und Lunch liegen deutlich unter einem mehrgängigen Menü mit Servicepersonal. Gästezahl, Speisenauswahl, Lieferweg und Service bestimmen den Preis. Alle Menüpreise pro Person mit Rechenbeispielen finden Sie auf unserer Seite „Catering Kosten“. Sie erhalten von uns ein schriftliches Angebot mit allen Positionen, bevor irgendetwas verbindlich wird.",
   },
   {
     q: "Ist die Anfrage verbindlich?",

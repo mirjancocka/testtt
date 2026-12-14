@@ -7,7 +7,7 @@ export const MAIN_NAV: NavItem[] = [
   {
     href: "/menues",
     label: "Kulinarik",
-    children: [...SERVICES.map((s) => ({ href: `/${s.slug}`, label: s.navLabel })), { href: "/menues", label: "Alle Menüs & Pakete" }],
+    children: [...SERVICES.map((s) => ({ href: `/${s.slug}`, label: s.navLabel })), { href: "/menues", label: "Alle Menüs & Pakete" }, { href: "/catering-kosten", label: "Preise & Kosten" }],
   },
   { href: "/firmencatering", label: "Catering", children: [...OCCASION_NAV] },
   {
