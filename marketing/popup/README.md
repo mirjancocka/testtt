@@ -15,7 +15,7 @@ wie viele Anfragen über das Popup kommen.
 3. Empfehlung: nach 5–8 Sekunden oder 40 % Scrollen zeigen, höchstens einmal pro Besucher alle 7 Tage,
    Schließen-Knopf gut sichtbar. Nicht gleichzeitig mit dem Serata-Popup – abwechseln oder
    das Catering-Popup nur auf Unterseiten zeigen.
-4. Bild-Alternativtext: „Al Sole Catering all'italiana – Hochzeiten, Geburtstage, Firmenfeiern. Jetzt anfragen auf alsolecatering.de“.
+4. Bild-Alternativtext: „Al Sole Catering – Hochzeiten, Geburtstage, Firmenfeiern. Jetzt anfragen auf alsolecatering.de“.
 
 ## Ändern
 `source/poster.html` ist die Vorlage (Fotos aus `src/assets/photos`, Schriften der Website).
