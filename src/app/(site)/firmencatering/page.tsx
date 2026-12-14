@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Firmencatering aus Wedel: Lunch für Meetings, Fingerfood für Empfänge, Buffet für Sommerfest und Weihnachtsfeier – geliefert in Wedel, ganz Hamburg und den Kreis Pinneberg.",
   path: "/firmencatering",
+  image: PHOTOS.fingerfoodBuffet,
 });
 
 const content: OccasionContent = {

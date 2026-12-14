@@ -3,12 +3,14 @@ import { JsonLd } from "@/components/json-ld";
 import { CtaBand, FaqList, PageHero, faqJsonLd } from "@/components/sections";
 import { FAQS } from "@/lib/content";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { PHOTOS } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "Häufige Fragen zum Catering",
   description:
     "Antworten zu Vorlaufzeit, Kosten pro Person, Liefergebiet, Allergenen, Servicepersonal und Bezahlung beim Catering von Al Sole aus Wedel.",
   path: "/faq",
+  image: PHOTOS.fingerfoodBuffet,
 });
 
 export default function FaqPage() {

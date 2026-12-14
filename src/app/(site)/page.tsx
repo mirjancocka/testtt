@@ -18,6 +18,7 @@ export const metadata = pageMetadata({
   description:
     "Mediterranes Catering aus Wedel: Fingerfood, Buffet und Menüs für Hochzeiten, Firmen und Feiern – geliefert in ganz Hamburg und in den Kreis Pinneberg. Jetzt unverbindlich anfragen.",
   path: "/",
+  image: PHOTOS.buffet,
 });
 
 const OCCASIONS = [

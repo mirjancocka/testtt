@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   description:
     "Hochzeit, Geburtstag, Firmenfeier oder Trauerkaffee im Al Sole in Wedel: Räume am Wasser, Küche und Service aus einer Hand. Jetzt Termin anfragen.",
   path: "/eventlocation-wedel",
+  image: PHOTOS.festsaal,
 });
 
 const FAQS = [

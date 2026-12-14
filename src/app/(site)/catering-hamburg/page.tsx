@@ -15,6 +15,7 @@ export const metadata = pageMetadata({
   description:
     "Catering in Hamburg: Fingerfood, Buffet und Menüs aus unserer Restaurantküche in Wedel – geliefert in alle Hamburger Stadtteile, von Blankenese bis Bergedorf. Jetzt unverbindlich anfragen.",
   path: "/catering-hamburg",
+  image: PHOTOS.fingerfoodBuffet,
 });
 
 const HAMBURG = TOWNS.filter((t) => t.name.startsWith("Hamburg-"));

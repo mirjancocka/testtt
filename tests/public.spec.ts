@@ -83,8 +83,12 @@ test("robots, sitemap and structured data", async ({ page, request }) => {
   // catering belongs to the Al Sole restaurant, which is linked from the footer
   expect(business?.parentOrganization).toMatchObject({ "@type": "Restaurant", name: "Al Sole", url: "https://alsole.de" });
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "alsole.de" })).toHaveAttribute("href", "https://alsole.de");
-  const og = await request.get("/opengraph-image");
-  expect(og.headers()["content-type"]).toContain("image/png");
+  // every page has a share/preview image from its own photos
+  const ogUrl = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(ogUrl).toMatch(/\/og\/[A-Za-z]+\.jpg$/);
+  const og = await request.get(new URL(ogUrl!).pathname);
+  expect(og.headers()["content-type"]).toContain("image/jpeg");
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", ogUrl!);
 });
 
 test("unknown page returns a helpful 404", async ({ page }) => {

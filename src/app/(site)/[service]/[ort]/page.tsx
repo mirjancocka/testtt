@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: P) {
   return pageMetadata({
     title: `${s.name} ${shortTown(t)}`,
     description: `${s.name} in ${t.name}: ${s.pitch} Frisch aus unserer Küche in Wedel geliefert – jetzt unverbindlich anfragen.`,
+    image: s.image,
     path: `/${s.slug}/${t.slug}`,
     // Combination pages stay for visitors but are kept out of the index: their text
     // overlaps too much with the service and town hubs (doorway-page risk).

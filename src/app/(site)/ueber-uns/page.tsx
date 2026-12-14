@@ -10,6 +10,7 @@ export const metadata = pageMetadata({
   title: "Über uns",
   description: "Al Sole Catering aus Wedel: mediterrane Küche, persönliche Beratung und Lieferung für Feiern zwischen Elbe und Hamburg.",
   path: "/ueber-uns",
+  image: PHOTOS.buffet,
 });
 
 const VALUES = [

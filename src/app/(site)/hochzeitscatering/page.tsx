@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Hochzeitscatering aus Wedel: Sektempfang, Buffet oder gesetztes Menü, auf Wunsch mit Servicepersonal – für Ihre Location in Hamburg, an der Elbe und im Kreis Pinneberg.",
   path: "/hochzeitscatering",
+  image: PHOTOS.abendgesellschaft,
 });
 
 const content: OccasionContent = {

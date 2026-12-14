@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
   description:
     "Seminar, Schulung oder Workshop im Al Sole in Wedel: Raum am Wasser, Kaffee zum Ankommen und auf Wunsch ein mediterranes Mittagessen. Jetzt unverbindlich anfragen.",
   path: "/seminare-wedel",
+  image: PHOTOS.festsaal,
 });
 
 const ANFRAGE = "/anfrage?anlass=tagung&ort=al-sole";

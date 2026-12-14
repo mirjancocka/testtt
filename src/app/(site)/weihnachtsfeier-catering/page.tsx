@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Catering für die Weihnachtsfeier: Buffet, Menü oder Fingerfood aus Wedel – geliefert ins Büro, in Ihre Location oder als Feier bei uns im Al Sole.",
   path: "/weihnachtsfeier-catering",
+  image: PHOTOS.festtafel,
 });
 
 const content: OccasionContent = {

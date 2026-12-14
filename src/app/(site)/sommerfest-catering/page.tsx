@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Catering für Sommerfest und Gartenparty: Grill, mediterranes Buffet und Fingerfood – geliefert in Wedel, ganz Hamburg und den Kreis Pinneberg.",
   path: "/sommerfest-catering",
+  image: PHOTOS.garnelen,
 });
 
 const content: OccasionContent = {

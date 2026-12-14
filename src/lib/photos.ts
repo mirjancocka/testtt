@@ -40,6 +40,12 @@ export const PHOTOS = catalog({
   buffet: { src: buffet, alt: "Mediterranes Buffet mit gegrillten Garnelen und Calamari, dekoriert mit Obst, Knoblauch und Pasta" },
 });
 
+/** Branded 1200×630 share/preview image for a photo (pre-rendered into public/og, see marketing/og-source). */
+export function ogImage(photo: Photo): { url: string; alt: string } {
+  const key = (Object.keys(PHOTOS) as (keyof typeof PHOTOS)[]).find((k) => PHOTOS[k] === photo) ?? "buffet";
+  return { url: `/og/${key}.jpg`, alt: PHOTOS[key].alt };
+}
+
 export const FOOD_GALLERY: Photo[] = [
   PHOTOS.buffet,
   PHOTOS.lachstatar,

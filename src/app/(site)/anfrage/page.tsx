@@ -3,12 +3,14 @@ import { FORMATS, OCCASIONS, VENUES } from "@/lib/enquiry-schema";
 import { getPublishedPackages } from "@/lib/packages";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+import { PHOTOS } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "Catering anfragen – in 2 Minuten zum Angebot",
   description:
     "Anlass wählen, Essen, Termin, Ort und Service anklicken – in rund zwei Minuten erhalten Sie ein kostenloses, unverbindliches Catering-Angebot von Al Sole aus Wedel.",
   path: "/anfrage",
+  image: PHOTOS.miniBurgerBunt,
 });
 
 type SP = Promise<Record<string, string | string[] | undefined>>;

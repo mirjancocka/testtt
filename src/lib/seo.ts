@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import type { Settings } from "./settings-schema";
 import { siteUrl } from "./format";
+import { PHOTOS, ogImage, type Photo } from "./photos";
 
-export function pageMetadata(opts: { title: string; description: string; path: string; noindex?: boolean; absoluteTitle?: boolean }): Metadata {
+export function pageMetadata(opts: { title: string; description: string; path: string; noindex?: boolean; absoluteTitle?: boolean; image?: Photo }): Metadata {
   const url = `${siteUrl()}${opts.path}`;
+  const img = ogImage(opts.image ?? PHOTOS.buffet);
+  const image = { url: `${siteUrl()}${img.url}`, width: 1200, height: 630, alt: img.alt, type: "image/jpeg" };
   return {
     title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
@@ -15,8 +18,9 @@ export function pageMetadata(opts: { title: string; description: string; path: s
       siteName: "Al Sole Catering",
       locale: "de_DE",
       type: "website",
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
+    twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: [image.url] },
     // noindex pages still pass links on (follow), so the indexed hubs keep their internal links.
     robots: opts.noindex ? { index: false, follow: true } : undefined,
   };
@@ -31,7 +35,7 @@ export function localBusinessJsonLd(s: Settings) {
     "@id": `${base}/#business`,
     name: s.businessName,
     url: base,
-    image: `${base}/opengraph-image`,
+    image: [`${base}/og/festsaal.jpg`, `${base}/og/buffet.jpg`, `${base}/og/fingerfoodBuffet.jpg`],
     description: "Catering mit Lieferung aus Wedel für Hochzeiten, Firmenfeiern und private Feiern in Wedel, ganz Hamburg und dem Kreis Pinneberg.",
     areaServed: s.serviceAreas.map((a) => ({ "@type": "Place", name: a.name })),
     knowsAbout: ["Catering", "Hochzeitscatering", "Firmencatering", "Fingerfood", "Buffet"],

@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Zurückhaltendes Catering für Trauerfeier und Trauerkaffee: Kaffee, Kuchen, belegte Happen oder ein warmes Essen – kurzfristig und einfühlsam geplant.",
   path: "/trauerfeier-catering",
+  image: PHOTOS.festsaal,
 });
 
 const content: OccasionContent = {

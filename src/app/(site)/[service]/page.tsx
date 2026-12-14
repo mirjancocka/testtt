@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: P) {
   return pageMetadata({
     title: `${s.name} Wedel & Hamburg`,
     description: `${s.name} von Al Sole aus Wedel: ${s.pitch} Geliefert nach Blankenese, Rissen, Schenefeld, Pinneberg und Umgebung.`,
+    image: s.image,
     path: `/${s.slug}`,
   });
 }

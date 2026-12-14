@@ -5,12 +5,14 @@ import { PackageCard } from "@/components/package-card";
 import { CtaBand, PageHero } from "@/components/sections";
 import { getPublishedPackages } from "@/lib/packages";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { PHOTOS } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "Menüs & Formate: Fingerfood, Buffet, Menü",
   description:
     "Mediterranes Catering aus Wedel: Fingerfood, Buffet, gesetzte Menüs und Lunch fürs Büro. Alle Menüs lassen sich an Ihre Wünsche und Ernährungsbedürfnisse anpassen.",
   path: "/menues",
+  image: PHOTOS.vitello,
 });
 
 export default async function MenuesPage() {

@@ -6,11 +6,13 @@ import { PageHero } from "@/components/sections";
 import { telHref, waHref } from "@/lib/format";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+import { PHOTOS } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "Kontakt",
   description: "Kontakt zu Al Sole Catering in Wedel: Schreiben Sie uns eine Nachricht oder fragen Sie direkt ein unverbindliches Catering-Angebot an.",
   path: "/kontakt",
+  image: PHOTOS.festsaal,
 });
 
 export default async function KontaktPage() {

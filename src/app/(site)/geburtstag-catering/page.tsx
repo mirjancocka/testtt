@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   description:
     "Geburtstags-Catering aus Wedel: Fingerfood, Buffet oder Menü für runde Geburtstage und Jubiläen – zu Hause, in Ihrer Location oder bei uns im Al Sole.",
   path: "/geburtstag-catering",
+  image: PHOTOS.geburtstag,
 });
 
 const content: OccasionContent = {

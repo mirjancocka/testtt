@@ -6,12 +6,14 @@ import { CtaBand, PageHero } from "@/components/sections";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { TOWNS, shortTown } from "@/lib/services";
+import { PHOTOS } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "Liefergebiet: Wedel, Hamburg & Kreis Pinneberg",
   description:
     "Wir liefern Catering von Wedel aus in ganz Hamburg, nach Holm, Schenefeld, Pinneberg, Uetersen und Umgebung. Prüfen Sie Ihre Postleitzahl.",
   path: "/liefergebiet",
+  image: PHOTOS.buffet,
 });
 
 export default async function LiefergebietPage() {
