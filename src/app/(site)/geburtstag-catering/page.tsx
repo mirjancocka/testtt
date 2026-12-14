@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 const content: OccasionContent = {
   path: "/geburtstag-catering",
   crumb: "Geburtstags-Catering",
+  priceCategories: ["fingerfood", "buffet", "menue"],
   occasion: "geburtstag",
   eyebrow: "Catering · Geburtstag & Jubiläum",
   title: "Geburtstag feiern – wir kümmern uns ums Essen",

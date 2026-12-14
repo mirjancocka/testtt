@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 const content: OccasionContent = {
   path: "/hochzeitscatering",
   crumb: "Hochzeitscatering",
+  priceCategories: ["menue", "buffet", "fingerfood"],
   occasion: "hochzeit",
   eyebrow: "Hochzeitscatering · Wedel, Elbe & Hamburg",
   title: "Ein Hochzeitsessen, über das noch lange gesprochen wird",

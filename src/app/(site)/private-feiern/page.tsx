@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 const content: OccasionContent = {
   path: "/private-feiern",
   crumb: "private Feiern",
+  priceCategories: ["fingerfood", "buffet", "menue"],
   occasion: "geburtstag",
   eyebrow: "Partyservice · Geburtstag · Familienfeier",
   title: "Sie feiern. Wir kümmern uns ums Essen.",

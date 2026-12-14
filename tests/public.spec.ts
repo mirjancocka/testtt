@@ -75,7 +75,7 @@ test("robots, sitemap and structured data", async ({ page, request }) => {
   expect(sitemap).not.toContain("/admin");
   await page.goto("/");
   const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent ?? "{}")));
-  const business = ld.find((d) => d["@type"] === "LocalBusiness");
+  const business = ld.find((d) => [d["@type"]].flat().includes("LocalBusiness"));
   expect(business?.name).toBe("Al Sole Catering");
   // no invented facts: without owner input there is no address or phone
   expect(business?.address).toBeUndefined();
@@ -223,4 +223,26 @@ test("configurator takes the guest count from the link", async ({ page }) => {
   await page.locator("label").filter({ hasText: /^Business-Lunch/ }).click();
   await page.getByRole("button", { name: "Weiter" }).click();
   await expect(page.getByLabel(/Anzahl Gäste/)).toHaveValue("15");
+});
+
+test("AI search: llms.txt, IndexNow key and 'Auf einen Blick' facts", async ({ page, request }) => {
+  const llms = await request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  expect(llms.headers()["content-type"]).toContain("text/plain");
+  const text = await llms.text();
+  expect(text).toMatch(/^# .*Catering/);
+  expect(text).toContain("/catering-kosten");
+  expect(text).toContain("## Orte");
+
+  const key = await request.get("/2caab98c9610bbf550910fcce827b5b5.txt");
+  expect(key.status()).toBe(200);
+  expect((await key.text()).trim()).toBe("2caab98c9610bbf550910fcce827b5b5");
+
+  for (const path of ["/fingerfood-catering", "/hochzeitscatering"]) {
+    await page.goto(path);
+    const box = page.getByRole("region", { name: "Auf einen Blick" });
+    await expect(box).toBeVisible();
+    await expect(box.getByText("Liefergebiet")).toBeVisible();
+    await expect(box).toContainText("Wedel");
+  }
 });

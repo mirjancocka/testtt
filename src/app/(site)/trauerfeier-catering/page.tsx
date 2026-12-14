@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 const content: OccasionContent = {
   path: "/trauerfeier-catering",
   crumb: "Trauerfeier-Catering",
+  priceCategories: ["fingerfood", "buffet"],
   occasion: "trauerfeier",
   eyebrow: "Catering · Trauerfeier",
   title: "Ein ruhiger Rahmen für das Beisammensein",

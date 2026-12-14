@@ -4,19 +4,20 @@ import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { MobileCta } from "@/components/mobile-cta";
 import { localBusinessJsonLd } from "@/lib/seo";
+import { getPublishedPackages } from "@/lib/packages";
 import { getSettings } from "@/lib/settings";
 
 const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GTM_ID ?? "") ? process.env.NEXT_PUBLIC_GTM_ID! : null;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, packages] = await Promise.all([getSettings(), getPublishedPackages()]);
   return (
     <>
       <Header businessName={settings.businessName} phone={settings.phone} />
       <main id="inhalt">{children}</main>
       <Footer settings={settings} />
       <MobileCta phone={settings.phone} />
-      <JsonLd data={localBusinessJsonLd(settings)} />
+      <JsonLd data={localBusinessJsonLd(settings, packages)} />
       {GTM_ID && <ConsentBanner gtmId={GTM_ID} />}
     </>
   );

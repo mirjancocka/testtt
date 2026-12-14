@@ -6,6 +6,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import { IconArrow } from "./icons";
 import { JsonLd } from "./json-ld";
 import { OccasionTownLinks } from "./service-pages";
+import { QuickFacts } from "./quick-facts";
 import { Checklist, CtaBand, FaqList, PageHero, PhotoGallery } from "./sections";
 
 export type OccasionContent = {
@@ -25,6 +26,8 @@ export type OccasionContent = {
   cta: { title: string; text: string };
   /** replaces the "Menüs ansehen" button in the hero */
   secondary?: { href: string; label: string };
+  /** menu categories whose prices the "Auf einen Blick" box shows (default: all) */
+  priceCategories?: string[];
 };
 
 export function OccasionPage({ c }: { c: OccasionContent }) {
@@ -34,6 +37,7 @@ export function OccasionPage({ c }: { c: OccasionContent }) {
         <Link href={`/anfrage?anlass=${c.occasion}`} className="btn btn-primary">Angebot anfragen <IconArrow /></Link>
         <Link href={c.secondary?.href ?? "/menues"} className="btn btn-secondary">{c.secondary?.label ?? "Menüs ansehen"}</Link>
       </PageHero>
+      <QuickFacts topic={/^[a-zäöü]/.test(c.crumb) ? `Catering für ${c.crumb}` : c.crumb} categories={c.priceCategories} />
 
       <section className="container-page mt-20 grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>

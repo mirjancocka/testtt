@@ -2,6 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import "./zod";
 import * as z from "zod";
@@ -15,6 +16,7 @@ import {
 } from "./auth";
 import { db } from "./db";
 import { STATUS_LABELS } from "./enquiry-schema";
+import { submitToIndexNow } from "./indexnow";
 import { PACKAGES_TAG, packageSchema } from "./packages";
 import { createPaymentRequest, paymentsEnabled } from "./payments";
 import { clientIp, rateLimit } from "./rate-limit";
@@ -155,6 +157,8 @@ function parsePackage(fd: FormData) {
 function revalidatePackages() {
   revalidateTag(PACKAGES_TAG);
   revalidatePath("/", "layout");
+  // prices and menus changed: let Bing & co. re-read the pages that show them
+  after(() => submitToIndexNow(["/menues", "/catering-kosten"]));
 }
 
 export async function savePackageAction(_: FormState, fd: FormData): Promise<FormState> {
@@ -244,6 +248,7 @@ export async function saveSettingsAction(_: FormState, fd: FormData): Promise<Fo
   await saveSettings(parsed.data);
   revalidateTag(SETTINGS_TAG);
   revalidatePath("/", "layout");
+  after(() => submitToIndexNow(["/", "/kontakt", "/impressum", "/liefergebiet"]));
   return { ok: true, message: "Einstellungen gespeichert. Die Website ist aktualisiert." };
 }
 

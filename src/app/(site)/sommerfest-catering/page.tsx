@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 const content: OccasionContent = {
   path: "/sommerfest-catering",
   crumb: "Sommerfest-Catering",
+  priceCategories: ["fingerfood", "buffet", "grill"],
   occasion: "firmenfeier",
   eyebrow: "Catering · Sommerfest",
   title: "Sommerfest mit Grill, Buffet und Sonne im Glas",

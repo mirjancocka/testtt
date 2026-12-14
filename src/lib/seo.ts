@@ -3,6 +3,8 @@ import type { Settings } from "./settings-schema";
 import { siteUrl } from "./format";
 import { PHOTOS, ogImage, type Photo } from "./photos";
 
+type PricedMenu = { slug: string; name: string; summary: string; price_per_person_cents: number | null; min_guests: number | null };
+
 export function pageMetadata(opts: { title: string; description: string; path: string; noindex?: boolean; absoluteTitle?: boolean; image?: Photo }): Metadata {
   const url = `${siteUrl()}${opts.path}`;
   const img = ogImage(opts.image ?? PHOTOS.buffet);
@@ -27,11 +29,11 @@ export function pageMetadata(opts: { title: string; description: string; path: s
 }
 
 /** LocalBusiness data built only from facts the owner has entered. */
-export function localBusinessJsonLd(s: Settings) {
+export function localBusinessJsonLd(s: Settings, menus: PricedMenu[] = []) {
   const base = siteUrl();
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "FoodEstablishment"],
     "@id": `${base}/#business`,
     name: s.businessName,
     url: base,
@@ -39,7 +41,36 @@ export function localBusinessJsonLd(s: Settings) {
     description: "Catering mit Lieferung aus Wedel für Hochzeiten, Firmenfeiern und private Feiern in Wedel, ganz Hamburg und dem Kreis Pinneberg.",
     areaServed: s.serviceAreas.map((a) => ({ "@type": "Place", name: a.name })),
     knowsAbout: ["Catering", "Hochzeitscatering", "Firmencatering", "Fingerfood", "Buffet"],
+    servesCuisine: "Mediterran",
   };
+  const priced = menus.filter((m) => m.price_per_person_cents !== null);
+  if (priced.length) {
+    const eur = (c: number) => (c / 100).toFixed(2);
+    const prices = priced.map((m) => m.price_per_person_cents!);
+    const lo = Math.min(...prices), hi = Math.max(...prices);
+    data.priceRange = lo === hi ? `ab ${eur(lo)} € pro Person` : `${eur(lo)}–${eur(hi)} € pro Person`;
+    data.currenciesAccepted = "EUR";
+    data.hasOfferCatalog = {
+      "@type": "OfferCatalog",
+      name: "Catering-Menüs",
+      url: `${base}/catering-kosten`,
+      itemListElement: priced.map((m) => ({
+        "@type": "Offer",
+        url: `${base}/menues`,
+        itemOffered: { "@type": "Service", name: m.name, description: m.summary || undefined },
+        priceCurrency: "EUR",
+        price: eur(m.price_per_person_cents!),
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: eur(m.price_per_person_cents!),
+          priceCurrency: "EUR",
+          valueAddedTaxIncluded: true,
+          unitText: "pro Person",
+          ...(m.min_guests ? { eligibleQuantity: { "@type": "QuantitativeValue", minValue: m.min_guests, unitText: "Personen" } } : {}),
+        },
+      })),
+    };
+  }
   if (s.phone) data.telephone = s.phone;
   if (s.email) data.email = s.email;
   if (s.street && s.postalCode && s.city) {

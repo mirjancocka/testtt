@@ -6,6 +6,7 @@ import { siteUrl } from "@/lib/format";
 import type { Faq } from "@/lib/content";
 import { IconArrow, IconTruck } from "./icons";
 import { JsonLd } from "./json-ld";
+import { QuickFacts } from "./quick-facts";
 import { Checklist, CtaBand, FaqList, PageHero, faqJsonLd } from "./sections";
 import { Comparison, FactStrip, Promises, Reviews, Scope, ServiceHero, Steps } from "./service-sections";
 
@@ -75,6 +76,7 @@ export function ServiceHub({ s }: { s: Service }) {
         primary={{ href: anfrageHref(s), label: "Angebot konfigurieren" }}
         secondary={{ href: "/menues", label: "Menüs ansehen" }}
       />
+      <QuickFacts topic={s.name} categories={s.format ? [s.format] : undefined} />
       <FactStrip areaCount={TOWNS.length} />
 
       <section className="container-page mt-20 grid gap-12 lg:grid-cols-2 lg:gap-20">

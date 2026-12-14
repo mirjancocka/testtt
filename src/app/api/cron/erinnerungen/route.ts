@@ -1,4 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
+import sitemap from "@/app/sitemap";
+import { submitSitemapIfChanged } from "@/lib/indexnow";
 import { runBookingReminders } from "@/lib/reminders";
 
 export const dynamic = "force-dynamic";
@@ -12,5 +14,7 @@ export async function GET(req: Request) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   const result = await runBookingReminders();
-  return Response.json(result);
+  // The daily job also tells IndexNow (Bing & co.) about the pages once, and again when pages are added.
+  const indexnow = await submitSitemapIfChanged(sitemap().map((e) => e.url)).catch(() => ({ submitted: false, count: 0 }));
+  return Response.json({ ...result, indexnow });
 }

@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 const content: OccasionContent = {
   path: "/weihnachtsfeier-catering",
   crumb: "Weihnachtsfeier-Catering",
+  priceCategories: ["fingerfood", "buffet", "menue"],
   occasion: "firmenfeier",
   eyebrow: "Catering · Weihnachtsfeier",
   title: "Weihnachtsfeier mit mediterranem Genuss",
