@@ -54,3 +54,7 @@ Use **real** photos and **real** customer reviews only.
 
 - In Google Search Console, open Links › External links and check monthly.
 - Note in the CSV when each profile was created, with its login and status.
+
+## Local backlinks per town
+
+`locations.csv`: municipal pages, business associations and local media for each delivery town (Wedel, Rellingen, Pinneberg, Uetersen, Halstenbek, Schenefeld, Holm, Elbvororte, Altona). Contacts are copied from the linked source documents; check them before sending.
