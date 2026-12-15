@@ -15,9 +15,6 @@ Adresse: **https://alsolecatering.de/admin**. Die Seite ist nicht in Google sich
 - „Außerhalb Liefergebiet“ und „kurzfristig“ werden automatisch markiert.
 - **CSV exportieren** öffnet die Liste in Excel (Semikolon-getrennt, UTF-8).
 
-## Anzahlung per Link (wenn Stripe eingerichtet ist)
-In der Anfrage unter **Zahlungen**: Bezeichnung und Betrag eingeben → „Zahlungslink erstellen“ → „Link kopieren“ → in die Angebots-Mail einfügen. Der Status springt automatisch auf „Bezahlt“. Offene Links können storniert werden.
-
 ## Datenschutz
 - **Löschwunsch** einer Kundin oder eines Kunden: Anfrage öffnen → „Endgültig löschen“ (nur Inhaber/in).
 - **Einstellungen → Datenbereinigung:** löscht Anfragen ohne Auftrag, die über 24 Monate alt sind. Ein- bis zweimal im Jahr ausführen, oder es läuft automatisch per Cron.

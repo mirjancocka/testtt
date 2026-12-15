@@ -150,24 +150,3 @@ test("logout ends the session", async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/login$/);
 });
 
-test("payment pages: unknown token 404, open payment shows amount", async ({ page }) => {
-  expect((await page.goto("/zahlung/doesnotexistdoesnotexist"))?.status()).toBe(404);
-  const { id } = await seedEnquiry();
-  const sql = testDb();
-  const token = "e2eTokenAbcdefghijklmnop";
-  await sql`insert into payments (enquiry_id, token, description, amount_cents) values (${id}, ${token}, 'Anzahlung Test', 50000)`;
-  await page.goto(`/zahlung/${token}`);
-  await expect(page.getByRole("heading", { name: "Anzahlung Test" })).toBeVisible();
-  await expect(page.getByText("500,00 €")).toBeVisible();
-  await expect(page.getByTestId("payment-status")).toHaveText("Offen");
-  await sql`update payments set status = 'paid', paid_at = now() where token = ${token}`;
-  await page.reload();
-  await expect(page.getByTestId("payment-status")).toHaveText("Bezahlt");
-  await sql`delete from enquiries where id = ${id}`;
-  await sql.end();
-});
-
-test("stripe webhook rejects unsigned calls", async ({ request }) => {
-  const res = await request.post("/api/stripe/webhook", { data: { type: "checkout.session.completed" } });
-  expect([400, 503]).toContain(res.status());
-});

@@ -11,7 +11,6 @@ import { calendarFeedUrl, getCalendarToken } from "@/lib/calendar-feed";
 import { CALENDAR_ALERT_OPTIONS, REMINDER_DAY_OPTIONS, getReminderSettings } from "@/lib/reminders";
 import { mailTransport } from "@/lib/email";
 import { getMailSettings } from "@/lib/mail-settings";
-import { paymentsEnabled } from "@/lib/payments";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = { title: "Einstellungen" };
@@ -292,7 +291,6 @@ export default async function SettingsPage() {
       <Section title="Systemstatus">
         <ul className="space-y-1 text-sm">
           <li>E-Mail-Versand: <strong>{transport === "smtp" ? `eingerichtet (SMTP${mailCfg.enabled ? `: ${mailCfg.host}` : ", Umgebungsvariablen"})` : transport === "resend" ? "eingerichtet (Resend)" : "nicht eingerichtet"}</strong></li>
-          <li>Online-Zahlung (Stripe): <strong>{paymentsEnabled() ? "eingerichtet" : "nicht eingerichtet"}</strong></li>
           <li>Website-Adresse: <strong>{process.env.NEXT_PUBLIC_SITE_URL ?? "https://alsolecatering.de"}</strong></li>
         </ul>
       </Section>

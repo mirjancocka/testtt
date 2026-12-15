@@ -162,7 +162,6 @@ export function textToBlocks(text: string, opts: { buttonLabel?: (url: string) =
 }
 
 function defaultButtonLabel(url: string): string {
-  if (url.includes("/zahlung/")) return "Jetzt online bezahlen";
   if (url.includes("/dokument/")) return "Online ansehen";
   if (url.includes("/admin/")) return "Im Admin öffnen";
   return "Öffnen";

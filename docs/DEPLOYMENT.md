@@ -22,7 +22,7 @@ Backups: Supabase Free keeps no point-in-time backups. Either upgrade to Pro (da
 1. Import the project (Git) or run `npx vercel` in the folder.
 2. Set environment variables (Production), see `.env.example`:
    - `DATABASE_URL`, `SESSION_SECRET` (`openssl rand -base64 48`), `NEXT_PUBLIC_SITE_URL=https://alsolecatering.de`
-   - optional: `RESEND_API_KEY`, `MAIL_FROM`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+   - optional: `RESEND_API_KEY`, `MAIL_FROM`
 3. Deploy. `vercel.json` pins the functions to `fra1`.
 4. Optional daily retention job: a Vercel Cron or any cron running `npm run db:purge` with `DATABASE_URL` set. The owner can also click "Alte Anfragen löschen" in Einstellungen.
 
@@ -38,14 +38,7 @@ At your domain registrar (the domain must be registered first):
 3. In Admin → Einstellungen, set "Anfragen senden an".
 Without Resend, enquiries are still stored and visible in the admin.
 
-## 5. Online deposits (Stripe), optional
-1. Create a Stripe account (business verification and bank account required). Enable payment methods in the dashboard (cards, SEPA Direct Debit, Apple/Google Pay, Klarna…).
-2. Developers → API keys → **Secret key** → `STRIPE_SECRET_KEY` (use test keys first).
-3. Developers → Webhooks → add endpoint `https://alsolecatering.de/api/stripe/webhook` with events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`. Copy the signing secret → `STRIPE_WEBHOOK_SECRET`.
-4. Redeploy. In an enquiry, "Zahlungslink erstellen" now appears. Test with card `4242 4242 4242 4242`.
-Payment status changes only through signed webhooks, never through the return URL.
-
-## 6. Self-hosting with Docker (alternative)
+## 5. Self-hosting with Docker (alternative)
 ```bash
 cp .env.example .env   # fill in SESSION_SECRET, NEXT_PUBLIC_SITE_URL, POSTGRES_PASSWORD (+ optional keys)
 docker compose run --rm migrate

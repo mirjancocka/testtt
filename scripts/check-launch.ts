@@ -10,7 +10,6 @@ async function main() {
   checks.push({ ok: (process.env.SESSION_SECRET ?? "").length >= 32 && !/dev-only/.test(process.env.SESSION_SECRET ?? ""), label: "SESSION_SECRET (mind. 32 Zeichen, nicht der Dev-Wert)", blocker: true });
   checks.push({ ok: (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://"), label: "NEXT_PUBLIC_SITE_URL ist eine https-Adresse", blocker: true });
   checks.push({ ok: env("RESEND_API_KEY") && env("MAIL_FROM"), label: "E-Mail-Versand (RESEND_API_KEY, MAIL_FROM)", blocker: false });
-  checks.push({ ok: env("STRIPE_SECRET_KEY") === env("STRIPE_WEBHOOK_SECRET"), label: "Stripe: entweder beide Schlüssel oder keiner", blocker: true });
 
   if (process.env.DATABASE_URL) {
     const sql = postgres(process.env.DATABASE_URL, { max: 1, prepare: false });

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 export function MobileCta({ phone }: { phone: string | null }) {
   const pathname = usePathname();
-  if (pathname.startsWith("/anfrage") || pathname.startsWith("/zahlung")) return null;
+  if (pathname.startsWith("/anfrage")) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-cream/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
       <div className="flex gap-2">

@@ -18,7 +18,6 @@ import { db } from "./db";
 import { STATUS_LABELS } from "./enquiry-schema";
 import { submitToIndexNow } from "./indexnow";
 import { PACKAGES_TAG, packageSchema } from "./packages";
-import { createPaymentRequest, paymentsEnabled } from "./payments";
 import { clientIp, rateLimit } from "./rate-limit";
 import { SETTINGS_TAG, saveSettings } from "./settings";
 import { settingsSchema } from "./settings-schema";
@@ -104,35 +103,6 @@ export async function deleteEnquiryAction(fd: FormData) {
   await db()`delete from enquiries where id = ${id}`;
   revalidatePath("/admin/anfragen");
   redirect("/admin/anfragen?geloescht=1");
-}
-
-export async function createPaymentAction(_: FormState, fd: FormData): Promise<FormState> {
-  const user = await requireUser();
-  if (!paymentsEnabled()) return { message: "Online-Zahlung ist nicht eingerichtet (STRIPE_SECRET_KEY fehlt)." };
-  const parsed = z
-    .object({
-      id: uuid,
-      description: z.string().trim().min(3, "Beschreibung fehlt").max(120),
-      amount: z
-        .string()
-        .trim()
-        .transform(euroToCents)
-        .refine((v) => Number.isFinite(v) && v >= 50 && v <= 50_000_00, "Betrag zwischen 0,50 € und 50.000 €"),
-    })
-    .safeParse({ id: str(fd, "id"), description: str(fd, "description"), amount: str(fd, "amount") });
-  if (!parsed.success) return { errors: zodErrors(parsed.error), message: "Bitte Eingaben prüfen." };
-  const p = await createPaymentRequest(parsed.data.id, parsed.data.description, parsed.data.amount);
-  await db()`insert into enquiry_events (enquiry_id, actor, type, detail) values (${parsed.data.id}, ${user.id}, 'payment', ${`Zahlungslink erstellt: ${p.description}`})`;
-  revalidatePath(`/admin/anfragen/${parsed.data.id}`);
-  return { ok: true, message: "Zahlungslink erstellt." };
-}
-
-export async function cancelPaymentAction(fd: FormData) {
-  await requireUser();
-  const id = uuid.parse(str(fd, "paymentId"));
-  const [row] = await db()<{ enquiry_id: string }[]>`
-    update payments set status = 'cancelled', updated_at = now() where id = ${id} and status in ('open','failed') returning enquiry_id`;
-  if (row) revalidatePath(`/admin/anfragen/${row.enquiry_id}`);
 }
 
 /* ---------- packages ---------- */

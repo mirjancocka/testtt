@@ -1,12 +1,9 @@
 import "server-only";
-import { randomBytes } from "node:crypto";
 import { db } from "./db";
 import { euroDe } from "./document-math";
 import { renderDocumentPdf, pdfFilename } from "./document-pdf";
 import { documentLink, getDocument, logDocEvent, replacedInvoiceStorno, sellerSnapshot, type DocumentRow } from "./documents";
 import { deliverMail } from "./email";
-import { siteUrl } from "./format";
-import { paymentsEnabled } from "./payments";
 import { getSettings } from "./settings";
 
 const fmt = (iso: string | null) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("de-DE") : "");
@@ -40,18 +37,6 @@ export async function defaultMail(doc: DocumentRow) {
   return { subject, text: lines.join("\n").trimEnd() };
 }
 
-async function ensurePaymentLink(doc: DocumentRow): Promise<string | null> {
-  if (!paymentsEnabled() || doc.kind !== "invoice" || !doc.enquiry_id || doc.gross_cents < 50 || doc.status !== "open") return null;
-  const sql = db();
-  const [existing] = await sql<{ token: string }[]>`
-    select token from payments where document_id = ${doc.id} and status in ('open','pending','failed') limit 1`;
-  if (existing) return `${siteUrl()}/zahlung/${existing.token}`;
-  const token = randomBytes(18).toString("base64url");
-  await sql`insert into payments (enquiry_id, document_id, token, description, amount_cents)
-    values (${doc.enquiry_id}, ${doc.id}, ${token}, ${`Rechnung ${doc.number}`}, ${doc.gross_cents})`;
-  return `${siteUrl()}/zahlung/${token}`;
-}
-
 /** Renders the PDF and e-mails it. The document must be finalized. */
 export async function sendDocument(id: string, to: string, subject: string, text: string, actor: string) {
   const doc = await getDocument(id);
@@ -64,16 +49,13 @@ export async function sendDocument(id: string, to: string, subject: string, text
   const stornoAttachment = replaced
     ? [{ filename: pdfFilename(replaced), content: Buffer.from(await renderDocumentPdf(replaced, seller)), contentType: "application/pdf" }]
     : [];
-  let body = text.includes("{link}") ? text.replaceAll("{link}", documentLink(row)) : `${text}\n\n${documentLink(row)}`;
-  const payLink = await ensurePaymentLink(row);
-  if (payLink) body += `\n\nBequem online bezahlen:\n${payLink}`;
+  const body = text.includes("{link}") ? text.replaceAll("{link}", documentLink(row)) : `${text}\n\n${documentLink(row)}`;
   const s = await getSettings();
   const res = await deliverMail({
     to,
     subject,
     text: body,
-    buttonLabel: (url) =>
-      url.includes("/zahlung/") ? "Jetzt online bezahlen" : row.kind === "offer" ? "Angebot ansehen & annehmen" : "Rechnung online ansehen",
+    buttonLabel: () => (row.kind === "offer" ? "Angebot ansehen & annehmen" : "Rechnung online ansehen"),
     replyTo: s.email ?? undefined,
     attachments: [{ filename: pdfFilename(row), content: Buffer.from(pdf), contentType: "application/pdf" }, ...stornoAttachment],
   });

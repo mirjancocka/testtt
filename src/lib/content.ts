@@ -33,7 +33,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Wie läuft die Bezahlung ab?",
-    a: "Die Zahlungsbedingungen – zum Beispiel eine Anzahlung zur Terminreservierung – stehen in Ihrem Angebot. Anzahlungen begleichen Sie per Überweisung oder – wo angeboten – online über einen sicheren Zahlungslink.",
+    a: "Die Zahlungsbedingungen – zum Beispiel eine Anzahlung zur Terminreservierung – stehen in Ihrem Angebot. Anzahlungen und Rechnungen begleichen Sie bequem per Überweisung.",
   },
   {
     q: "Gibt es eine Mindestbestellmenge?",

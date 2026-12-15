@@ -5,7 +5,7 @@ Based on `docs/research.md` (competitors, prices and keyword volumes collected 2
 ## Business type and model
 - **Local catering business, enquiry-led (B2C + B2B).** Not a webshop and not SaaS. Weddings and events are high-value and vary a lot (location, service, guest count), so the funnel is **enquiry → personal quote → confirmation → deposit**, not checkout.
 - **Revenue:** per-event quotes (food + delivery + optional set-up, staff and equipment). Recurring office lunch is a growth path for weekday kitchen capacity.
-- **Payments:** quote first, then a **deposit via Stripe payment link** that the admin creates per enquiry (cards, SEPA, Apple/Google Pay and more through Stripe Checkout), or bank transfer. No card data touches our servers.
+- **Payments:** quote first, then a deposit and the invoice by bank transfer. No online payment provider.
 
 ## Positioning
 "Mediterranean catering from Wedel, delivered, set up and served" — a real kitchen with a face, compared with:

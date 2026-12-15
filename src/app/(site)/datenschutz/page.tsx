@@ -7,7 +7,6 @@ export const metadata = pageMetadata({ title: "Datenschutzerklärung", descripti
 export default async function DatenschutzPage() {
   const s = await getSettings();
   const emailOn = Boolean(process.env.RESEND_API_KEY);
-  const paymentsOn = Boolean(process.env.STRIPE_SECRET_KEY);
   const gtmOn = Boolean(process.env.NEXT_PUBLIC_GTM_ID);
   return (
     <div className="container-page max-w-3xl py-16">
@@ -74,15 +73,6 @@ export default async function DatenschutzPage() {
             <h2>5. E-Mail-Versand</h2>
             <p>
               Für den Versand von Eingangsbestätigungen und Benachrichtigungen nutzen wir {PROVIDERS.email.name}. Dabei werden Ihre E-Mail-Adresse und der Inhalt der Nachricht verarbeitet. {PROVIDERS.email.note}
-            </p>
-          </>
-        )}
-
-        {paymentsOn && (
-          <>
-            <h2>{emailOn ? "6" : "5"}. Online-Zahlung</h2>
-            <p>
-              Wenn Sie eine Anzahlung oder Rechnung über unseren Zahlungslink online bezahlen, werden Sie zu {PROVIDERS.payments.name} weitergeleitet. Stripe verarbeitet Ihre Zahlungsdaten in eigener Verantwortung; wir erhalten keine vollständigen Karten- oder Kontodaten, sondern nur die Information über den Zahlungsstatus. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
             </p>
           </>
         )}
