@@ -11,9 +11,9 @@ import { PHOTOS } from "@/lib/photos";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Catering Kosten pro Person – Preise für Fingerfood, Buffet & Menü",
+  title: "Catering Kosten pro Person: Preise & Rechner",
   description:
-    "Was kostet Catering pro Person? Unsere Preise für Fingerfood, Buffet, Hochzeitsmenü und Lunch im Büro – mit Rechenbeispielen, Mindestgästezahl und Preisrechner. Catering aus Wedel für Hamburg und Umgebung.",
+    "Was kostet Catering pro Person? Preise für Fingerfood, Buffet, Hochzeitsmenü und Büro-Lunch – mit Rechenbeispielen und Preisrechner. Catering aus Wedel für Hamburg.",
   path: "/catering-kosten",
   image: PHOTOS.buffet,
 });

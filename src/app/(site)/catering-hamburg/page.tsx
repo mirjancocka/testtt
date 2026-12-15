@@ -13,7 +13,7 @@ import { OCCASION_SERVICES, SERVICES, TOWNS, shortTown } from "@/lib/services";
 export const metadata = pageMetadata({
   title: "Catering Hamburg – Lieferung in alle Stadtteile",
   description:
-    "Catering in Hamburg: Fingerfood, Buffet und Menüs aus unserer Restaurantküche in Wedel – geliefert in alle Hamburger Stadtteile, von Blankenese bis Bergedorf. Jetzt unverbindlich anfragen.",
+    "Catering in Hamburg: Fingerfood, Buffet und Menüs aus Wedel – geliefert in alle Hamburger Stadtteile, von Blankenese bis Bergedorf.",
   path: "/catering-hamburg",
   image: PHOTOS.fingerfoodBuffet,
 });
@@ -109,7 +109,7 @@ export default function CateringHamburgPage() {
             {SERVICES.map((s) => (
               <li key={s.slug}>
                 <Link href={`/${s.slug}`} className="group block h-full overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-sand hover:ring-terracotta">
-                  <Image src={s.image.src} alt="" placeholder="blur" sizes="(min-width: 1024px) 33vw, 100vw" className="aspect-[3/2] w-full object-cover" style={{ objectPosition: s.image.position }} />
+                  <Image src={s.image.src} alt={s.image.alt} placeholder="blur" sizes="(min-width: 1024px) 33vw, 100vw" className="aspect-[3/2] w-full object-cover" style={{ objectPosition: s.image.position }} />
                   <span className="block p-6">
                     <span className="block text-2xl font-display group-hover:text-terracotta">{s.name}</span>
                     <span className="mt-2 block leading-relaxed text-ink-soft">{s.pitch}</span>

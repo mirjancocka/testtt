@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
   title: "Catering Wedel & Hamburg | Al Sole Catering",
   absoluteTitle: true,
   description:
-    "Mediterranes Catering aus Wedel: Fingerfood, Buffet und Menüs für Hochzeiten, Firmen und Feiern – geliefert in ganz Hamburg und in den Kreis Pinneberg. Jetzt unverbindlich anfragen.",
+    "Mediterranes Catering aus Wedel: Fingerfood, Buffet und Menüs für Hochzeiten, Firmen und Feiern – geliefert in Hamburg und den Kreis Pinneberg.",
   path: "/",
   image: PHOTOS.buffet,
 });
@@ -119,7 +119,7 @@ export default async function HomePage() {
             <Link key={o.href} href={o.href} className={`group flex flex-col overflow-hidden rounded-[var(--radius-card)] transition-transform hover:-translate-y-1 ${o.tone}`}>
               <Image
                 src={o.image.src}
-                alt=""
+                alt={o.image.alt}
                 placeholder="blur"
                 sizes="(min-width: 768px) 33vw, 100vw"
                 className="aspect-[4/3] w-full object-cover"
@@ -146,7 +146,7 @@ export default async function HomePage() {
           {SERVICES.map((sv) => (
             <li key={sv.slug}>
               <Link href={`/${sv.slug}`} className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-sand bg-white p-3 pr-5 hover:border-terracotta">
-                <Image src={sv.image.src} alt="" placeholder="blur" sizes="96px" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
+                <Image src={sv.image.src} alt={sv.image.alt} placeholder="blur" sizes="96px" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
                 <span>
                   <span className="block text-xl font-display group-hover:text-terracotta">{sv.name}</span>
                   <span className="mt-0.5 block text-sm text-ink-soft">Mehr erfahren →</span>

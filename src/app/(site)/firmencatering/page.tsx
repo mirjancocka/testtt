@@ -3,9 +3,9 @@ import { PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Firmencatering & Office-Lunch in Wedel & Hamburg",
+  title: "Firmencatering & Office-Lunch Wedel & Hamburg",
   description:
-    "Firmencatering aus Wedel: Lunch für Meetings, Fingerfood für Empfänge, Buffet für Sommerfest und Weihnachtsfeier – geliefert in Wedel, ganz Hamburg und den Kreis Pinneberg.",
+    "Firmencatering aus Wedel: Lunch für Meetings, Fingerfood für Empfänge, Buffet für Sommerfest und Weihnachtsfeier – in Wedel, Hamburg und Umgebung.",
   path: "/firmencatering",
   image: PHOTOS.fingerfoodBuffet,
 });
