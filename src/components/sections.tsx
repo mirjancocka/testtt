@@ -19,9 +19,8 @@ export function PageHero({ eyebrow, title, intro, image, children }: { eyebrow: 
             src={image.src}
             alt={image.alt}
             priority
-            placeholder="blur"
             sizes="(min-width: 1024px) 40vw, 100vw"
-            className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_30px_60px_rgba(43,33,25,0.16)] lg:aspect-[4/5]"
+            className="aspect-[4/3] w-full rounded-[2rem] bg-linen object-cover shadow-[0_30px_60px_rgba(43,33,25,0.16)] lg:aspect-[4/5]"
             style={{ objectPosition: image.position }}
           />
         )}
@@ -39,9 +38,8 @@ export function PhotoGallery({ photos, label }: { photos: Photo[]; label: string
           <Image
             src={p.src}
             alt={p.alt}
-            placeholder="blur"
             sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-            className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+            className="h-full w-full bg-linen object-cover transition-transform duration-500 hover:scale-[1.03]"
             style={{ objectPosition: p.position }}
           />
         </li>

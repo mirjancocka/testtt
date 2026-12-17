@@ -37,7 +37,7 @@ function Ideas({ s }: { s: Service }) {
       {s.ideas.map((i) => (
         <div key={i.title} className="overflow-hidden rounded-[var(--radius-card)] bg-cream ring-1 ring-sand">
           {i.image && (
-            <Image src={i.image.src} alt={i.image.alt} placeholder="blur" sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[3/2] w-full object-cover" style={{ objectPosition: i.image.position }} />
+            <Image src={i.image.src} alt={i.image.alt} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[3/2] w-full bg-linen object-cover" style={{ objectPosition: i.image.position }} />
           )}
           <div className="p-7">
             <h3 className="text-2xl">{i.title}</h3>
@@ -150,7 +150,7 @@ function OtherServices({ current, town }: { current: Service; town?: Town }) {
         {others.map((o) => (
           <li key={o.slug}>
             <Link href={servicePath(o, town)} className="group block overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-sand hover:ring-terracotta">
-              <Image src={o.image.src} alt={o.image.alt} placeholder="blur" sizes="(min-width: 1024px) 20vw, 50vw" className="aspect-[4/3] w-full object-cover" style={{ objectPosition: o.image.position }} />
+              <Image src={o.image.src} alt={o.image.alt} sizes="(min-width: 1024px) 20vw, 50vw" className="aspect-[4/3] w-full bg-linen object-cover" style={{ objectPosition: o.image.position }} />
               <span className="block p-4 font-semibold group-hover:text-terracotta">
                 {o.name}
                 {town && <> <span translate="no" className="notranslate">{shortTown(town)}</span></>}
@@ -291,7 +291,7 @@ export function TownHub({ t }: { t: Town }) {
           {SERVICES.map((s) => (
             <li key={s.slug}>
               <Link href={servicePath(s, t)} className="group block h-full overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-sand hover:ring-terracotta">
-                <Image src={s.image.src} alt={s.image.alt} placeholder="blur" sizes="(min-width: 1024px) 33vw, 100vw" className="aspect-[3/2] w-full object-cover" style={{ objectPosition: s.image.position }} />
+                <Image src={s.image.src} alt={s.image.alt} sizes="(min-width: 1024px) 33vw, 100vw" className="aspect-[3/2] w-full bg-linen object-cover" style={{ objectPosition: s.image.position }} />
                 <span className="block p-6">
                   <span className="block text-2xl font-display group-hover:text-terracotta">{s.name} <span translate="no" className="notranslate">{where}</span></span>
                   <span className="mt-2 block leading-relaxed text-ink-soft">{s.pitch}</span>

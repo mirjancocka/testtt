@@ -53,9 +53,8 @@ export function ServiceHero({
           src={image.src}
           alt={image.alt}
           priority
-          placeholder="blur"
           sizes="(min-width: 1024px) 40vw, 100vw"
-          className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_30px_60px_rgba(43,33,25,0.16)] lg:aspect-[4/5]"
+          className="aspect-[4/3] w-full rounded-[2rem] bg-linen object-cover shadow-[0_30px_60px_rgba(43,33,25,0.16)] lg:aspect-[4/5]"
           style={{ objectPosition: image.position }}
         />
       </div>

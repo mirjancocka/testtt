@@ -145,9 +145,8 @@ export function ImageChoice({
                 <Image
                   src={o.image.src}
                   alt=""
-                  placeholder="blur"
                   sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full bg-linen object-cover"
                   style={{ objectPosition: o.image.position }}
                 />
               )}

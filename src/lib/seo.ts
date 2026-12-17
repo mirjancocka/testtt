@@ -12,7 +12,7 @@ export function pageMetadata(opts: { title: string; description: string; path: s
   return {
     title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: hreflang(url) },
     openGraph: {
       title: opts.title,
       description: opts.description,
@@ -25,6 +25,28 @@ export function pageMetadata(opts: { title: string; description: string; path: s
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: [image.url] },
     // noindex pages still pass links on (follow), so the indexed hubs keep their internal links.
     robots: opts.noindex ? { index: false, follow: true } : undefined,
+  };
+}
+
+/**
+ * The site is German only: each page names itself as the German version and the default.
+ * Harmless for a one-language site and stops audits flagging the missing tags.
+ */
+export function hreflang(url: string): Record<string, string> {
+  return { "de-DE": url, "x-default": url };
+}
+
+/** WebSite entity, linked to the business. No SearchAction: the site has no search page. */
+export function websiteJsonLd(businessName: string) {
+  const base = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${base}/#website`,
+    url: `${base}/`,
+    name: businessName,
+    inLanguage: "de-DE",
+    publisher: { "@id": `${base}/#business` },
   };
 }
 

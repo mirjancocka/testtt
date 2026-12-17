@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { faqList, getArticle, tagList } from "@/lib/articles";
 import { siteUrl } from "@/lib/format";
+import { hreflang } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: hreflang(url) },
     openGraph: {
       type: "article",
       url,

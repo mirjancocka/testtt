@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { MobileCta } from "@/components/mobile-cta";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, websiteJsonLd } from "@/lib/seo";
 import { getPublishedPackages } from "@/lib/packages";
 import { getSettings } from "@/lib/settings";
 
@@ -19,6 +19,7 @@ export async function SiteChrome({ children }: { children: React.ReactNode }) {
       <Footer settings={settings} />
       <MobileCta phone={settings.phone} />
       <JsonLd data={localBusinessJsonLd(settings, packages)} />
+      <JsonLd data={websiteJsonLd(settings.businessName)} />
       {GTM_ID && <ConsentBanner gtmId={GTM_ID} />}
     </>
   );

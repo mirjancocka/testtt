@@ -15,9 +15,27 @@ export default async function ArticleLayout({ children, params }: { children: Re
   const { slug } = await params;
   const article = await getArticle(slug);
   const schema = article ? jsonLdObject(article.json_ld_schema) : null;
+  // Article images come from GrandRanker's CDN: open that connection early.
+  const imageOrigin = article?.image_url ? originOf(article.image_url) : null;
   return (
-    <RootHtml head={schema ? <JsonLd data={schema} /> : null}>
+    <RootHtml
+      head={
+        <>
+          {imageOrigin && <link rel="preconnect" href={imageOrigin} />}
+          {schema && <JsonLd data={schema} />}
+        </>
+      }
+    >
       <SiteChrome>{children}</SiteChrome>
     </RootHtml>
   );
+}
+
+function originOf(url: string): string | null {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" ? u.origin : null;
+  } catch {
+    return null;
+  }
 }

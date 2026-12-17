@@ -55,7 +55,7 @@ export function OccasionPage({ c }: { c: OccasionContent }) {
             {c.ideas.map((i) => (
               <div key={i.title} className="overflow-hidden rounded-[var(--radius-card)] bg-cream ring-1 ring-sand">
                 {i.image && (
-                  <Image src={i.image.src} alt={i.image.alt} placeholder="blur" sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[3/2] w-full object-cover" style={{ objectPosition: i.image.position }} />
+                  <Image src={i.image.src} alt={i.image.alt} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[3/2] w-full bg-linen object-cover" style={{ objectPosition: i.image.position }} />
                 )}
                 <div className="p-7">
                   <h3 className="text-2xl">{i.title}</h3>

@@ -91,16 +91,14 @@ export default async function HomePage() {
               src={PHOTOS.miniBurgerBunt.src}
               alt={PHOTOS.miniBurgerBunt.alt}
               priority
-              placeholder="blur"
               sizes="(min-width: 1024px) 45vw, 100vw"
-              className="aspect-[5/4] w-full rounded-[2rem] object-cover shadow-[0_30px_60px_rgba(43,33,25,0.18)]"
+              className="aspect-[5/4] w-full rounded-[2rem] bg-linen object-cover shadow-[0_30px_60px_rgba(43,33,25,0.18)]"
             />
             <Image
               src={PHOTOS.lachstatar.src}
               alt={PHOTOS.lachstatar.alt}
-              placeholder="blur"
               sizes="(min-width: 1024px) 16vw, 35vw"
-              className="absolute -bottom-8 left-3 aspect-square w-[38%] rounded-[1.5rem] object-cover ring-[6px] ring-cream shadow-[0_20px_40px_rgba(43,33,25,0.2)] md:-left-8"
+              className="absolute -bottom-8 left-3 aspect-square w-[38%] rounded-[1.5rem] bg-linen object-cover ring-[6px] ring-cream shadow-[0_20px_40px_rgba(43,33,25,0.2)] md:-left-8"
             />
           </div>
         </div>
@@ -120,9 +118,8 @@ export default async function HomePage() {
               <Image
                 src={o.image.src}
                 alt={o.image.alt}
-                placeholder="blur"
                 sizes="(min-width: 768px) 33vw, 100vw"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/3] w-full bg-linen object-cover"
                 style={{ objectPosition: o.image.position }}
               />
               <div className="flex flex-1 flex-col justify-between gap-5 p-7">
@@ -146,7 +143,7 @@ export default async function HomePage() {
           {SERVICES.map((sv) => (
             <li key={sv.slug}>
               <Link href={`/${sv.slug}`} className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-sand bg-white p-3 pr-5 hover:border-terracotta">
-                <Image src={sv.image.src} alt={sv.image.alt} placeholder="blur" sizes="96px" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
+                <Image src={sv.image.src} alt={sv.image.alt} sizes="96px" className="h-20 w-20 shrink-0 rounded-2xl bg-linen object-cover" />
                 <span>
                   <span className="block text-xl font-display group-hover:text-terracotta">{sv.name}</span>
                   <span className="mt-0.5 block text-sm text-ink-soft">Mehr erfahren →</span>
