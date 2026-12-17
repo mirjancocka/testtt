@@ -38,6 +38,7 @@ test("all internal links resolve", async ({ page, request }) => {
     const path = queue.shift()!;
     if (seen.has(path)) continue;
     seen.add(path);
+    if (/\.(pdf|ics|txt|xml)$/.test(path)) continue; // files: only checked by status below
     await page.goto(path);
     const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href") ?? ""));
     for (const h of hrefs) {
@@ -255,4 +256,19 @@ test("'Auf einen Blick' box is not covered by the fact strip on phones", async (
   expect(box && strip).toBeTruthy();
   // the strip sits above the box and ends before it starts
   expect(strip!.y + strip!.height).toBeLessThanOrEqual(box!.y);
+});
+
+test("menu brochures: links download real PDFs", async ({ page, request }) => {
+  await page.goto("/menues");
+  const links = page.getByRole("link", { name: /Broschüre herunterladen/ });
+  const count = await links.count();
+  test.skip(count === 0, "no menu matches a rendered brochure in this database");
+  for (let i = 0; i < count; i++) {
+    const href = await links.nth(i).getAttribute("href");
+    expect(href).toMatch(/^\/broschueren\/al-sole-[a-z0-9-]+\.pdf$/);
+    const res = await request.get(href!);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("application/pdf");
+    expect((await res.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
 });

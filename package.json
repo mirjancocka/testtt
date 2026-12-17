@@ -12,7 +12,8 @@
     "db:purge": "tsx --env-file-if-exists=.env.local scripts/purge.ts",
     "admin:create": "tsx --env-file-if-exists=.env.local scripts/create-admin.ts",
     "test:e2e": "playwright test --trace off",
-    "check:launch": "tsx --env-file-if-exists=.env.local scripts/check-launch.ts"
+    "check:launch": "tsx --env-file-if-exists=.env.local scripts/check-launch.ts",
+    "brochures": "node marketing/brochures/render.cjs"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^5.3.1",

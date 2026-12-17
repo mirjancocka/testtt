@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { euro } from "@/lib/format";
 import { MenuList } from "./menu-list";
+import { brochureFor } from "@/lib/brochures";
 import { CATEGORY_LABELS, DIETARY_LABELS, type Package } from "@/lib/packages";
 
 export function PackageCard({ pkg }: { pkg: Package }) {
+  const brochure = brochureFor(pkg);
   return (
     <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-sand bg-white p-6 md:p-7">
       <p className="eyebrow !text-olive">{CATEGORY_LABELS[pkg.category] ?? pkg.category}</p>
@@ -34,6 +36,17 @@ export function PackageCard({ pkg }: { pkg: Package }) {
           Anfragen <span className="sr-only">: {pkg.name}</span>
         </Link>
       </div>
+      {brochure && (
+        <a
+          href={brochure.href}
+          download
+          className="mt-4 inline-flex items-center gap-2 self-start text-sm font-semibold text-terracotta underline-offset-4 hover:underline"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+          Broschüre herunterladen <span className="sr-only">: {pkg.name}</span>
+          <span className="font-normal text-ink-soft">(PDF, {(brochure.sizeKb / 1024).toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB)</span>
+        </a>
+      )}
     </article>
   );
 }
