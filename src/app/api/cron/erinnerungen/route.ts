@@ -15,6 +15,6 @@ export async function GET(req: Request) {
   }
   const result = await runBookingReminders();
   // The daily job also tells IndexNow (Bing & co.) about the pages once, and again when pages are added.
-  const indexnow = await submitSitemapIfChanged(sitemap().map((e) => e.url)).catch(() => ({ submitted: false, count: 0 }));
+  const indexnow = await submitSitemapIfChanged((await sitemap()).map((e) => e.url)).catch(() => ({ submitted: false, count: 0 }));
   return Response.json({ ...result, indexnow });
 }

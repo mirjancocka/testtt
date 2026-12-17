@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces/soft.css";
-import "@fontsource-variable/fraunces/soft-italic.css";
-import "@fontsource-variable/figtree";
-import "@fontsource-variable/bodoni-moda/opsz.css";
-import "./globals.css";
-import { siteUrl } from "@/lib/format";
+import { siteUrl } from "./format";
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
     default: "Catering Wedel & Hamburg | Al Sole Catering",
@@ -20,16 +15,8 @@ export const metadata: Metadata = {
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   themeColor: "#fbf6ee",
   width: "device-width",
   initialScale: 1,
 };
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="de">
-      <body className="min-h-screen">{children}</body>
-    </html>
-  );
-}

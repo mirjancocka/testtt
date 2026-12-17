@@ -1,9 +1,7 @@
 import Link from "next/link";
-import SiteLayout from "./(site)/layout";
 
-export default function NotFound() {
+export function NotFoundContent() {
   return (
-    <SiteLayout>
     <div className="container-page flex min-h-[70vh] flex-col items-start justify-center py-20">
       <p className="eyebrow">Fehler 404</p>
       <h1 className="mt-3 text-4xl md:text-6xl">Diese Seite gibt es nicht.</h1>
@@ -13,6 +11,5 @@ export default function NotFound() {
         <Link href="/anfrage" className="btn btn-secondary">Angebot anfragen</Link>
       </div>
     </div>
-    </SiteLayout>
   );
 }

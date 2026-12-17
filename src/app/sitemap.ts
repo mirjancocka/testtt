@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articlesForSitemap } from "@/lib/articles";
 import { siteUrl } from "@/lib/format";
 import { SERVICES, TOWNS } from "@/lib/services";
 
@@ -23,12 +24,23 @@ const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "/liefergebiet", priority: 0.7, changeFrequency: "monthly" },
   { path: "/ueber-uns", priority: 0.5, changeFrequency: "yearly" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/kontakt", priority: 0.6, changeFrequency: "yearly" },
   { path: "/impressum", priority: 0.1, changeFrequency: "yearly" },
   { path: "/datenschutz", priority: 0.1, changeFrequency: "yearly" },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Built on every request, so new blog articles appear as soon as GrandRanker publishes them.
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  return ROUTES.map((r) => ({ url: `${base}${r.path === "/" ? "" : r.path}`, changeFrequency: r.changeFrequency, priority: r.priority }));
+  const articles = await articlesForSitemap().catch((err) => {
+    console.error("[sitemap] articles query failed", err);
+    return [];
+  });
+  return [
+    ...ROUTES.map((r) => ({ url: `${base}${r.path === "/" ? "" : r.path}`, changeFrequency: r.changeFrequency, priority: r.priority })),
+    ...articles.map((a) => ({ url: `${base}/blog/${a.slug}`, lastModified: a.updated_at, changeFrequency: "monthly" as const, priority: 0.6 })),
+  ];
 }

@@ -1,3 +1,4 @@
+import { getArticles } from "@/lib/articles";
 import { euro, siteUrl } from "@/lib/format";
 import { parseMenu } from "@/lib/menu-format";
 import { CATEGORY_LABELS, getPublishedPackages } from "@/lib/packages";
@@ -11,7 +12,7 @@ export const revalidate = 3600;
  * Built from the same settings and menus as the site, so it never says more than the pages do.
  */
 export async function GET() {
-  const [s, packages] = await Promise.all([getSettings(), getPublishedPackages()]);
+  const [s, packages, articles] = await Promise.all([getSettings(), getPublishedPackages(), getArticles().catch(() => [])]);
   const base = siteUrl();
   const priced = packages.filter((p) => p.price_per_person_cents !== null);
   const address = s.street && s.postalCode && s.city ? `${s.street}, ${s.postalCode} ${s.city}` : null;
@@ -78,6 +79,12 @@ export async function GET() {
   add("## Orte", "");
   for (const t of TOWNS) add(`- [Catering in ${t.name}](${base}/liefergebiet/${t.slug})`);
   add("");
+
+  if (articles.length > 0) {
+    add("## Blog", "");
+    for (const a of articles.slice(0, 30)) add(`- [${a.title ?? a.slug}](${base}/blog/${a.slug})${a.meta_description ? `: ${a.meta_description}` : ""}`);
+    add("");
+  }
 
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=3600" },

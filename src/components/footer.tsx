@@ -12,6 +12,7 @@ const INFO = [
   { href: "/ueber-uns", label: "Über uns" },
   { href: "/liefergebiet", label: "Liefergebiet" },
   { href: "/faq", label: "Häufige Fragen" },
+  { href: "/blog", label: "Blog" },
   { href: "/kontakt", label: "Kontakt" },
 ];
 
