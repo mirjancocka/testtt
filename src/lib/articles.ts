@@ -66,11 +66,27 @@ export async function articlesForSitemap(): Promise<{ slug: string; updated_at: 
     select slug, updated_at from articles where ${isPublic()} order by updated_at desc`;
 }
 
+/** A CSS value without url(), expression() or script: colours, sizes, keywords only. */
+const SAFE_CSS = [/^(?!.*(?:url|expression|javascript|@import|\\))[#\w\s.,%()\-+/!]+$/i];
+const STYLE_PROPS = [
+  "color", "background", "background-color", "border", "border-top", "border-bottom", "border-left", "border-right",
+  "border-color", "border-width", "border-style", "border-radius", "border-collapse",
+  "margin", "margin-top", "margin-bottom", "margin-left", "margin-right",
+  "padding", "padding-top", "padding-bottom", "padding-left", "padding-right",
+  "display", "flex", "flex-wrap", "flex-direction", "align-items", "justify-content", "gap",
+  "width", "min-width", "max-width", "height", "min-height", "max-height", "overflow",
+  "font-size", "font-weight", "font-style", "line-height", "text-align", "text-decoration", "vertical-align", "opacity",
+];
+const allowedStyles = { "*": Object.fromEntries(STYLE_PROPS.map((p) => [p, SAFE_CSS])) };
+
 /**
- * Article HTML comes from an external service. Keep ordinary article markup and drop
- * scripts, event handlers and styles. The page already has an <h1>, so h1 becomes h2.
+ * Article HTML comes from an external service. Keep ordinary article markup, classes and
+ * simple inline styles (GrandRanker's summary box, CTA, tables and charts rely on them), and
+ * drop scripts, event handlers and anything that loads resources from CSS.
+ * The page already has an <h1>, so h1 becomes h2.
  */
 export function cleanHtml(html: string): string {
+  // Wrap tables so wide ones scroll sideways on phones while the table itself stays full width.
   return sanitizeHtml(html, {
     allowedTags: [
       "h2", "h3", "h4", "h5", "h6", "p", "br", "hr", "blockquote", "pre", "code",
@@ -86,8 +102,9 @@ export function cleanHtml(html: string): string {
       th: ["colspan", "rowspan", "scope"],
       td: ["colspan", "rowspan"],
       iframe: ["src", "title", "width", "height", "allow", "allowfullscreen", "loading"],
-      "*": ["id"],
+      "*": ["id", "class", "style", "title", "itemscope", "itemprop", "itemtype"],
     },
+    allowedStyles,
     allowedSchemes: ["https", "http", "mailto", "tel"],
     allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com", "player.vimeo.com"],
     transformTags: {
@@ -98,7 +115,9 @@ export function cleanHtml(html: string): string {
       },
       img: (tagName, attribs) => ({ tagName, attribs: { loading: "lazy", ...attribs } }),
     },
-  });
+  })
+    .replace(/<table/g, '<div class="table-wrap"><table')
+    .replace(/<\/table>/g, "</table></div>");
 }
 
 /** tags may arrive as ["a","b"] or [{name:"a"}]; anything else is ignored. */
@@ -118,7 +137,7 @@ export function faqList(faqs: unknown): Faq[] {
     .map((f) => {
       if (!f || typeof f !== "object") return null;
       const o = f as Record<string, unknown>;
-      const question = String(o.question ?? o.q ?? "").trim();
+      const question = String(o.question ?? o.name ?? o.q ?? "").trim();
       const answer = String(o.answer ?? o.a ?? "").trim();
       return question && answer ? { question, answer } : null;
     })
