@@ -1,0 +1,63 @@
+/* Snapsolve "calm focus", read from the live site (globals.css + CLAUDE.md blueprint):
+   paper and night tones alternating like the landing page, ink headlines at -0.04em with a
+   grey lead-in, mono [ BRACKET ] labels, notebook cards, highlighter yellow, an indigo ring.
+   Motion: the site's reveal, a short rise on cubic-bezier(.22,.8,.24,1). */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&display=block');
+[data-look='snapsolve'] {
+  --x-ground: #faf8f3;
+  --x-ground-image: radial-gradient(rgb(17 17 17 / 0.11) 1.5px, transparent 2px) 0 0 / 30px 30px;
+  --x-panel: #ffffff;
+  --x-panel-2: #f3f0e8;
+  --x-ink: #111111;
+  --x-dim: #8d8b84;
+  --x-line: #e7e3d8;
+  --x-accent: #111111;
+  --x-accent-ink: #faf8f3;
+  --x-hl: #fde047;
+  --x-indigo: #4f46e5;
+  --x-margin: #e8a0a0;
+  --x-hand: #1f2a44;
+  --x-red: #e5484d;
+  --x-ok: #16a34a;
+  --x-ring: #4f46e5;
+  --x-ring-w: 3px;
+  --x-head-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --x-head-weight: 700;
+  --x-head-size: 70px;
+  --x-head-line: 1.04;
+  --x-head-track: -0.04em;
+  --x-hero-size: 124px;
+  --x-hero-track: -0.045em;
+  --x-body-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --x-label-font: 'JetBrains Mono', ui-monospace, monospace;
+  --x-label-weight: 500;
+  --x-label-case: uppercase;
+  --x-label-track: 0.18em;
+  --x-mono-font: 'JetBrains Mono', ui-monospace, monospace;
+  --x-hand-font: 'Kalam', cursive;
+  --x-radius: 28px;
+  --x-radius-s: 999px;
+  --x-edge: 1.5px;
+  --x-edge-color: #e7e3d8;
+  --x-shadow: 0 40px 90px -40px rgba(17, 17, 17, 0.45);
+  --x-motion: rise;
+  --x-motion-dur: 0.5;
+  --x-motion-dist: 22;
+  --x-cap-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --x-cap-ink: #111;
+  --x-cap-word: #4f46e5;
+  --x-cap-edge: #faf8f3;
+}
+/* The night tone: the landing page's dark sections (#0B0B0F), white type, grey lead-in, an indigo glow. */
+[data-look='snapsolve'] .x-scene[data-tone='2'] {
+  --x-ground: #0b0b0f;
+  --x-ground-image: radial-gradient(60% 45% at 50% 0%, rgb(79 70 229 / 0.28), transparent 70%), radial-gradient(rgb(255 255 255 / 0.1) 1.5px, transparent 2px) 0 0 / 30px 30px;
+  --x-panel: #16161c;
+  --x-panel-2: #1f1f27;
+  --x-ink: #ffffff;
+  --x-dim: #8f8f99;
+  --x-line: rgba(255, 255, 255, 0.12);
+  --x-edge-color: rgba(255, 255, 255, 0.12);
+  --x-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9);
+  --x-ring: #fde047;
+}

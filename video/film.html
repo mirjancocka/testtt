@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-look="snapsolve">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapsolve: From stuck to done</title>
+<link rel="stylesheet" href="engine/explainer.css">
+<link rel="stylesheet" href="looks/snapsolve.css">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- Hook (cover): the real exercise, 11:48 PM, still stuck. -->
+  <section class="x-scene" id="hook">
+    <div class="x-ground"></div>
+    <h2 class="x-head" data-say="hook"></h2>
+    <div class="x-pic hk-pic">
+      <div class="hk-clock x-mono" id="hk-clock"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>11:48 PM</div>
+      <div class="hk-photo" id="hk-photo">
+        <img src="pictures/algebra.jpg" alt="">
+        <span class="hk-scrawl" id="hk-q">???</span>
+        <span class="hk-scrawl hk-wrong" id="hk-x">x = 5</span>
+        <i class="hk-strike" id="hk-strike"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- The answer key: the answer, no method. -->
+  <section class="x-scene" id="key">
+    <div class="x-ground"></div>
+    <h2 class="x-head" data-say="key"></h2>
+    <div class="x-pic ky-pic">
+      <div class="x-win ky-card" id="ky-card">
+        <p class="ky-label x-label">Answer key · page 412</p>
+        <p class="ky-row">5.&nbsp; x = −4</p>
+        <p class="ky-row">6.&nbsp; x = 2, x = 7</p>
+        <p class="ky-row"><span class="ky-hl" id="ky-hl">7.&nbsp; x = 3, x = −½</span></p>
+        <p class="ky-row">8.&nbsp; no solution</p>
+        <div class="ky-how" id="ky-how"><b>?</b> How do you get there?</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The benefit: every step, in plain words. -->
+  <section class="x-scene" id="benefit">
+    <div class="x-ground"></div>
+    <h2 class="x-head" data-say="benefit"></h2>
+    <div class="x-pic bn-pic">
+      <div class="x-win sol" id="bn-sol">
+        <div class="sol-top">
+          <img class="sol-thumb" src="pictures/algebra.jpg" alt="">
+          <div>
+            <p class="x-label sol-label">[ Final answer ]</p>
+            <p class="sol-answer"><span class="sol-hl" id="bn-ans">x = 3 or x = −½</span></p>
+          </div>
+        </div>
+        <ol class="sol-steps" id="bn-steps">
+          <li><b>1</b><div><p>Find two numbers</p><small>They multiply to 2·(−3) = −6 and add to −5: −6 and 1.</small></div></li>
+          <li><b>2</b><div><p>Split the middle</p><small>2x² − 6x + x − 3 = 0</small></div></li>
+          <li><b>3</b><div><p>Factor</p><small>(2x + 1)(x − 3) = 0</small></div></li>
+          <li><b>4</b><div><p>Solve each part</p><small>x = −½ or x = 3</small></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- One. Snap the exercise. -->
+  <section class="x-scene" id="snap">
+    <div class="x-ground"></div>
+    <p class="x-label kicker" id="sn-kicker">[ Here's how ]</p>
+    <h2 class="x-head" data-say="snap"></h2>
+    <div class="x-pic sn-pic">
+      <div class="phone" id="sn-phone">
+        <i class="phone-island"></i>
+        <div class="phone-screen">
+          <div class="sn-view" id="sn-view"><img src="pictures/algebra.jpg" alt=""></div>
+          <i class="scan-c tl"></i><i class="scan-c tr"></i><i class="scan-c bl"></i><i class="scan-c br"></i>
+          <i class="scan-line" id="sn-line"></i>
+          <i class="sn-flash" id="sn-flash"></i>
+          <p class="sn-hint">Snap your exercise</p>
+          <div class="sn-shutter" id="sn-shutter"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two. Watch it get solved, in about ten seconds. -->
+  <section class="x-scene" id="solve">
+    <div class="x-ground"></div>
+    <h2 class="x-head" data-say="solve"></h2>
+    <div class="x-pic sv-pic">
+      <div class="x-win sv-card">
+        <div class="sv-photo"><img src="pictures/algebra.jpg" alt=""><i class="scan-line sv-line" id="sv-line"></i><i class="sv-dot" style="left:21%;top:28%"></i><i class="sv-dot" style="left:40%;top:28%"></i><i class="sv-dot" style="left:54%;top:46%"></i></div>
+        <div class="sv-side">
+          <div class="sv-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="sv-track"/><circle cx="60" cy="60" r="52" class="sv-arc" id="sv-arc"/></svg><b id="sv-pct">0%</b></div>
+          <p class="sv-title" id="sv-title">Solving your exercise…</p>
+          <ul class="sv-steps" id="sv-steps">
+            <li><i></i>Reading your exercise</li>
+            <li><i></i>Spotting the subject</li>
+            <li><i></i>Picking the method</li>
+            <li><i></i>Working it out</li>
+            <li><i></i>Checking the answer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three. Read every step. Still lost? Explain it again, simpler. -->
+  <section class="x-scene" id="read">
+    <div class="x-ground"></div>
+    <h2 class="x-head" data-say="read"></h2>
+    <h2 class="x-head" data-say="again"></h2>
+    <div class="x-pic rd-pic">
+      <div class="x-win sol rd-sol" id="rd-sol">
+        <ol class="sol-steps">
+          <li id="rd-s1"><b>1</b><div><p>Find two numbers</p><small>They multiply to 2·(−3) = −6 and add to −5: −6 and 1.</small></div></li>
+          <li id="rd-s2"><b>2</b><div><p>Split the middle</p><small id="rd-old">2x² − 6x + x − 3 = 0</small><small class="rd-new" id="rd-new">Swap −5x for −6x + x. Same value, but now the pieces pair up.</small></div></li>
+          <li id="rd-s3"><b>3</b><div><p>Factor</p><small>(2x + 1)(x − 3) = 0</small></div></li>
+        </ol>
+        <div class="rd-btns"><span class="btn-ink" id="rd-again"><svg viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"/></svg>Explain again</span><span class="btn-line">Practice a similar one</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Then try a similar one, on your own. -->
+  <section class="x-scene" id="practice">
+    <div class="x-ground"></div>
+    <h2 class="x-head" data-say="practice"></h2>
+    <div class="x-pic pr-pic">
+      <div class="notebook pr-note" id="pr-note">
+        <p class="x-label pr-label">[ Your turn ]</p>
+        <p class="pr-q">3x² + 7x + 2 = 0</p>
+        <p class="pr-line" id="pr-l1">(3x + 1)(x + 2) = 0</p>
+        <p class="pr-line" id="pr-l2">x = −⅓,&nbsp; x = −2</p>
+        <div class="pr-check" id="pr-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Try it: the one button. -->
+  <section class="x-scene" id="end">
+    <div class="x-ground"></div>
+    <div class="en-col">
+      <div class="en-logo" id="en-logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#111111"/><path d="M9 11V9.5A1.5 1.5 0 0 1 10.5 8H12M20 8h1.5A1.5 1.5 0 0 1 23 9.5V11M23 21v1.5a1.5 1.5 0 0 1-1.5 1.5H20M12 24h-1.5A1.5 1.5 0 0 1 9 22.5V21" stroke="#FDE047" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12.2 16.4l2.6 2.6 5.2-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <span>Snapsolve</span>
+      </div>
+      <h2 class="x-hero en-title" data-say="end"></h2>
+      <div class="en-cta" id="en-cta">Solve my homework<i>→</i></div>
+      <p class="x-label en-facts" data-say="facts"></p>
+    </div>
+  </section>
+
+</div>
+<script src="engine/explainer.js"></script>
+<script src="words.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+{
+  "chemistry": [
+    {
+      "id": "balance",
+      "image": "/examples/chemistry.jpg",
+      "readable": true,
+      "subject": "Chemistry",
+      "topic": "Chemical Reactions",
+      "title": "Balancing Combustion Reactions",
+      "problem": "Balance the chemical equation:\n$$\\text{C}_3\\text{H}_8 + \\text{O}_2 \\rightarrow \\text{CO}_2 + \\text{H}_2\\text{O}$$",
+      "answer": "$$\\text{C}_3\\text{H}_8 + 5\\text{O}_2 \\rightarrow 3\\text{CO}_2 + 4\\text{H}_2\\text{O}$$",
+      "steps": [
+        {
+          "title": "Balance Carbon Atoms First",
+          "explanation": "There are $3$ carbon atoms on the left in propane ($\\text{C}_3\\text{H}_8$). To balance carbon, place a coefficient of $3$ in front of carbon dioxide ($\\text{CO}_2$) on the right.",
+          "math": "\\text{C}_3\\text{H}_8 + \\text{O}_2 \\rightarrow 3\\text{CO}_2 + \\text{H}_2\\text{O}"
+        },
+        {
+          "title": "Balance Hydrogen Atoms Next",
+          "explanation": "There are $8$ hydrogen atoms on the left in propane. Each water molecule ($\\text{H}_2\\text{O}$) has $2$ hydrogen atoms, so place a coefficient of $4$ in front of water on the right to get $8$ hydrogen atoms ($4 \\times 2 = 8$).",
+          "math": "\\text{C}_3\\text{H}_8 + \\text{O}_2 \\rightarrow 3\\text{CO}_2 + 4\\text{H}_2\\text{O}"
+        },
+        {
+          "title": "Count Total Oxygen Atoms",
+          "explanation": "Count the total oxygen atoms on the right side. The $3\\text{CO}_2$ molecules give $3 \\times 2 = 6$ oxygen atoms, and the $4\\text{H}_2\\text{O}$ molecules give $4 \\times 1 = 4$ oxygen atoms, making a total of $10$ oxygen atoms.",
+          "math": "3 \\times 2 + 4 \\times 1 = 10 \\text{ oxygen atoms}"
+        },
+        {
+          "title": "Balance Oxygen Atoms Last",
+          "explanation": "Since oxygen gas exists as diatomic molecules ($\\text{O}_2$), divide the required $10$ oxygen atoms by $2$. Place a coefficient of $5$ in front of $\\text{O}_2$ on the left side ($5 \\times 2 = 10$).",
+          "math": "\\text{C}_3\\text{H}_8 + 5\\text{O}_2 \\rightarrow 3\\text{CO}_2 + 4\\text{H}_2\\text{O}"
+        }
+      ],
+      "check": "Left side: $3$ carbon, $8$ hydrogen, and $10$ oxygen atoms. Right side: $3$ carbon, $8$ hydrogen, and $10$ oxygen atoms. Both sides have equal numbers of each element!",
+      "tip": "When balancing hydrocarbon combustion equations, balance Carbon first, Hydrogen second, and Oxygen last."
+    },
+    {
+      "id": "stoichiometry",
+      "image": "/examples/subjects/stoichiometry.jpg",
+      "readable": true,
+      "subject": "Chemistry",
+      "topic": "Stoichiometry",
+      "title": "Finding Mass of Product from Mass of Reactant",
+      "problem": "4.0 g of $\\text{H}_2$ reacts with excess $\\text{O}_2$. How many grams of $\\text{H}_2\\text{O}$ form?",
+      "answer": "$36\\text{ g}$ of $\\text{H}_2\\text{O}$",
+      "steps": [
+        {
+          "title": "Write the balanced chemical equation",
+          "explanation": "To relate reactants to products, we need a balanced chemical reaction showing how hydrogen and oxygen combine to form water.",
+          "math": "2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}"
+        },
+        {
+          "title": "Convert grams of hydrogen to moles",
+          "explanation": "Divide the mass of hydrogen gas by its molar mass (about $2.02\\text{ g/mol}$) to find how many moles of $\\text{H}_2$ are reacting.",
+          "math": "4.0\\text{ g H}_2 \\times \\frac{1\\text{ mol H}_2}{2.02\\text{ g H}_2} \\approx 1.98\\text{ mol H}_2"
+        },
+        {
+          "title": "Use the mole ratio to find moles of water",
+          "explanation": "From our balanced equation, $2\\text{ moles of H}_2$ produce $2\\text{ moles of H}_2\\text{O}$, which is a $1:1$ ratio.",
+          "math": "1.98\\text{ mol H}_2 \\times \\frac{2\\text{ mol H}_2\\text{O}}{2\\text{ mol H}_2} = 1.98\\text{ mol H}_2\\text{O}"
+        },
+        {
+          "title": "Convert moles of water to grams",
+          "explanation": "Multiply the moles of water by the molar mass of $\\text{H}_2\\text{O}$ (about $18.02\\text{ g/mol}$) to get the final mass.",
+          "math": "1.98\\text{ mol H}_2\\text{O} \\times 18.02\\text{ g/mol} \\approx 35.7\\text{ g H}_2\\text{O} \\approx 36\\text{ g H}_2\\text{O}"
+        }
+      ],
+      "check": "Using approximate values ($H = 1.0\\text{ g/mol}$, $O = 16.0\\text{ g/mol}$), $4.0\\text{ g H}_2$ is $2.0\\text{ moles}$. A 1:1 mole ratio gives $2.0\\text{ moles}$ of $\\text{H}_2\\text{O}$, which equals $2.0\\text{ mol} \\times 18.0\\text{ g/mol} = 36\\text{ g}$. The result is consistent.",
+      "tip": "Always balance your chemical reaction first before trying to convert between amounts of different substances!"
+    },
+    {
+      "id": "molarity",
+      "image": "/examples/subjects/molarity.jpg",
+      "readable": true,
+      "subject": "Chemistry",
+      "topic": "Solutions",
+      "title": "Calculating Molarity",
+      "problem": "$29.2\\text{ g}$ of $\\text{NaCl}$ is dissolved to make $500\\text{ mL}$. What is the molarity?",
+      "answer": "$1.00\\text{ M}$",
+      "steps": [
+        {
+          "title": "Find the molar mass of NaCl",
+          "explanation": "We need to know how much one mole of sodium chloride weighs so we can convert grams to moles. Sodium has a mass of about $22.99\\text{ g/mol}$ and chlorine is about $35.45\\text{ g/mol}$, giving a total of $58.44\\text{ g/mol}$.",
+          "math": "22.99 + 35.45 = 58.44\\text{ g/mol}"
+        },
+        {
+          "title": "Convert grams of NaCl to moles",
+          "explanation": "Molarity is defined as moles of solute per liter of solution. We divide the given mass by the molar mass to find how many moles of $\\text{NaCl}$ we have.",
+          "math": "\\frac{29.2\\text{ g}}{58.44\\text{ g/mol}} = 0.500\\text{ moles}"
+        },
+        {
+          "title": "Convert volume to liters",
+          "explanation": "Molarity uses liters for the volume, so we convert $500\\text{ mL}$ to liters by dividing by $1000$.",
+          "math": "\\frac{500\\text{ mL}}{1000} = 0.500\\text{ L}"
+        },
+        {
+          "title": "Calculate the molarity",
+          "explanation": "Now we divide the number of moles of solute by the volume of the solution in liters to get the final molarity.",
+          "math": "\\frac{0.500\\text{ moles}}{0.500\\text{ L}} = 1.00\\text{ M}"
+        }
+      ],
+      "check": "Multiplying the molarity ($1.00\\text{ M}$) by the volume in liters ($0.500\\text{ L}$) gives $0.500\\text{ moles}$, and multiplying by the molar mass gives $29.2\\text{ g}$, which matches our starting mass.",
+      "tip": "Always remember to convert milliliters to liters and grams to moles before calculating molarity!"
+    }
+  ],
+  "physics": [
+    {
+      "id": "kinematics",
+      "image": "/examples/physics.jpg",
+      "readable": true,
+      "subject": "Physics",
+      "topic": "Kinematics",
+      "title": "Calculating Distance with Constant Acceleration",
+      "problem": "A car starts from rest and speeds up at $3\\text{ m/s}^2$ for $8\\text{ s}$. How far does it travel?",
+      "answer": "$96\\text{ m}$",
+      "steps": [
+        {
+          "title": "Identify the Given Values",
+          "explanation": "First, write down all the values given in the problem to see what information we have. Starting from rest means the initial velocity ($v_0$) is zero, the acceleration ($a$) is $3\\text{ m/s}^2$, and the time ($t$) is $8\\text{ s}$.",
+          "math": "v_0 = 0\\text{ m/s}, \\quad a = 3\\text{ m/s}^2, \\quad t = 8\\text{ s}"
+        },
+        {
+          "title": "Choose the Right Kinematic Formula",
+          "explanation": "We need to find the displacement or distance ($d$). We choose the kinematic equation that connects distance, initial velocity, acceleration, and time.",
+          "math": "d = v_0 t + \\frac{1}{2} a t^2"
+        },
+        {
+          "title": "Substitute the Given Values",
+          "explanation": "Now, plug in our known values into the equation. Since the initial velocity $v_0$ is zero, the first term $v_0 t$ equals zero and drops out.",
+          "math": "d = (0)(8) + \\frac{1}{2}(3)(8)^2"
+        },
+        {
+          "title": "Calculate the Final Distance",
+          "explanation": "First, square the time: $8^2 = 64$. Then, multiply $64$ by $3$ to get $192$, and finally multiply by $\\frac{1}{2}$ (or divide by $2$) to find the total distance traveled.",
+          "math": "d = \\frac{1}{2} \\times 3 \\times 64 = 96\\text{ m}"
+        }
+      ],
+      "check": "We can double-check using average velocity. Final velocity $v = v_0 + at = 0 + (3)(8) = 24\\text{ m/s}$. The average velocity is $v_{\\text{avg}} = \\frac{0 + 24}{2} = 12\\text{ m/s}$. Distance is $d = v_{\\text{avg}} \\times t = 12 \\times 8 = 96\\text{ m}$, which matches our answer perfectly!",
+      "tip": "Whenever a problem says an object 'starts from rest,' it is a hidden hint that the initial velocity is $0\\text{ m/s}$!"
+    },
+    {
+      "id": "newton",
+      "image": "/examples/subjects/newton.jpg",
+      "readable": true,
+      "subject": "Physics",
+      "topic": "Forces",
+      "title": "Finding Acceleration with Friction",
+      "problem": "A $10\\text{ kg}$ box is pushed with $50\\text{ N}$. Friction is $20\\text{ N}$. Find its acceleration.",
+      "answer": "The acceleration of the box is $3\\text{ m/s}^2$.",
+      "steps": [
+        {
+          "title": "Identify the given values",
+          "explanation": "First, write down all the numbers given in the problem statement so we know what values we are working with.",
+          "math": "m = 10\\text{ kg}, \\quad F_{\\text{push}} = 50\\text{ N}, \\quad F_{\\text{friction}} = 20\\text{ N}"
+        },
+        {
+          "title": "Calculate the net force",
+          "explanation": "Friction opposes the motion, so we subtract the frictional force from the applied push force to find the total effective (net) force acting on the box.",
+          "math": "F_{\\text{net}} = F_{\\text{push}} - F_{\\text{friction}} = 50\\text{ N} - 20\\text{ N} = 30\\text{ N}"
+        },
+        {
+          "title": "Apply Newton's Second Law",
+          "explanation": "Newton's Second Law states that acceleration equals net force divided by mass ($a = \\frac{F_{\\text{net}}}{m}$).",
+          "math": "a = \\frac{F_{\\text{net}}}{m}"
+        },
+        {
+          "title": "Solve for acceleration",
+          "explanation": "Substitute the net force ($30\\text{ N}$) and mass ($10\\text{ kg}$) into the formula to find the acceleration.",
+          "math": "a = \\frac{30\\text{ N}}{10\\text{ kg}} = 3\\text{ m/s}^2"
+        }
+      ],
+      "check": "We can double-check our work by multiplying mass times acceleration to see if it equals the net force: $10\\text{ kg} \\times 3\\text{ m/s}^2 = 30\\text{ N}$. Adding friction back gives $30\\text{ N} + 20\\text{ N} = 50\\text{ N}$, which matches the initial applied force.",
+      "tip": "Always remember that friction resists motion! Subtract friction from the pushing force to find the net force before calculating acceleration."
+    },
+    {
+      "id": "projectile",
+      "image": "/examples/subjects/projectile.jpg",
+      "readable": true,
+      "subject": "Physics",
+      "topic": "Projectiles",
+      "title": "Horizontal Projectile Motion",
+      "problem": "A ball is thrown horizontally at $12\\text{ m/s}$ off a $20\\text{ m}$ cliff. How far from the base does it land?",
+      "answer": "The ball lands approximately $24.2\\text{ m}$ from the base of the cliff.",
+      "steps": [
+        {
+          "title": "Identify given values and formulas",
+          "explanation": "We break down the projectile motion into horizontal and vertical components. The horizontal velocity is constant, while vertical motion is accelerated by gravity.",
+          "math": "v_x = 12\\text{ m/s}, \\quad h = 20\\text{ m}, \\quad g = 9.8\\text{ m/s}^2"
+        },
+        {
+          "title": "Calculate time of flight",
+          "explanation": "We use the vertical motion formula $h = \\frac{1}{2}gt^2$ to find out how long the ball stays in the air before hitting the ground.",
+          "math": "20 = \\frac{1}{2}(9.8)t^2 \\implies t = \\sqrt{\\frac{20}{4.9}} \\approx 2.02\\text{ s}"
+        },
+        {
+          "title": "Calculate horizontal distance",
+          "explanation": "Multiply the horizontal speed by the total time in the air to find how far the ball travels horizontally.",
+          "math": "d = v_x \\cdot t = 12\\text{ m/s} \\cdot 2.02\\text{ s} \\approx 24.2\\text{ m}"
+        }
+      ],
+      "check": "Using $d = v_x \\sqrt{\\frac{2h}{g}}$, we substitute $d = 12 \\cdot \\sqrt{\\frac{40}{9.8}} \\approx 12 \\cdot 2.0203 = 24.24\\text{ m}$, which rounds to $24.2\\text{ m}$.",
+      "tip": "Horizontal and vertical motions are completely independent! The time it takes to fall depends only on the vertical height and gravity, regardless of how fast it was thrown horizontally."
+    }
+  ]
+}
