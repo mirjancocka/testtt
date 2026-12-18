@@ -117,7 +117,7 @@ Kwop: flow.js only on public pages (landing, sign-up, log-in), "visit analytics 
 - [x] Unlock film + unblur; /dashboard?paid=1&ref= confirm path
 - [x] Quotas server-side, upgrade sheet shows next plan only, except_ref cancel
 - [x] Billing: plan, renewal, change plan, cancel in 2 taps
-- [x] Motion VSL + VSL.md; how-it-works frames; feature loops; comparison; FAQ; sticky CTA; footer wordmark
+- [x] Explainer film (video/, html-explainer-video engine: film.html/js/css + looks/snapsolve.css; muted, type-led, draft clock + holds.py; 34 s) → public/vsl.mp4 (16:9, desktop) + public/vsl-square.mp4 (1:1, phones) + .jpg posters; LazyVsl plays it, Vsl.tsx is the fallback. Re-render: `node video/engine/render.mjs video/film.html --whole --fps 30 --scale 1 --shape 16:9|1:1 --out …`, then ffmpeg crf 25. Motion VSL + VSL.md; how-it-works frames; feature loops; comparison; FAQ; sticky CTA; footer wordmark
 - [x] Share image + Share button per solution
 - [x] prefers-reduced-motion respected (CSS + useReducedMotion)
 - [~] Lighthouse mobile 95+ on "/": was 91 live, now 93–97 live (LCP 2.0 s); what is left is Kwop flow.js + hydration. Fixed: animation engine lazy-loaded (LazyMotion `m`), count-up without the engine, title font `display: optional`

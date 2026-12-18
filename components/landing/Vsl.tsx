@@ -153,8 +153,8 @@ function Scene({ i }: { i: number }) {
 }
 
 // Motion-design VSL in HTML/CSS/JS: 7 quick scenes (30 s) with a slow camera move, looping like a muted video.
-// public/vsl.mp4 replaces it when it exists.
-export function Vsl({ hasVideo }: { hasVideo?: boolean }) {
+// The fallback: public/vsl.mp4 (the explainer film, see video/) replaces it when it exists (LazyVsl).
+export function Vsl() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
@@ -189,13 +189,6 @@ export function Vsl({ hasVideo }: { hasVideo?: boolean }) {
     acc += SCENES[k].d;
   }
   if (reduce) idx = 6;
-
-  if (hasVideo)
-    return (
-      <div className="overflow-hidden rounded-[24px] ring-1 ring-white/10">
-        <video src="/vsl.mp4" autoPlay muted loop playsInline controls className="w-full" />
-      </div>
-    );
 
   return (
     <div ref={ref} className="relative overflow-hidden rounded-[24px] bg-night-2 ring-1 ring-white/10" data-testid="vsl">

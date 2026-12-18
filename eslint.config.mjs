@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     ".claude/**",
     "scripts/**",
-    "android/**",
+    "android/**", "video/**",
     "ios/**",
   ]),
 ]);
