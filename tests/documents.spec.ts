@@ -176,6 +176,12 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     expect((await pdf.body()).subarray(0, 4).toString()).toBe("%PDF");
 
     // extra attachments: a menu brochure (when one is current) and an own PDF; other files are refused
+    // a photo brochure made from this offer is ticked by default and can be previewed
+    const own = page.getByRole("checkbox", { name: "Angebotsbroschüre mit Fotos" });
+    await expect(own).toBeChecked();
+    const ownPdf1 = await page.request.get(page.url().split("?")[0] + "/broschuere");
+    expect(ownPdf1.headers()["content-type"]).toBe("application/pdf");
+    expect((await ownPdf1.body()).subarray(0, 4).toString()).toBe("%PDF");
     // the brochure of a menu named in the offer is ticked already and listed first; others are not
     const brochure = page.getByRole("checkbox", { name: /^Broschüre Aperitivo/ });
     const hasBrochure = (await brochure.count()) > 0;
@@ -197,6 +203,7 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     const names = mail.attachments.map((a) => a.filename);
     expect(names).toContain(`Angebot-${number}.pdf`);
     expect(names).toContain("Individuelles Angebot.pdf");
+    expect(names).toContain(`Angebot-${number}-Broschuere.pdf`);
     if (hasBrochure) {
       const att = mail.attachments.find((a) => /^al-sole-[a-z0-9-]+\.pdf$/.test(a.filename ?? ""));
       expect(att?.content.subarray(0, 5).toString()).toBe("%PDF-");

@@ -18,7 +18,10 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "4mb" },
   },
   // menu brochures are attached to e-mails from the document page
-  outputFileTracingIncludes: { "/admin/dokumente/[id]": ["./public/broschueren/*.pdf"] },
+  outputFileTracingIncludes: {
+    "/admin/dokumente/[id]": ["./public/broschueren/*.pdf", "./public/angebot-fotos/*"],
+    "/admin/dokumente/[id]/broschuere": ["./public/angebot-fotos/*"],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

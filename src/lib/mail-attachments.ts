@@ -2,6 +2,8 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { currentBrochures } from "./brochures";
+import { getDocument, sellerSnapshot } from "./documents";
+import { offerBrochureFilename, renderOfferBrochure } from "./offer-brochure-pdf";
 import type { Attachment } from "./email";
 import { siteUrl } from "./format";
 import { getPublishedPackages } from "./packages";
@@ -24,6 +26,14 @@ export async function brochureAttachments(slugs: string[]): Promise<Result> {
     files.push({ filename: path.basename(b.href), content, contentType: "application/pdf" });
   }
   return { ok: true, files };
+}
+
+/** The photo brochure made from the offer itself (its title, text, positions and prices). */
+export async function offerBrochureAttachment(id: string): Promise<Result> {
+  const doc = await getDocument(id);
+  if (!doc || doc.row.kind !== "offer") return { ok: false, error: "Angebotsbroschüre nur für Angebote." };
+  const pdf = await renderOfferBrochure(doc.row, await sellerSnapshot());
+  return { ok: true, files: [{ filename: offerBrochureFilename(doc.row), content: Buffer.from(pdf), contentType: "application/pdf" }] };
 }
 
 /** A file from /public: from the deployment bundle, or else from the site itself. */

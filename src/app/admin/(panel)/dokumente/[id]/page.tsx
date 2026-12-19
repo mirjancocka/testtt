@@ -199,6 +199,16 @@ export default async function DocumentPage({ params, searchParams }: { params: P
                 </div>
                 <fieldset className="rounded-lg border border-sand p-4">
                   <legend className="px-1 text-sm font-semibold">Zusätzlich anhängen</legend>
+                  {d.kind === "offer" && (
+                    <div className="mb-3 border-b border-sand pb-3">
+                      <label className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" name="offerBrochure" value="1" defaultChecked className="size-4 accent-terracotta" />
+                        <span>Angebotsbroschüre mit Fotos</span>
+                        <a href={`/admin/dokumente/${d.id}/broschuere`} target="_blank" rel="noopener" className="text-ink-soft underline underline-offset-2">ansehen<span className="sr-only"> (Angebotsbroschüre, PDF)</span></a>
+                      </label>
+                      <p className="field-hint mt-1">Wird aus diesem Angebot erstellt: Titel, Einleitung, Positionen, Preise und Schlusstext.</p>
+                    </div>
+                  )}
                   {brochures.length > 0 ? (
                     <ul className="grid gap-2">
                       {brochures.map((b) => (
