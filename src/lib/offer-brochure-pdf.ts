@@ -87,11 +87,17 @@ function wrap(font: PDFFont, size: number, text: string, width: number): string[
 
 /** "Name\nVorspeisen: a, b; Hauptgang: c" → heading plus titled sections of dishes. */
 export function parseItem(description: string): { heading: string; sections: { title: string | null; dishes: string[] }[] } {
-  const [first, ...rest] = description.split("\n");
+  let [first, ...rest] = description.split("\n");
+  // one line written as "Menu name: Section: dishes; Section: dishes" – the name comes first
+  const oneLine = !rest.length && first.match(/^([^:;]{2,60}):\s*([^:;]{2,40}:.*)$/);
+  if (oneLine) [first, rest] = [oneLine[1], [oneLine[2]]];
+  // "· 7 %" style VAT notes pasted into the text are shown elsewhere
+  rest = rest.map((r) => r.replace(/\s*·\s*\d+\s*%\s*$/, ""));
+  first = first.replace(/\s*·\s*\d+\s*%\s*$/, "");
   const sections: { title: string | null; dishes: string[] }[] = [];
   for (const seg of rest.join("\n").split(/\n|;\s*/).map((s) => s.trim()).filter(Boolean)) {
     const m = seg.match(/^([^:]{2,40}):\s*(.+)$/);
-    const dishes = (m ? m[2] : seg).split(/,\s+(?![^()]*\))/).map((d) => d.trim()).filter(Boolean);
+    const dishes = (m ? m[2] : seg).split(/,\s+(?![^()]*\))/).map((d) => d.trim()).filter(Boolean).map((d) => d[0].toUpperCase() + d.slice(1));
     if (m) sections.push({ title: m[1].trim(), dishes });
     else if (sections.length && sections[sections.length - 1].title === null) sections[sections.length - 1].dishes.push(...dishes);
     else sections.push({ title: null, dishes });

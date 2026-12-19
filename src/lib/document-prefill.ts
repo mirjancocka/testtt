@@ -35,7 +35,7 @@ export async function newDocumentValues(kind: "offer" | "invoice", enquiryId?: s
     serviceDate: "",
     dueDate: "",
     validUntil: "",
-    pricesGross: true,
+    pricesGross: false,
     items: [],
   };
   let guests: number | null = null;
@@ -50,7 +50,7 @@ export async function newDocumentValues(kind: "offer" | "invoice", enquiryId?: s
       customerPostalCode: e.postal_code ?? "",
       customerCity: e.city ?? "",
       customerEmail: e.email,
-      pricesGross: !e.company,
+      pricesGross: false,
       serviceDate: e.event_date ? de(e.event_date) : "",
       title: ["Catering", e.occasion ? labelFor(OCCASIONS, e.occasion) : null, e.event_date ? `am ${de(e.event_date)}` : null, e.guests ? `für ${e.guests} Personen` : null]
         .filter(Boolean)

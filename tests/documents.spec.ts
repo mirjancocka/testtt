@@ -157,6 +157,9 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     await page.getByLabel("Name *").fill("Erika Kundin");
     await page.getByLabel("E-Mail").fill("kundin@example.test");
     await page.getByLabel("Betreff").fill("Catering Geburtstag");
+    // prices are entered as net by default; VAT is added on top
+    await expect(page.getByLabel("Preise eingeben als")).toHaveValue("net");
+    await page.getByLabel("Preise eingeben als").selectOption("gross");
     await page.getByRole("button", { name: "+ Position" }).click();
     const pos1 = page.getByRole("listitem", { name: "Position 1" });
     await pos1.getByLabel("Beschreibung").fill("Aperitivo für den Empfang");
