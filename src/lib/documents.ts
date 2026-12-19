@@ -34,6 +34,7 @@ export type DocumentRow = {
   status: DocStatus;
   enquiry_id: string | null;
   enquiry_reference: string | null;
+  enquiry_package_id: string | null;
   source_id: string | null;
   source_number: string | null;
   token: string;
@@ -91,7 +92,7 @@ export type DocumentInput = {
 
 const COLS = (sql: ReturnType<typeof db>) => sql`
   d.*, to_char(d.issue_date, 'YYYY-MM-DD') as issue_date, to_char(d.due_date, 'YYYY-MM-DD') as due_date,
-  to_char(d.valid_until, 'YYYY-MM-DD') as valid_until, e.reference as enquiry_reference, s.number as source_number`;
+  to_char(d.valid_until, 'YYYY-MM-DD') as valid_until, e.reference as enquiry_reference, e.package_id as enquiry_package_id, s.number as source_number`;
 
 const FROM = (sql: ReturnType<typeof db>) => sql`
   from documents d left join enquiries e on e.id = d.enquiry_id left join documents s on s.id = d.source_id`;

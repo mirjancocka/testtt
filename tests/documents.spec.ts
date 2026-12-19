@@ -159,7 +159,7 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     await page.getByLabel("Betreff").fill("Catering Geburtstag");
     await page.getByRole("button", { name: "+ Position" }).click();
     const pos1 = page.getByRole("listitem", { name: "Position 1" });
-    await pos1.getByLabel("Beschreibung").fill("Mediterranes Buffet");
+    await pos1.getByLabel("Beschreibung").fill("Aperitivo für den Empfang");
     await pos1.getByLabel("Menge").fill("40");
     await pos1.getByLabel("Einzelpreis (€)").fill("29,50");
     await page.getByRole("button", { name: "+ Lieferung" }).click();
@@ -176,9 +176,15 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     expect((await pdf.body()).subarray(0, 4).toString()).toBe("%PDF");
 
     // extra attachments: a menu brochure (when one is current) and an own PDF; other files are refused
-    const brochure = page.getByRole("checkbox", { name: /^Broschüre / }).first();
+    // the brochure of a menu named in the offer is ticked already and listed first; others are not
+    const brochure = page.getByRole("checkbox", { name: /^Broschüre Aperitivo/ });
     const hasBrochure = (await brochure.count()) > 0;
-    if (hasBrochure) await brochure.check();
+    if (hasBrochure) {
+      await expect(brochure).toBeChecked();
+      await expect(page.getByRole("checkbox", { name: /^Broschüre / }).first()).toHaveAccessibleName(/Aperitivo/);
+      await expect(page.getByText("passt zum Angebot")).toBeVisible();
+      for (const other of await page.getByRole("checkbox", { name: /^Broschüre (?!Aperitivo)/ }).all()) await expect(other).not.toBeChecked();
+    }
     const ownPdf = page.getByLabel("Eigene PDF (z. B. individuelles Angebot)");
     await ownPdf.setInputFiles({ name: "notiz.txt", mimeType: "text/plain", buffer: Buffer.from("keine pdf") });
     await page.getByRole("button", { name: "Angebot senden" }).click();

@@ -10,7 +10,7 @@ import { computeTotals, euroDe, qtyDe } from "@/lib/document-math";
 import { editorContext, valuesFromRow } from "@/lib/document-prefill";
 import { documentLink, getDocument } from "@/lib/documents";
 import { mailTransport } from "@/lib/email";
-import { currentBrochures } from "@/lib/brochures";
+import { brochuresForOffer, currentBrochures } from "@/lib/brochures";
 import { getPublishedPackages } from "@/lib/packages";
 import { dateDe, dateTimeDe } from "@/lib/format";
 
@@ -73,7 +73,9 @@ export default async function DocumentPage({ params, searchParams }: { params: P
   }
 
   const [mail, transport, packages] = await Promise.all([defaultMail(d), mailTransport(), getPublishedPackages()]);
-  const brochures = currentBrochures(packages);
+  const allBrochures = currentBrochures(packages);
+  const matching = d.kind === "offer" ? brochuresForOffer(d, allBrochures) : [];
+  const brochures = [...allBrochures].sort((a, b) => Number(matching.includes(b.slug)) - Number(matching.includes(a.slug)));
   const totals = computeTotals(d.items, d.prices_gross, d.small_business);
   const link = documentLink(d);
   const statusButtons: { status: string; label: string }[] =
@@ -202,15 +204,21 @@ export default async function DocumentPage({ params, searchParams }: { params: P
                       {brochures.map((b) => (
                         <li key={b.slug}>
                           <label className="flex items-center gap-2 text-sm">
-                            <input type="checkbox" name="brochure" value={b.slug} className="size-4 accent-terracotta" />
-                            <span>Broschüre {b.name}</span>
-                            <a href={b.href} target="_blank" rel="noopener" className="text-ink-soft underline underline-offset-2">ansehen</a>
+                            <input type="checkbox" name="brochure" value={b.slug} defaultChecked={matching.includes(b.slug)} className="size-4 accent-terracotta" />
+                            <span>
+                              Broschüre {b.name}
+                              {matching.includes(b.slug) && <span className="ml-2 rounded-full bg-linen px-2 py-0.5 text-xs text-ink-soft">passt zum Angebot</span>}
+                            </span>
+                            <a href={b.href} target="_blank" rel="noopener" className="text-ink-soft underline underline-offset-2">ansehen<span className="sr-only"> (Broschüre {b.name}, PDF)</span></a>
                           </label>
                         </li>
                       ))}
                     </ul>
                   ) : (
                     <p className="text-sm text-ink-soft">Keine aktuelle Menü-Broschüre vorhanden.</p>
+                  )}
+                  {matching.length > 0 && (
+                    <p className="field-hint mt-2">Die passende Broschüre ist schon ausgewählt. Haken entfernen, wenn sie nicht mitgeschickt werden soll.</p>
                   )}
                   <div className="mt-4">
                     <label htmlFor="extraPdf" className="field-label">Eigene PDF (z. B. individuelles Angebot)</label>
