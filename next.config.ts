@@ -12,7 +12,13 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   // several root layouts (site, admin, blog articles) → unmatched URLs use app/global-not-found.tsx
-  experimental: { globalNotFound: true },
+  experimental: {
+    globalNotFound: true,
+    // the send form can carry an uploaded PDF (Vercel caps requests at 4.5 MB)
+    serverActions: { bodySizeLimit: "4mb" },
+  },
+  // menu brochures are attached to e-mails from the document page
+  outputFileTracingIncludes: { "/admin/dokumente/[id]": ["./public/broschueren/*.pdf"] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

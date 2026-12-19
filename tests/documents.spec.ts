@@ -175,10 +175,26 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     expect(pdf.headers()["content-type"]).toBe("application/pdf");
     expect((await pdf.body()).subarray(0, 4).toString()).toBe("%PDF");
 
+    // extra attachments: a menu brochure (when one is current) and an own PDF; other files are refused
+    const brochure = page.getByRole("checkbox", { name: /^Broschüre / }).first();
+    const hasBrochure = (await brochure.count()) > 0;
+    if (hasBrochure) await brochure.check();
+    const ownPdf = page.getByLabel("Eigene PDF (z. B. individuelles Angebot)");
+    await ownPdf.setInputFiles({ name: "notiz.txt", mimeType: "text/plain", buffer: Buffer.from("keine pdf") });
+    await page.getByRole("button", { name: "Angebot senden" }).click();
+    await expect(page.getByText("„notiz.txt“ ist keine PDF-Datei.")).toBeVisible();
+    await ownPdf.setInputFiles({ name: "Individuelles Angebot.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n% test\n") });
+
     await page.getByRole("button", { name: "Angebot senden" }).click();
     await expect(page.getByText("Gesendet an kundin@example.test.")).toBeVisible();
     const mail = await waitForMail("kundin@example.test", new RegExp(number));
-    expect(mail.attachments.map((a) => a.filename)).toContain(`Angebot-${number}.pdf`);
+    const names = mail.attachments.map((a) => a.filename);
+    expect(names).toContain(`Angebot-${number}.pdf`);
+    expect(names).toContain("Individuelles Angebot.pdf");
+    if (hasBrochure) {
+      const att = mail.attachments.find((a) => /^al-sole-[a-z0-9-]+\.pdf$/.test(a.filename ?? ""));
+      expect(att?.content.subarray(0, 5).toString()).toBe("%PDF-");
+    }
     expect(mail.attachments[0].content.subarray(0, 4).toString()).toBe("%PDF");
     const link = mail.text!.match(/https?:\/\/\S+\/dokument\/[A-Za-z0-9_-]+/)![0];
 

@@ -10,6 +10,8 @@ import { computeTotals, euroDe, qtyDe } from "@/lib/document-math";
 import { editorContext, valuesFromRow } from "@/lib/document-prefill";
 import { documentLink, getDocument } from "@/lib/documents";
 import { mailTransport } from "@/lib/email";
+import { currentBrochures } from "@/lib/brochures";
+import { getPublishedPackages } from "@/lib/packages";
 import { dateDe, dateTimeDe } from "@/lib/format";
 
 export const metadata = { title: "Dokument" };
@@ -70,7 +72,8 @@ export default async function DocumentPage({ params, searchParams }: { params: P
     );
   }
 
-  const [mail, transport] = await Promise.all([defaultMail(d), mailTransport()]);
+  const [mail, transport, packages] = await Promise.all([defaultMail(d), mailTransport(), getPublishedPackages()]);
+  const brochures = currentBrochures(packages);
   const totals = computeTotals(d.items, d.prices_gross, d.small_business);
   const link = documentLink(d);
   const statusButtons: { status: string; label: string }[] =
@@ -192,6 +195,38 @@ export default async function DocumentPage({ params, searchParams }: { params: P
                   <p className="field-hint">{"{link}"} wird durch den Kundenlink ersetzt. Das PDF wird angehängt.</p>
                   <FieldError name="text" />
                 </div>
+                <fieldset className="rounded-lg border border-sand p-4">
+                  <legend className="px-1 text-sm font-semibold">Zusätzlich anhängen</legend>
+                  {brochures.length > 0 ? (
+                    <ul className="grid gap-2">
+                      {brochures.map((b) => (
+                        <li key={b.slug}>
+                          <label className="flex items-center gap-2 text-sm">
+                            <input type="checkbox" name="brochure" value={b.slug} className="size-4 accent-terracotta" />
+                            <span>Broschüre {b.name}</span>
+                            <a href={b.href} target="_blank" rel="noopener" className="text-ink-soft underline underline-offset-2">ansehen</a>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-ink-soft">Keine aktuelle Menü-Broschüre vorhanden.</p>
+                  )}
+                  <div className="mt-4">
+                    <label htmlFor="extraPdf" className="field-label">Eigene PDF (z. B. individuelles Angebot)</label>
+                    <input
+                      id="extraPdf"
+                      name="extraPdf"
+                      type="file"
+                      accept="application/pdf,.pdf"
+                      multiple
+                      aria-describedby="extraPdf-hint"
+                      className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-linen file:px-3 file:py-2 file:font-semibold"
+                    />
+                    <p id="extraPdf-hint" className="field-hint">Bis zu 3 PDFs, zusammen höchstens 3,5 MB.</p>
+                    <FieldError name="extraPdf" />
+                  </div>
+                </fieldset>
                 <SubmitButton>{d.sent_at ? "Erneut senden" : `${label} senden`}</SubmitButton>
               </ActionForm>
             </section>

@@ -19,3 +19,11 @@ export function brochureFor(pkg: Package): { href: string; sizeKb: number } | nu
   if (fields(s) !== fields(pkg)) return null;
   return { href: b.file, sizeKb: Math.round(b.bytes / 1024) };
 }
+
+/** Brochures that are current for the given menus, for attaching to e-mails. */
+export function currentBrochures(packages: Package[]): { slug: string; name: string; href: string; sizeKb: number }[] {
+  return packages.flatMap((p) => {
+    const b = brochureFor(p);
+    return b ? [{ slug: p.slug, name: p.name, ...b }] : [];
+  });
+}

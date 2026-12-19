@@ -3,7 +3,7 @@ import { db } from "./db";
 import { euroDe } from "./document-math";
 import { renderDocumentPdf, pdfFilename } from "./document-pdf";
 import { documentLink, getDocument, logDocEvent, replacedInvoiceStorno, sellerSnapshot, type DocumentRow } from "./documents";
-import { deliverMail } from "./email";
+import { deliverMail, type Attachment } from "./email";
 import { getSettings } from "./settings";
 
 const fmt = (iso: string | null) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("de-DE") : "");
@@ -38,7 +38,7 @@ export async function defaultMail(doc: DocumentRow) {
 }
 
 /** Renders the PDF and e-mails it. The document must be finalized. */
-export async function sendDocument(id: string, to: string, subject: string, text: string, actor: string) {
+export async function sendDocument(id: string, to: string, subject: string, text: string, actor: string, extra: Attachment[] = []) {
   const doc = await getDocument(id);
   if (!doc || doc.row.status === "draft") return { ok: false as const, error: "Bitte das Dokument zuerst abschließen." };
   const row = doc.row;
@@ -57,14 +57,14 @@ export async function sendDocument(id: string, to: string, subject: string, text
     text: body,
     buttonLabel: () => (row.kind === "offer" ? "Angebot ansehen & annehmen" : "Rechnung online ansehen"),
     replyTo: s.email ?? undefined,
-    attachments: [{ filename: pdfFilename(row), content: Buffer.from(pdf), contentType: "application/pdf" }, ...stornoAttachment],
+    attachments: [{ filename: pdfFilename(row), content: Buffer.from(pdf), contentType: "application/pdf" }, ...stornoAttachment, ...extra],
   });
   if (!res.ok) {
     await logDocEvent(id, actor, `E-Mail an ${to} fehlgeschlagen: ${res.error.slice(0, 160)}`);
     return { ok: false as const, error: res.error };
   }
   await db()`update documents set sent_at = now(), customer_email = coalesce(customer_email, ${to}), updated_at = now() where id = ${id}`;
-  await logDocEvent(id, actor, `Per E-Mail an ${to} gesendet`);
+  await logDocEvent(id, actor, `Per E-Mail an ${to} gesendet${extra.length ? ` (mit ${extra.map((a) => a.filename).join(", ")})` : ""}`);
   if (row.enquiry_id) {
     await db()`insert into enquiry_events (enquiry_id, actor, type, detail)
       values (${row.enquiry_id}, ${actor}, 'document', ${`${row.kind === "offer" ? "Angebot" : "Rechnung"} ${row.number} an ${to} gesendet`})`;
