@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Buffet Mediterraneo – Al Sole Catering</title>
+<style>
+@font-face{font-family:Bodoni;src:url(../../brochures/source/bodoni.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:Fraunces;src:url(../../brochures/source/fraunces.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(../../brochures/source/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic}
+@font-face{font-family:Figtree;src:url(../../brochures/source/figtree.woff2) format("woff2");font-weight:300 900;unicode-range:U+0000-00FF,U+2013-2022,U+20AC}
+@font-face{font-family:Figtree;src:url(../../brochures/source/figtree-ext.woff2) format("woff2");font-weight:300 900}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#fbf6ee;--linen:#f3eadb;--sand:#e6d7bf;--ink:#2b2119;--soft:#5a4a3c;--terra:#b8492a;--saf:#e8a33d;--olive:#5b6634;--sea:#2f5d62}
+html,body{background:var(--cream);color:var(--ink);font-family:Figtree,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:var(--cream)}
+.page:last-child{page-break-after:auto}
+.img{background-size:cover;background-position:center}
+
+/* page 1 */
+.hero{position:absolute;inset:0 0 auto 0;height:162mm;background:url(../../brochures/source/img/mediterranes-buffet-garnelen-calamari.jpg) center 55%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,33,25,.62) 0%,rgba(43,33,25,0) 26%,rgba(43,33,25,0) 42%,rgba(43,33,25,.75) 70%,rgba(43,33,25,.96) 100%)}
+.topbar{position:absolute;z-index:2;left:14mm;right:14mm;top:11mm;display:flex;justify-content:space-between;align-items:center;color:var(--cream)}
+.logo{font-family:Bodoni;font-size:9.5mm;line-height:1}
+.logo small{display:block;font-family:Figtree;font-weight:700;font-size:2.5mm;letter-spacing:1.4mm;text-transform:uppercase;margin-top:1.6mm;opacity:.9}
+.pill{background:var(--saf);color:var(--ink);font-weight:800;font-size:2.9mm;letter-spacing:.6mm;text-transform:uppercase;padding:2.2mm 4mm;border-radius:99mm}
+.herotext{position:absolute;z-index:2;left:14mm;right:14mm;bottom:141mm;color:var(--cream);text-shadow:0 .4mm 2mm rgba(0,0,0,.35)}
+.kicker{font-weight:700;font-size:3mm;letter-spacing:1.2mm;text-transform:uppercase;color:var(--saf)}
+h1{font-family:Fraunces;font-weight:500;font-size:16mm;line-height:1;margin-top:2.5mm;letter-spacing:-.3mm}
+h1 em{font-style:italic;color:var(--saf)}
+.sum{font-family:Fraunces;font-style:italic;font-size:5mm;line-height:1.35;margin-top:3mm;max-width:165mm;opacity:.95}
+.offer{position:absolute;left:14mm;right:14mm;top:170mm;display:flex;align-items:center;gap:7mm}
+.pricebox{background:var(--ink);color:var(--cream);border-radius:4mm;padding:4.5mm 6mm;flex:none}
+.pricebox .from{font-size:3mm;font-weight:700;letter-spacing:.8mm;text-transform:uppercase;color:var(--saf)}
+.pricebox .p{font-family:Fraunces;font-weight:600;font-size:12mm;line-height:1.05}
+.pricebox .u{font-size:3mm;opacity:.85}
+.meta{flex:1}
+.meta .g{font-family:Fraunces;font-weight:600;font-size:6.4mm;color:var(--sea)}
+.meta .n{font-size:3.3mm;color:var(--soft);margin-top:1mm;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:1.8mm;margin-top:3mm}
+.chip{background:rgba(91,102,52,.12);color:#434c25;font-weight:700;font-size:2.8mm;padding:1.4mm 3mm;border-radius:99mm}
+.gallery{position:absolute;left:14mm;right:14mm;top:207mm;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:4mm;height:50mm}
+.gallery div{border-radius:4mm}
+.strip{position:absolute;left:0;right:0;bottom:0;height:30mm;background:var(--ink);color:var(--cream);display:flex;align-items:center;padding:0 14mm;gap:8mm}
+.strip .facts{flex:1;display:grid;grid-template-columns:repeat(3,auto);gap:2mm 8mm}
+.fact b{display:block;font-family:Fraunces;font-weight:600;font-size:5.4mm;color:var(--saf);line-height:1.1}
+.fact span{font-size:2.9mm;opacity:.85}
+.strip .web{text-align:right;font-weight:800;font-size:4.2mm;line-height:1.35}
+.strip .web span{display:block;font-weight:500;font-size:3.2mm;opacity:.85}
+
+/* page 2 */
+.p2{position:absolute;left:0;right:0;top:0;bottom:40mm;display:flex;flex-direction:column;padding-bottom:6mm}
+.p2head{padding:14mm 14mm 0;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
+.p2head .k{font-weight:700;font-size:3mm;letter-spacing:1.2mm;text-transform:uppercase;color:var(--terra)}
+.p2head h2{font-family:Fraunces;font-weight:500;font-size:11mm;line-height:1;margin-top:2mm}
+.p2head .note{font-size:3mm;color:var(--soft);text-align:right;line-height:1.45;white-space:nowrap}
+.menu{margin:7mm 14mm 0;background:#fff;border:.3mm solid var(--sand);border-radius:5mm;padding:7mm 8mm 6mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm 10mm}
+.course h3{font-weight:800;color:var(--olive);font-size:2.9mm;letter-spacing:.5mm;text-transform:uppercase;margin-bottom:2mm;display:flex;align-items:center;gap:2.4mm}
+.course h3::after{content:"";flex:1;height:.3mm;background:var(--sand)}
+.course ul{list-style:none;font-size:3.7mm;line-height:1.45}
+.course li{padding-left:4.2mm;position:relative;margin-bottom:1.1mm}
+.course li::before{content:"";position:absolute;left:0;top:1.95mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--saf)}
+.course li small{display:inline-block;margin-left:1.2mm;font-size:2.6mm;font-weight:700;color:#434c25;background:rgba(91,102,52,.12);padding:.3mm 1.8mm;border-radius:99mm;vertical-align:.2mm}
+.col{display:flex;flex-direction:column;gap:5mm}
+.dessertpic{flex:1;min-height:20mm;border-radius:4mm;background-image:url(../../brochures/source/img/dessert-im-glas-mit-physalis.jpg)}
+.menu .foot{grid-column:1/-1;border-top:.3mm dashed var(--sand);padding-top:4mm;margin-top:2mm;display:flex;justify-content:space-between;align-items:baseline;gap:6mm;font-size:3.2mm;color:var(--soft)}
+.menu .foot b{font-family:Fraunces;font-weight:600;font-size:6mm;color:var(--sea)}
+.band{margin:7mm 14mm 0;display:grid;grid-template-columns:1.2fr 1fr;gap:7mm}
+h4{font-family:Fraunces;font-weight:600;font-size:5.4mm}
+.steps ol{list-style:none;margin-top:3mm;display:grid;gap:2.8mm}
+.steps li{display:flex;gap:3.4mm;align-items:flex-start;font-size:3.2mm;line-height:1.4;color:var(--soft)}
+.steps li b{color:var(--ink);display:block;font-size:3.4mm}
+.num{flex:none;width:7mm;height:7mm;border-radius:50%;background:var(--olive);color:var(--cream);font-weight:800;font-size:3.4mm;display:grid;place-items:center}
+.good{background:var(--linen);border-radius:4mm;padding:5mm 5.5mm}
+.good ul{list-style:none;margin-top:2.6mm;display:grid;gap:2mm}
+.good li{font-size:3.15mm;line-height:1.4;color:var(--soft);padding-left:5mm;position:relative}
+.good li::before{content:"✓";position:absolute;left:0;color:var(--olive);font-weight:800}
+.venue{flex:1;min-height:26mm;margin:7mm 14mm 0;border-radius:5mm;overflow:hidden;position:relative;background:url(../../brochures/source/img/festsaal-eingedeckt-am-wasser.jpg) center 60%/cover;display:flex;align-items:flex-end}
+.venue::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,15,11,.88) 0%,rgba(20,15,11,.6) 45%,rgba(20,15,11,.2) 80%)}
+.venue div{position:relative;z-index:1;padding:5mm 6mm;color:var(--cream);max-width:110mm}
+.venue p{font-size:3.1mm;line-height:1.45;margin-top:1.2mm;opacity:.95}
+.small{margin:3.5mm 14mm 0;font-size:2.6mm;color:var(--soft);opacity:.85}
+.contact{position:absolute;left:0;right:0;bottom:0;height:40mm;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:8mm;padding:0 14mm}
+.cta .k{font-weight:700;font-size:2.9mm;letter-spacing:1mm;text-transform:uppercase;color:var(--saf)}
+.cta h5{font-family:Fraunces;font-weight:500;font-size:7.6mm;line-height:1.1;margin-top:1.2mm}
+.cta .a{font-size:3.2mm;opacity:.85;margin-top:1.6mm}
+.reach{text-align:right;display:grid;gap:1.4mm}
+.reach b{font-weight:800;font-size:5mm}
+.reach span{font-size:3.4mm;opacity:.9}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="hero"></div>
+  <div class="topbar"><div class="logo">Al Sole<small>Catering · Wedel</small></div><div class="pill">Ihr Catering-Angebot</div></div>
+  <div class="herotext">
+    <div class="kicker">Catering für Wedel, Hamburg &amp; Umgebung</div>
+    <h1>Buffet <em>Mediterraneo</em></h1>
+    <p class="sum">Warmes und kaltes Buffet zum Selbstbedienen – für Feiern, bei denen alle ins Gespräch kommen sollen.</p>
+  </div>
+  <div class="offer">
+    <div class="pricebox"><div class="from">Pro Person</div><div class="p">60,00 €</div><div class="u">inkl. 7 % MwSt.</div></div>
+    <div class="meta">
+      <div class="g">Ab 25 Gästen</div>
+      <div class="n">Frisch zubereitet von Al Sole am Strandbaddamm in Wedel und zu Ihrer Feier geliefert. Gerichte und Mengen passen wir gern an Ihr Fest an.</div>
+      <div class="chips"><span class="chip">vegetarisch möglich</span><span class="chip">vegan möglich</span></div>
+    </div>
+  </div>
+  <div class="gallery">
+    <div class="img" style="background-image:url(../../brochures/source/img/vitello-tonnato-buffet.jpg)"></div>
+    <div class="img" style="background-image:url(../../brochures/source/img/frittierte-calamari-und-sardellen.jpg)"></div>
+    <div class="img" style="background-image:url(../../brochures/source/img/gegrillte-garnelen-buffet.jpg)"></div>
+  </div>
+  <div class="strip">
+    <div class="facts">
+      <div class="fact"><b>3 Gänge</b><span>Vorspeisen, warmes Buffet, Dessert</span></div>
+      <div class="fact"><b>15 Gerichte</b><span>inkl. vegetarischem Hauptgericht</span></div>
+      <div class="fact"><b>Hamburg</b><span>&amp; Kreis Pinneberg</span></div>
+    </div>
+    <div class="web">alsolecatering.de<span>04103 9238406</span></div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="p2">
+    <div class="p2head">
+      <div><div class="k">Das Menü · Buffet</div><h2>Buffet Mediterraneo</h2></div>
+      <div class="note">Stand: Dezember 2026<br>Preis pro Person inkl. 7 % MwSt.</div>
+    </div>
+    <div class="menu">
+      <div class="col">
+        <div class="course">
+          <h3>Vorspeisen-Buffet</h3>
+          <ul>
+            <li>Vitello tonnato</li>
+            <li>Parmaschinken</li>
+            <li>Rinderschinken</li>
+            <li>Tomate-Mozzarella mit Pesto</li>
+            <li>Gegrilltes Gemüse</li>
+            <li>Gratinierte Aubergine und Champignons</li>
+            <li>Carpaccio vom Rind</li>
+            <li>Fritto misto mit Calamari und Garnelen</li>
+          </ul>
+        </div>
+        <div class="dessertpic img"></div>
+      </div>
+      <div class="col">
+        <div class="course">
+          <h3>Warmes Buffet</h3>
+          <ul>
+            <li>Saltimbocca vom Rind mit Salbei-Pinienkern-Sauce</li>
+            <li>Lachs aus dem Ofen mit Zitronensauce</li>
+            <li>Rosmarinkartoffeln</li>
+            <li>Brokkoli-Karotten-Gemüse</li>
+            <li>Ravioli mit Ricotta-Spinat-Füllung in Kräutersauce <small>vegetarisch</small></li>
+          </ul>
+        </div>
+        <div class="course">
+          <h3>Dessert</h3>
+          <ul>
+            <li>Tiramisu</li>
+            <li>Panna cotta mit Fruchtcreme</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot"><span>Ab 25 Gästen · vegetarische und vegane Varianten möglich</span><span><b>60,00 €</b> pro Person inkl. 7 % MwSt.</span></div>
+    </div>
+    <div class="band">
+      <div class="steps">
+        <h4>Die nächsten Schritte</h4>
+        <ol>
+          <li><span class="num">1</span><span><b>Eckdaten bestätigen</b>Datum, Gästezahl, Ort und besondere Ernährungswünsche.</span></li>
+          <li><span class="num">2</span><span><b>Schriftliches Angebot erhalten</b>Gerichte, Mengen und Leistungen übersichtlich aufgeführt.</span></li>
+          <li><span class="num">3</span><span><b>Genießen</b>Wir kochen, liefern und bauen auf Wunsch auf – Sie feiern.</span></li>
+        </ol>
+      </div>
+      <div class="good">
+        <h4>Gut zu wissen</h4>
+        <ul>
+          <li>Lieferung in ganz Hamburg, im Kreis Pinneberg auf Anfrage</li>
+          <li>Lieferung, Aufbau, Geschirr und Personal stimmen wir im Angebot ab</li>
+          <li>Allergeninformationen zu jedem Angebot</li>
+        </ul>
+      </div>
+    </div>
+    <div class="venue"><div><h4>Oder feiern Sie bei uns</h4><p>Unser Saal am Wasser am Strandbaddamm in Wedel – für Hochzeiten, Geburtstage und Firmenfeiern.</p></div></div>
+    <p class="small">Fotos: Beispiele aus unserer Küche. Maßgeblich sind Speisen, Preise und Leistungen in Ihrem schriftlichen Angebot.</p>
+  </div>
+  <div class="contact">
+    <div class="cta">
+      <div class="k">Wir freuen uns auf Ihre Nachricht</div>
+      <h5>Erzählen Sie uns von Ihrem Fest.</h5>
+      <div class="a">Al Sole Catering · Strandbaddamm 3 · 22880 Wedel</div>
+    </div>
+    <div class="reach"><b>04103 9238406</b><span>info@alsole.de</span><span>alsolecatering.de</span></div>
+  </div>
+</section>
+
+</body>
+</html>
