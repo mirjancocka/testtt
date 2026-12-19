@@ -135,7 +135,9 @@ export async function sendDocumentAction(_: FormState, fd: FormData): Promise<Fo
   const { id, to, subject, text } = parsed.data;
   const uploads = await uploadedPdfs(fd.getAll("extraPdf"));
   if (!uploads.ok) return { errors: { extraPdf: uploads.error }, message: "Bitte Eingaben prüfen." };
-  const brochures = await brochureAttachments(fd.getAll("brochure").map(String));
+  // menu brochures go with offers only, never with invoices
+  const isInvoice = (await getDocument(id))?.row.kind === "invoice";
+  const brochures = await brochureAttachments(isInvoice ? [] : fd.getAll("brochure").map(String));
   if (!brochures.ok) return { message: `Nicht gesendet: ${brochures.error}` };
   const own = fd.get("offerBrochure") === "1" ? await offerBrochureAttachment(id) : { ok: true as const, files: [] };
   if (!own.ok) return { message: `Nicht gesendet: ${own.error}` };

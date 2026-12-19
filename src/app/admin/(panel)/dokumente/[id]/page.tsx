@@ -209,7 +209,7 @@ export default async function DocumentPage({ params, searchParams }: { params: P
                       <p className="field-hint mt-1">Wird aus diesem Angebot erstellt: Titel, Einleitung, Positionen, Preise und Schlusstext.</p>
                     </div>
                   )}
-                  {brochures.length > 0 ? (
+                  {d.kind === "offer" && (brochures.length > 0 ? (
                     <ul className="grid gap-2">
                       {brochures.map((b) => (
                         <li key={b.slug}>
@@ -226,11 +226,11 @@ export default async function DocumentPage({ params, searchParams }: { params: P
                     </ul>
                   ) : (
                     <p className="text-sm text-ink-soft">Keine aktuelle Menü-Broschüre vorhanden.</p>
-                  )}
+                  ))}
                   {matching.length > 0 && (
                     <p className="field-hint mt-2">Die passende Broschüre ist schon ausgewählt. Haken entfernen, wenn sie nicht mitgeschickt werden soll.</p>
                   )}
-                  <div className="mt-4">
+                  <div className={d.kind === "offer" ? "mt-4" : undefined}>
                     <label htmlFor="extraPdf" className="field-label">Eigene PDF (z. B. individuelles Angebot)</label>
                     <input
                       id="extraPdf"

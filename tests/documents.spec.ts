@@ -265,6 +265,9 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     await page.getByRole("button", { name: "Abschließen & Nummer vergeben" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Rechnung RE-\d{4}-\d{4}/);
     const invNumber = (await page.getByRole("heading", { level: 1 }).textContent())!.match(/RE-\d{4}-\d{4}/)![0];
+    // invoices offer no menu brochures or offer brochure, only own PDFs
+    await expect(page.getByRole("checkbox", { name: /Broschüre/ })).toHaveCount(0);
+    await expect(page.getByLabel("Eigene PDF (z. B. individuelles Angebot)")).toBeVisible();
     await page.getByRole("button", { name: "Rechnung senden" }).click();
     await expect(page.getByText("Gesendet an kundin@example.test.")).toBeVisible();
     const inv = await waitForMail("kundin@example.test", new RegExp(invNumber));
