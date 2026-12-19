@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, request as pwRequest, test, type Page } from "@playwright/test";
 import { simpleParser, type ParsedMail } from "mailparser";
 import { SMTPServer } from "smtp-server";
 import { testDb } from "./db";
@@ -214,6 +214,20 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
     expect(mail.attachments[0].content.subarray(0, 4).toString()).toBe("%PDF");
     const link = mail.text!.match(/https?:\/\/\S+\/dokument\/[A-Za-z0-9_-]+/)![0];
 
+    // tracking: the e-mail carries a 1×1 image; opening it and viewing the link are recorded
+    const pixel = String(mail.html ?? "").match(/<img src="(https?:\/\/[^"]+\/o\.gif)"/)?.[1];
+    expect(pixel).toBeTruthy();
+    const customer = await pwRequest.newContext();
+    const gif = await customer.get(new URL(page.url()).origin + new URL(pixel!).pathname);
+    expect(gif.headers()["content-type"]).toBe("image/gif");
+    await customer.get(new URL(page.url()).origin + new URL(link).pathname);
+    await customer.dispose();
+    await expect(async () => {
+      await page.reload();
+      await expect(page.locator("dt", { hasText: "E-Mail geöffnet" }).locator("+ dd")).toContainText("Ja,", { timeout: 1000 });
+      await expect(page.locator("dt", { hasText: "Online angesehen" }).locator("+ dd")).toContainText("Ja,", { timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
+
     // customer side
     const publicPath = new URL(link).pathname;
     await page.goto(publicPath);
@@ -235,9 +249,12 @@ test("offer: create, finalize, send, accept online, invoice and cancel", async (
 
     // back in the admin: accepted, then invoice from offer
     const sql = testDb();
-    const [doc] = await sql<{ id: string; status: string }[]>`select id, status from documents where number = ${number}`;
+    const [doc] = await sql<{ id: string; status: string; view_count: number; email_open_count: number }[]>`select id, status, view_count, email_open_count from documents where number = ${number}`;
     await sql.end();
     expect(doc.status).toBe("accepted");
+    // the admin's own visit to the customer page (logged in) is not counted
+    expect(doc.view_count).toBe(1);
+    expect(doc.email_open_count).toBe(1);
 
     // the team gets a notification with the signed PDF attached
     const note = await waitForMail(TEAM, new RegExp(`Angebot ${number} unterschrieben`));

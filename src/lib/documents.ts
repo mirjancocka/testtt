@@ -59,6 +59,12 @@ export type DocumentRow = {
   gross_cents: number;
   seller: Seller | null;
   sent_at: string | null;
+  email_opened_at: string | null;
+  email_last_opened_at: string | null;
+  email_open_count: number;
+  viewed_at: string | null;
+  last_viewed_at: string | null;
+  view_count: number;
   accepted_at: string | null;
   accepted_by: string | null;
   accepted_signature: string | null;
@@ -383,4 +389,25 @@ export async function replacedInvoiceStorno(doc: Pick<DocumentRow, "kind" | "sou
        and s.title like 'Stornorechnung%' and s.status <> 'draft'
      order by s.created_at desc limit 1`;
   return st ? (await getDocument(st.id))?.row ?? null : null;
+}
+
+/**
+ * Records that the customer opened the e-mail (tracking image) or viewed the document online.
+ * Only counts for sent documents; the first time is also written to the document's history.
+ */
+export async function trackDocument(token: string, what: "open" | "view") {
+  const sql = db();
+  const rows =
+    what === "open"
+      ? await sql<{ id: string; first: boolean }[]>`
+          update documents set email_open_count = email_open_count + 1, email_last_opened_at = now(),
+            email_opened_at = coalesce(email_opened_at, now())
+          where token = ${token} and sent_at is not null and status <> 'draft'
+          returning id, email_open_count = 1 as first`
+      : await sql<{ id: string; first: boolean }[]>`
+          update documents set view_count = view_count + 1, last_viewed_at = now(), viewed_at = coalesce(viewed_at, now())
+          where token = ${token} and status <> 'draft'
+          returning id, view_count = 1 as first`;
+  const r = rows[0];
+  if (r?.first) await logDocEvent(r.id, null, what === "open" ? "E-Mail vom Kunden geöffnet" : "Vom Kunden online angesehen");
 }

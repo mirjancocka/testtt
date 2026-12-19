@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AcceptOffer } from "@/components/accept-offer";
 import { computeTotals, euroDe, qtyDe } from "@/lib/document-math";
-import { documentByToken } from "@/lib/documents";
+import { after } from "next/server";
+import { currentUser } from "@/lib/auth";
+import { documentByToken, trackDocument } from "@/lib/documents";
 import { dateDe } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +14,15 @@ export default async function PublicDocumentPage({ params }: { params: Promise<{
   const { token } = await params;
   const d = await documentByToken(token);
   if (!d) notFound();
+  // count the customer's visits, not your own while logged in to the admin
+  const isAdmin = Boolean(await currentUser().catch(() => null));
+  if (!isAdmin) after(async () => {
+    try {
+      await trackDocument(token, "view");
+    } catch (err) {
+      console.error("[track] view failed", (err as Error).message);
+    }
+  });
   const label = d.kind === "offer" ? "Angebot" : d.title.startsWith("Stornorechnung") ? "Stornorechnung" : "Rechnung";
   const totals = computeTotals(d.items, d.prices_gross, d.small_business);
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });

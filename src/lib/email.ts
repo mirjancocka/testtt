@@ -16,6 +16,11 @@ export type Mail = {
   replyTo?: string;
   bcc?: string | null;
   attachments?: Attachment[];
+  /**
+   * URL of a 1×1 image that records when the recipient opens the mail. The copy to
+   * yourself (bcc) is then sent separately without it, so your own copy never counts.
+   */
+  trackingPixelUrl?: string;
 };
 
 export async function emailBrand(): Promise<Brand> {
@@ -74,6 +79,17 @@ export async function verifySmtp(): Promise<MailResult> {
  * logged and skipped – enquiries are stored in the database first.
  */
 export async function deliverMail(mail: Mail): Promise<MailResult> {
+  if (mail.trackingPixelUrl) {
+    const { trackingPixelUrl, ...rest } = mail;
+    const html = await htmlFor(rest);
+    if (!html) return deliverMail(rest);
+    const pixel = `<img src="${trackingPixelUrl.replace(/"/g, "&quot;")}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0">`;
+    const tracked = html.includes("</body>") ? html.replace("</body>", `${pixel}</body>`) : html + pixel;
+    const res = await deliverMail({ ...rest, html: tracked, bcc: null });
+    const copyTo = rest.bcc === undefined ? (await smtpConfig())?.bcc : rest.bcc;
+    if (res.ok && copyTo) await deliverMail({ ...rest, to: copyTo, html, bcc: null });
+    return res;
+  }
   const smtp = await smtpConfig();
   const html = smtp || (process.env.RESEND_API_KEY && process.env.MAIL_FROM) ? await htmlFor(mail) : undefined;
   if (smtp) {

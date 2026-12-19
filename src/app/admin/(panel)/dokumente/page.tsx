@@ -89,7 +89,14 @@ export default async function DocumentsPage({ searchParams }: { searchParams: SP
                   <td className="px-4 py-3">{r.title || "–"}</td>
                   <td className="px-4 py-3 whitespace-nowrap">{dateDe(r.issue_date)}</td>
                   <td className="px-4 py-3 text-right font-semibold whitespace-nowrap">{euroDe(r.gross_cents)}</td>
-                  <td className="px-4 py-3"><DocStatus status={r.status} /></td>
+                  <td className="px-4 py-3">
+                    <DocStatus status={r.status} />
+                    {r.sent_at && (
+                      <div className="mt-1 text-xs whitespace-nowrap text-ink-soft">
+                        {r.viewed_at ? "✓ online angesehen" : r.email_opened_at ? "✓ E-Mail geöffnet" : "gesendet, ungeöffnet"}
+                      </div>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>

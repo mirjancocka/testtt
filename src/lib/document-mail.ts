@@ -57,6 +57,7 @@ export async function sendDocument(id: string, to: string, subject: string, text
     text: body,
     buttonLabel: () => (row.kind === "offer" ? "Angebot ansehen & annehmen" : "Rechnung online ansehen"),
     replyTo: s.email ?? undefined,
+    trackingPixelUrl: `${documentLink(row)}/o.gif`,
     attachments: [{ filename: pdfFilename(row), content: Buffer.from(pdf), contentType: "application/pdf" }, ...stornoAttachment, ...extra],
   });
   if (!res.ok) {

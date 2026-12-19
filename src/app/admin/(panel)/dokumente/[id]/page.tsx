@@ -109,6 +109,26 @@ export default async function DocumentPage({ params, searchParams }: { params: P
               <dt className="text-ink-soft">Empfänger</dt>
               <dd className="whitespace-pre-line">{[d.customer_company, d.customer_name, d.customer_street, [d.customer_postal_code, d.customer_city].filter(Boolean).join(" ")].filter(Boolean).join("\n")}</dd>
               {d.sent_at && (<><dt className="text-ink-soft">Zuletzt gesendet</dt><dd>{dateTimeDe(d.sent_at)}</dd></>)}
+              {d.sent_at && (
+                <>
+                  <dt className="text-ink-soft">E-Mail geöffnet</dt>
+                  <dd>
+                    {d.email_opened_at
+                      ? <>Ja, {dateTimeDe(d.email_opened_at)}{d.email_open_count > 1 && <span className="text-ink-soft"> · {d.email_open_count}× · zuletzt {dateTimeDe(d.email_last_opened_at!)}</span>}</>
+                      : <span className="text-ink-soft">Noch nicht erkannt</span>}
+                  </dd>
+                </>
+              )}
+              {(d.sent_at || d.viewed_at) && (
+                <>
+                  <dt className="text-ink-soft">Online angesehen</dt>
+                  <dd>
+                    {d.viewed_at
+                      ? <>Ja, {dateTimeDe(d.viewed_at)}{d.view_count > 1 && <span className="text-ink-soft"> · {d.view_count}× · zuletzt {dateTimeDe(d.last_viewed_at!)}</span>}</>
+                      : <span className="text-ink-soft">Noch nicht</span>}
+                  </dd>
+                </>
+              )}
               {d.accepted_at && (<><dt className="text-ink-soft">Angenommen</dt><dd>{dateTimeDe(d.accepted_at)}{d.accepted_by ? ` von ${d.accepted_by}` : ""}</dd></>)}
               {d.accepted_signature && (
                 <>
