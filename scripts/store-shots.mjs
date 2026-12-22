@@ -1,6 +1,6 @@
 // Store screenshots from the live app: App Store 6.9" (1320x2868) and Google Play (1080x2340).
 import { chromium } from "playwright";
-const base = process.env.BASE_URL || "https://fitcv-33.vercel.app";
+const base = process.env.BASE_URL || "https://www.snapsolve.info";
 const b = await chromium.launch({ executablePath: process.env.PW_CHROME || "/opt/pw-browsers/chromium" });
 for (const [tag, w, h, dpr] of [["ios", 440, 956, 3], ["android", 360, 780, 3]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, isMobile: true, hasTouch: true, userAgent: "Mozilla/5.0 (Linux; Android 15) SnapsolveApp" });

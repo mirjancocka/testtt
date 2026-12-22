@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import { publicRoutes } from "../lib/public-routes.mjs";
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://fitcv-33.vercel.app").replace(/\/$/, "");
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.snapsolve.info").replace(/\/$/, "");
 const fromBuild = process.argv.includes("--build");
 
 async function main() {

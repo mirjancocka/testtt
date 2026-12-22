@@ -1,7 +1,7 @@
 // Store-app subscribe path: logged-in user → /api/app/handoff → one-time link opens
 // the website (a fresh browser, like the phone's browser) logged in on /pricing.
 import { chromium } from "playwright";
-const base = process.env.BASE_URL || "https://fitcv-33.vercel.app";
+const base = process.env.BASE_URL || "https://www.snapsolve.info";
 const b = await chromium.launch({ executablePath: process.env.PW_CHROME || "/opt/pw-browsers/chromium" });
 const app = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (Linux; Android 15) SnapsolveApp" });
 const p = await app.newPage();

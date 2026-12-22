@@ -78,8 +78,8 @@ zero console errors, fix, 3 passes, commit. E2E: `tests/e2e.spec.ts`.
 - Dev server in the cloud container needs `NODE_USE_ENV_PROXY=1 npm run dev` (Node fetch through the proxy).
 
 ## Production
-- Vercel project `fitcv-33` → https://fitcv-33.vercel.app (deploy: `npx vercel deploy --prod --yes --token <any>`; the cloud proxy injects the real token).
-- Supabase site_url + redirect allow list point to it; Kwop connected (`POST /connect` ok, https://kwop.io/fitcv-33/app → app).
+- Vercel project `fitcv-33` → main domain https://www.snapsolve.info (NEXT_PUBLIC_SITE_URL; snapsolve.info and fitcv-33.vercel.app 301 to it via Vercel/proxy.ts) (deploy: `npx vercel deploy --prod --yes --token <any>`; the cloud proxy injects the real token).
+- Supabase site_url + redirect allow list point to it; Kwop connected with url https://www.snapsolve.info (`POST /connect` ok, https://kwop.io/fitcv-33/app → app).
 - Security pass done: RLS probed with two users, no secrets in live JS, every API route rejects anon/bad input, paid routes 402 for free.
 - Coming soon: Google sign-in (needs the owner's Google OAuth Client ID + secret, then `NEXT_PUBLIC_GOOGLE_ENABLED=1`).
 

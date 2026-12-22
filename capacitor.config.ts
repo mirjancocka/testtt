@@ -7,9 +7,9 @@ const config: CapacitorConfig = {
   appName: "Snapsolve",
   webDir: "mobile/www",
   server: {
-    url: "https://fitcv-33.vercel.app",
+    url: "https://www.snapsolve.info",
     errorPath: "offline.html",
-    allowNavigation: ["fitcv-33.vercel.app", "*.supabase.co"],
+    allowNavigation: ["www.snapsolve.info", "snapsolve.info", "fitcv-33.vercel.app", "*.supabase.co"],
   },
   appendUserAgent: "SnapsolveApp",
   backgroundColor: "#FAF8F3",
