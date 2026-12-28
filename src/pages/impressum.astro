@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Impressum und Datenschutz – Al Sole" description="Impressum und Datenschutzerklärung der Al Sole GbR, Strandbaddamm 3, 22880 Wedel.">
+  <div class="page-head wrap"><h1>Impressum</h1></div>
+  <div class="wrap" style="padding-bottom:var(--space)"><div class="prose">
+    <p>Al Sole GbR<br />{site.street}<br />{site.zip} {site.city}<br />Deutschland</p>
+    <p>Vertreten durch die Gesellschafter:<br />Saimir Begolli<br />Sokol Bengu</p>
+    <h2>Kontakt</h2>
+    <p>Telefon: {site.phone}<br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />Web: www.alsole.de</p>
+    <h2>Umsatzsteuer-ID</h2><p>Nicht angegeben.</p>
+    <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+    <p>Saimir Begolli & Sokol Bengu<br />{site.street}<br />{site.zip} {site.city}</p>
+    <h2>Haftung für Inhalte</h2>
+    <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
+    <h2>Haftung für Links</h2>
+    <p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+    <h2>Streitschlichtung</h2>
+    <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr. Unsere E-Mail finden Sie oben im Impressum.</p>
+
+    <h2 id="datenschutz" style="margin-top:6rem;scroll-margin-top:7rem;font-size:clamp(2.2rem,5vw,4rem);hyphens:auto">Datenschutz&shy;erklärung</h2>
+    <p>Der Schutz Ihrer persönlichen Daten ist uns wichtig. Nachfolgend informieren wir Sie über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten.</p>
+    <h2>Verantwortliche Stelle</h2>
+    <p>Al Sole GbR, {site.street}, {site.zip} {site.city}, Deutschland<br />E-Mail: {site.email}<br />Telefon: {site.phone}</p>
+    <h2>Allgemeine Hinweise zur Datenverarbeitung</h2>
+    <p>Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen (z. B. Name, E-Mail, Telefonnummer). Wir verarbeiten Ihre Daten nur, wenn eine gesetzliche Grundlage vorliegt oder Sie eingewilligt haben.</p>
+    <h2>Erhebung und Speicherung personenbezogener Daten</h2>
+    <p>Wir erheben personenbezogene Daten, wenn Sie uns diese z. B. im Rahmen einer Reservierung oder Kontaktaufnahme mitteilen.</p>
+    <ul>
+      <li>E-Mail und Telefon: Name, Kontaktdaten, Nachricht. Zweck: Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 S. 1 lit. f DSGVO).</li>
+      <li>Reservierung: Name, Telefonnummer, E-Mail. Zweck: Durchführung der Reservierung (Art. 6 Abs. 1 S. 1 lit. b DSGVO). Die Online-Reservierung öffnet die Seite unseres Reservierungsdienstes resOS (alsole.resos.com); dort gilt dessen Datenschutzerklärung.</li>
+    </ul>
+    <h2>Cookies und Analyse</h2>
+    <p>Diese Website setzt keine Cookies und verwendet keine Analyse-Dienste. Schriften und Bilder werden von unserem eigenen Server geladen.</p>
+    <h2>Weitergabe von Daten</h2>
+    <p>Eine Weitergabe Ihrer Daten erfolgt nur, wenn dies zur Vertragserfüllung notwendig ist (z. B. an Reservierungsdienstleister) oder Sie zugestimmt haben.</p>
+    <h2>Speicherdauer</h2>
+    <p>Wir speichern personenbezogene Daten nur so lange, wie dies für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungsfristen bestehen.</p>
+    <h2>Ihre Rechte</h2>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen die Verarbeitung. Wenden Sie sich dazu an die oben genannte Kontaktadresse.</p>
+    <h2>Beschwerderecht</h2>
+    <p>Sie haben das Recht, eine Beschwerde bei der zuständigen Datenschutz-Aufsichtsbehörde einzureichen.</p>
+    <h2>Sicherheit</h2>
+    <p>Wir treffen angemessene technische und organisatorische Maßnahmen zum Schutz Ihrer Daten.</p>
+    <h2>Änderungen dieser Datenschutzerklärung</h2>
+    <p>Wir können diese Datenschutzerklärung bei Bedarf anpassen.</p>
+  </div></div>
+</Base>

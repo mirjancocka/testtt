@@ -1,0 +1,4 @@
+---
+const { dir = 1, label } = Astro.props;
+---
+<button type="button" class="arrow" data-dir={dir} aria-label={label}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={dir > 0 ? 'M4 12h16M13 5l7 7-7 7' : 'M20 12H4M11 5l-7 7 7 7'} /></svg></button>

@@ -1,0 +1,8 @@
+# Weiterleitungen der alten WordPress-Adressen (Apache / LiteSpeed)
+ErrorDocument 404 /404.html
+RedirectMatch 301 ^/our-menus/?$ /speisekarte/
+RedirectMatch 301 ^/menus(/.*)?$ /speisekarte/
+RedirectMatch 301 ^/menucats(/.*)?$ /speisekarte/
+RedirectMatch 302 ^/reservations/?$ https://alsole.resos.com/booking
+RedirectMatch 301 ^/wp-content/uploads/2026/(04/Alsole-Menu|11/speisekarte|12/menu)\.pdf$ /speisekarte.pdf
+RedirectMatch 301 ^/sitemap_index\.xml$ /sitemap-index.xml

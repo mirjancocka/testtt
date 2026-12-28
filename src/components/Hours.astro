@@ -1,0 +1,11 @@
+---
+import { hours } from '../data/site';
+---
+<table class="hours">
+  <caption class="vh">Öffnungszeiten</caption>
+  <tbody>
+    {hours.map((h) => (
+      <tr data-days={h.days.join(',')}><th scope="row">{h.label}</th><td>{h.open ? `${h.open} bis ${h.close} Uhr` : 'Ruhetag'}</td></tr>
+    ))}
+  </tbody>
+</table>

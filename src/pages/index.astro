@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Hours from '../components/Hours.astro';
+import { site } from '../data/site';
+import { gallery } from '../data/photos';
+import menu from '../data/menu.json';
+import terrasse from '../assets/photos/terrasse-schiff.jpg';
+import fenster from '../assets/photos/fenster.jpg';
+import olive from '../assets/photos/terrasse-olivenbaum.jpg';
+import palme from '../assets/photos/palme-schiff.jpg';
+import modell from '../assets/photos/schiffsmodell.jpg';
+import nacht from '../assets/photos/nacht.jpg';
+import kueche from '../assets/photos/kueche.jpg';
+import buffet from '../assets/photos/buffet.jpg';
+import luftbild from '../assets/photos/luftbild.jpg';
+import zitronen from '../assets/photos/zitronen.png';
+import apfel from '../assets/photos/kuchen-apfel.png';
+import pflaume from '../assets/photos/kuchen-pflaume.png';
+import kirsch from '../assets/photos/kuchen-kirsch.png';
+
+const all = menu.sections.flatMap((s) => s.items);
+const dishes = ['Vitello Tonnato', 'Spaghetti Carbonara', 'Risotto Zafferano e Gamberi', 'Gebratener Polpo', 'Saltimbocca vom Kalb', 'Pizza Al Sole'].map((n) => all.find((d) => d.name === n)!);
+const cakes = menu.sections.find((s) => s.id === 'kuchen')!.items;
+const cakePics = [apfel, pflaume, kirsch];
+const day = [
+  { t: 'Nachmittags: Kaffee, Kuchen, Schiffe', p: 'Nach dem Spaziergang am Strandbad wartet auf der Terrasse der Cappuccino. Die Elbe läuft nebenher.', a: 'Kaffee und Kuchen', h: '/kaffee-kuchen-in-wedel/', i: olive, alt: 'Olivenbaum und Loungesessel auf der Terrasse des Al Sole' },
+  { t: 'Vor dem Essen: ein Spritz', p: 'Aperol, Limoncello, Sarti oder Hugo. Dazu Oliven, Parmesan und Trüffelcreme auf hausgemachtem Brot.', a: 'Aperitivi ansehen', h: '/speisekarte/#getraenke', i: palme, alt: 'Terrasse mit Palme, dahinter ein Kreuzfahrtschiff im Abendlicht' },
+  { t: 'Abends: Pasta, Fisch und Feuer', p: 'Drinnen brennen die Lampen. Aus der Küche kommen Carbonara, Polpo und Pizza aus dem Steinofen.', a: 'Zur Speisekarte', h: '/speisekarte/', i: modell, alt: 'Beleuchtetes Schiffsmodell im abendlichen Gastraum' },
+  { t: 'Spät: noch ein Glas am Wasser', p: 'Wenn die Lichter am Hafenbecken angehen, ist die Terrasse am schönsten. Wir haben bis 23 Uhr geöffnet.', a: 'Tisch reservieren', h: site.booking, i: nacht, alt: 'Terrasse bei Nacht mit Lichtern am Hafenbecken' },
+];
+---
+<Base title="Al Sole – Italienisches & mediterranes Restaurant Wedel" header="light"
+  description="Italienisch & mediterran essen in Wedel: Al Sole am Elbstrand, Strandbaddamm 3. Frische Küche, Terrasse, Tisch reservieren unter 04103 9238406.">
+  <section class="hero" data-hero>
+    <div class="hero-stage">
+      <div class="hero-out"><Image src={terrasse} alt="Blick von der Terrasse: Ein Kreuzfahrtschiff fährt auf der Elbe vorbei" widths={[800, 1200, 1600]} sizes="100vw" loading="eager" /></div>
+      <div class="hero-in">
+        <div class="hero-photo"><Image src={fenster} alt="Zwei Gäste am Fenstertisch sehen einem Kreuzfahrtschiff nach" widths={[700, 1000, 1536]} sizes="(max-width: 960px) 100svh, 102svh" loading="eager" fetchpriority="high" /></div>
+        <div class="hero-copy">
+          <h1>Italienisches Restaurant in Wedel, direkt an der Elbe</h1>
+          <p class="lead">Frische Pasta, Fisch, Steaks und Pizza aus dem Steinofen. Und ein Fenster, vor dem Schiffe vorbeifahren.</p>
+          <div class="actions"><a class="btn big" href={site.booking}>Tisch reservieren</a><a class="btn big line" href="/speisekarte/">Speisekarte</a></div>
+        </div>
+      </div>
+      <p class="hero-after">Von unserer Terrasse winken Sie den Schiffen.</p>
+    </div>
+  </section>
+
+  <section class="intro wrap">
+    <Image src={zitronen} alt="" data-swing />
+    <p data-words>Wir sind ein Familienrestaurant am Wedeler Strandbad. Jedes Gericht wird frisch für Sie gekocht. Das kann manchmal einen Moment dauern. Schauen Sie so lange aufs Wasser.</p>
+  </section>
+
+  <section class="day" data-day aria-label="Ein Tag im Al Sole">
+    <div class="day-stage">
+      <span class="day-sun" aria-hidden="true"></span>
+      <span class="day-arch" aria-hidden="true"></span>
+      {day.map((d) => (
+        <div class="day-item">
+          <div class="day-shot"><Image src={d.i} alt={d.alt} widths={[600, 1000]} sizes="(max-width: 760px) 80vw, 50vw" /></div>
+          <div class="day-text"><h2>{d.t}</h2><div><p class="lead">{d.p}</p><a href={d.h}>{d.a}</a></div></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="card wrap">
+    <div class="card-photo"><Image src={kueche} alt="Zwei Köche richten Tagliata mit Rucola und Tomaten an" widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 40vw" data-drift="4" /></div>
+    <div>
+      <h2 data-lines>Frisch aus der Küche am Strandbad</h2>
+      <p class="lead">Sechs Gerichte aus der aktuellen Karte.</p>
+      <ul class="dish-list">
+        {dishes.map((d) => <li><a href="/speisekarte/"><strong>{d.name}</strong><b>{d.price} €</b><span>{d.de}</span></a></li>)}
+      </ul>
+      <a class="btn navy big" href="/speisekarte/">Ganze Speisekarte</a>
+    </div>
+  </section>
+
+  <section class="cakes wrap">
+    <div class="cakes-head"><h2 data-lines>Drei Gründe für den Nachmittag</h2><a class="btn line" href="/kaffee-kuchen-in-wedel/">Kaffee und Kuchen</a></div>
+    <ul data-cakes>
+      {cakes.map((c, i) => <li><Image src={cakePics[i]} alt={c.name} /><h3><span>{c.name}</span><span>{c.price} €</span></h3><p>{c.de}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="feast">
+    <div class="feast-grid">
+      <div class="feast-photo" data-arch><Image src={buffet} alt="Catering-Buffet mit frittierten Speisen, Pasta, Knoblauch und Zitronen" widths={[700, 1200]} sizes="(max-width: 760px) 100vw, 50vw" data-drift="4" /></div>
+      <div class="feast-copy">
+        <h2 data-lines>Wir kochen für Ihre Feier</h2>
+        <p class="lead">Hochzeit, Geburtstag, Firmenfeier oder Weihnachtsfeier: Wir bringen die Küche von Al Sole zu Ihnen, nach Wedel, Hamburg und Umgebung. Oder Sie feiern direkt bei uns am Wasser.</p>
+        <ul><li>Fingerfood für Empfang und Stehparty</li><li>Mediterranes Buffet</li><li>Menü am Tisch, auf Wunsch mit Servicepersonal</li></ul>
+        <a class="btn big" href="/catering-service-wedel/">Catering anfragen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" data-strip>
+    <div class="strip-head wrap"><h2 data-lines>Drinnen, draußen, am Wasser</h2><div class="actions"><Arrow dir={-1} label="Zurück" /><Arrow dir={1} label="Weiter" /></div></div>
+    <div class="strip-track" tabindex="0" role="region" aria-label="Bilder aus dem Al Sole">
+      {gallery.slice(3, 11).map((g) => <Image src={g.src} alt={g.alt} height={700} width={Math.round((700 * g.src.width) / g.src.height)} />)}
+    </div>
+    <p class="wrap" style="margin-top:1.8rem"><a href="/gallery/">Alle Bilder ansehen</a></p>
+  </section>
+
+  <section class="place">
+    <h2 class="place-title" data-lines>Am Strandbad, wo Wedel auf die Elbe trifft</h2>
+    <div class="place-photo"><Image src={luftbild} alt="Luftbild vom Wedeler Strandbad in der Abenddämmerung, rechts das runde Gebäude mit dem Al Sole" widths={[800, 1024]} sizes="100vw" /></div>
+    <div class="place-grid wrap">
+      <p class="lead">Wer den Elbuferweg entlangkommt, steht nach dem Spaziergang direkt vor unserer Tür. Das Schulauer Fährhaus und der Yachthafen liegen wenige Minuten entfernt.</p>
+      <div><h3>So finden Sie uns</h3><p>{site.street}<br />{site.zip} {site.city}</p><p style="margin-top:1.2rem"><a class="btn line" href={site.route}>Route planen</a></p></div>
+      <div><h3>Geöffnet</h3><Hours /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+// Bogen mit Sonne und Glas, nachgezeichnet nach dem Zeichen auf der Speisekarte.
+const { mark = true } = Astro.props;
+---
+<span class="logo">
+  {mark && (
+    <svg viewBox="0 0 44 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <path d="M2 56V22a20 20 0 0 1 40 0v34z" />
+      <path d="M12 21a10 10 0 0 1 20 0M22 2v9M12 5l4 8M32 5l-4 8M4.500 13l8 4M39.500 13l-8 4M2 21h40" />
+      <path d="M14 26h16l-8 10zM22 36v15M17 52h10M9 29v5a2 2 0 0 0 4 0v-5M11 29v22M34 51V29c-2 3-2 8 0 11" />
+    </svg>
+  )}
+  <span class="logo-word">Al Sole</span>
+</span>

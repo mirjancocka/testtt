@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { journal, when } from '../../data/journal';
+---
+<Base title="Magazin: Ideen aus der mediterranen Küche – Al Sole" description="Artikel über Pasta, Antipasti, Wein und das Essengehen in Wedel, aus dem Al Sole am Wedeler Strandbad.">
+  <div class="page-head wrap"><h1 data-lines>Magazin</h1><p class="lead">Über Pasta, Antipasti, Wein und das Essengehen in Wedel.</p></div>
+  <div class="posts wrap">
+    {journal.map((p, i) => <a href={`/${p.slug}/`}><div class="ph">{p.photo && <Image src={p.photo} alt="" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 33vw" loading={i < 3 ? 'eager' : 'lazy'} />}</div><h2>{p.title}</h2><p>{when(p.date)}, {p.minutes} Min. Lesezeit</p></a>)}
+  </div>
+</Base>

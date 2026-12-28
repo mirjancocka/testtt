@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import menu from '../data/menu.json';
+import { site } from '../data/site';
+import zitronen from '../assets/photos/zitronen.png';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Menu', name: 'Speisekarte Al Sole', url: site.url + '/speisekarte/', inLanguage: 'de',
+  hasMenuSection: menu.sections.map((s) => ({ '@type': 'MenuSection', name: `${s.title} (${s.de})`, hasMenuItem: s.items.map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.de, offers: { '@type': 'Offer', price: i.price.replace(',', '.'), priceCurrency: 'EUR' } })) })),
+};
+---
+<Base title="Speisekarte – Al Sole Restaurant Wedel" description="Die aktuelle Speisekarte des Al Sole in Wedel: Antipasti, Pasta, Risotto, Fisch, Fleisch, Pizza aus dem Steinofen, Dolci und Getränke mit Preisen und Allergenen." schema={schema}>
+  <div class="page-head wrap two">
+    <div style="display:grid;gap:1.5rem">
+      <h1 data-lines>Speisekarte</h1>
+      <p class="lead">Alle Speisen werden frisch zubereitet. Bei vielen Gästen bitten wir deshalb um etwas Geduld.</p>
+      <div class="actions"><a class="btn navy" href={site.booking}>Tisch reservieren</a><a class="btn line" href="/speisekarte.pdf">Karte als PDF</a></div>
+    </div>
+    <Image src={zitronen} alt="" loading="eager" style="justify-self:end" data-swing />
+  </div>
+  <div class="menu-bar"><div class="wrap">
+    <nav aria-label="Kategorien" data-tabs>{menu.sections.map((s) => <a href={'#' + s.id}>{s.title}</a>)}<a href="#getraenke">Getränke</a><a href="#allergene">Allergene</a></nav>
+    <div class="lang" role="group" aria-label="Sprache der Beschreibungen"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div></div>
+  <div class="wrap food">
+    {menu.sections.map((s) => (
+      <section class="course" id={s.id}>
+        <div class="course-head"><h2>{s.title}</h2><p class="de">{s.de}</p><p lang="en">{s.en}</p></div>
+        <ul class="dishes">
+          {s.items.map((d) => <li><h3>{d.name}{d.allergens && <span class="algs"><span class="vh">Allergene </span>{d.allergens}</span>}</h3><b>{d.price} €</b><p class="de">{d.de}</p><p lang="en">{d.en}</p></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <section class="band on-navy" id="getraenke"><div class="wrap">
+    <h2 data-lines>Bar und Wein</h2>
+    <div class="drinks">{menu.drinks.map((g) => <section><h3>{g.title}{g.unit && <small>{g.unit}</small>}</h3><ul>{g.items.map((i) => <li><span>{i.name}</span><b>{i.price} €</b></li>)}</ul></section>)}</div>
+  </div></section>
+  <section class="band wrap" id="allergene">
+    <h2>Allergene</h2>
+    <p style="margin-top:1rem">Bei Fragen zu Allergenen und Zusatzstoffen wenden Sie sich bitte an unser Servicepersonal.</p>
+    <dl class="allergens">{Object.entries(menu.allergens).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+</Base>

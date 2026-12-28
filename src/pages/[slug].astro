@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { journal, when } from '../data/journal';
+export const getStaticPaths = () => journal.map((p, i) => ({ params: { slug: p.slug }, props: { p, more: [1, 2, 3].map((n) => journal[(i + n) % journal.length]) } }));
+const { p, more } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.modified, inLanguage: 'de', author: { '@id': 'https://alsole.de/#restaurant' }, publisher: { '@id': 'https://alsole.de/#restaurant' }, mainEntityOfPage: `https://alsole.de/${p.slug}/` };
+---
+<Base title={`${p.title} – Al Sole`} description={p.description} type="article" image={p.photo} schema={schema}>
+  <article>
+    <header class="page-head wrap"><h1 style="font-size:clamp(2.2rem,5vw,4.4rem);max-width:19em;overflow-wrap:break-word;hyphens:auto">{p.title}</h1><p>{when(p.date)}, {p.minutes} Min. Lesezeit</p></header>
+    {p.photo && <Image class="article-photo" src={p.photo} alt="" widths={[800, 1408]} sizes="100vw" loading="eager" />}
+    <div class="wrap"><div class="prose" set:html={p.body} /></div>
+  </article>
+  <section class="band wrap" style="padding-bottom:0"><h2 style="margin-bottom:2.5rem">Weiterlesen</h2><div class="posts">
+    {more.map((m) => <a href={`/${m.slug}/`}><div class="ph">{m.photo && <Image src={m.photo} alt="" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 33vw" />}</div><h2>{m.title}</h2></a>)}
+  </div></section>
+</Base>

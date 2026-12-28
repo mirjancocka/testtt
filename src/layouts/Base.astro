@@ -1,0 +1,73 @@
+---
+import '@fontsource/gloock/latin.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import gloock from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Logo from '../components/Logo.astro';
+import Footer from '../components/Footer.astro';
+import og from '../assets/photos/terrasse-schiff.jpg';
+import { site, nav, hours } from '../data/site';
+
+interface Props { title: string; description: string; header?: 'light' | 'dark'; image?: ImageMetadata; type?: string; noindex?: boolean; schema?: object }
+const { title, description, header = 'dark', image = og, type = 'website', noindex = false, schema } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const share = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const restaurant = {
+  '@context': 'https://schema.org', '@type': 'Restaurant', '@id': site.url + '/#restaurant',
+  name: site.name, url: site.url + '/', telephone: '+49 4103 9238406', email: site.email,
+  image: new URL(share.src, site.url).href,
+  address: { '@type': 'PostalAddress', streetAddress: site.street, postalCode: site.zip, addressLocality: site.city, addressCountry: 'DE' },
+  servesCuisine: ['Italienisch', 'Mediterran'], hasMenu: site.url + '/speisekarte/', acceptsReservations: site.booking,
+  sameAs: [site.instagram],
+  openingHoursSpecification: hours.filter((h) => h.open).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days.map((d) => names[d]), opens: h.open, closes: h.close })),
+};
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#111c52" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={gloock} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(share.src, site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema ? [restaurant, schema] : restaurant).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <header class:list={['top', header]} data-top>
+      <a href="/" aria-label="Al Sole, zur Startseite"><Logo /></a>
+      <nav aria-label="Hauptnavigation">
+        {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="btn" href={site.booking}>Tisch reservieren</a>
+      <button class="burger" type="button" aria-haspopup="dialog" aria-controls="menue" data-open><span></span><span></span><b class="vh">Menü öffnen</b></button>
+    </header>
+    <dialog id="menue" class="menu" aria-label="Menü">
+      <button type="button" class="menu-x" data-close>Schließen</button>
+      <nav aria-label="Mobile Navigation">
+        <a href="/">Start</a>
+        {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <p><a href={site.phoneHref}>{site.phone}</a><br />{site.street}, {site.zip} {site.city}</p>
+      <a class="btn" href={site.booking}>Tisch reservieren</a>
+    </dialog>
+    <main id="inhalt"><slot /></main>
+    <Footer />
+    <script>import '../scripts/main';</script>
+  </body>
+</html>

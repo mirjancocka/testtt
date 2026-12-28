@@ -1,0 +1,824 @@
+{
+ "sections": [
+  {
+   "id": "antipasti",
+   "title": "Antipasti",
+   "de": "Vorspeisen",
+   "en": "Starters",
+   "items": [
+    {
+     "name": "Hausgemachtes Brot",
+     "allergens": "A, G",
+     "price": "4,50",
+     "de": "Mit Oliven, Parmesan und Trüffelcreme",
+     "en": "House-made bread with olives, Parmesan and truffle cream"
+    },
+    {
+     "name": "Bruschetta Classica",
+     "allergens": "A, G",
+     "price": "9,90",
+     "de": "Röstbrot mit Kirschtomaten, Parmesan, Knoblauch, Basilikum und Olivenöl",
+     "en": "Toast with cherry tomatoes, Parmesan, garlic, basil and olive oil"
+    },
+    {
+     "name": "Insalata Caprese",
+     "allergens": "G",
+     "price": "12,90",
+     "de": "Saftige Tomaten und milder Mozzarella mit duftendem Basilikum",
+     "en": "Juicy tomatoes and mild mozzarella with fragrant basil"
+    },
+    {
+     "name": "Vitello Tonnato",
+     "allergens": "C, D",
+     "price": "15,90",
+     "de": "Feine Kalbfleischscheiben mit Thunfischmayonnaise, Kapern und Rucola",
+     "en": "Thinly sliced veal with tuna mayonnaise, capers and rocket"
+    },
+    {
+     "name": "Calamari Fritti",
+     "allergens": "A, C, N",
+     "price": "15,50",
+     "de": "Frittierte Calamari mit Knoblauchmayonnaise und Zitrone",
+     "en": "Golden fried calamari with garlic mayonnaise and lemon"
+    },
+    {
+     "name": "Parma e Melone",
+     "allergens": "",
+     "price": "12,90",
+     "de": "Parmaschinken in feinen Scheiben mit süßer, saftiger Melone",
+     "en": "Delicate slices of Parma ham paired with sweet, juicy melon"
+    },
+    {
+     "name": "Antipasti Al Sole (für zwei)",
+     "allergens": "B, C, G",
+     "price": "34,00",
+     "de": "Italienische Vorspeisen zum Teilen mit Garnelen und Mayonnaise",
+     "en": "Italian starters to share, including prawns and mayonnaise"
+    }
+   ]
+  },
+  {
+   "id": "insalate",
+   "title": "Insalate & Zuppe",
+   "de": "Salate & Suppen",
+   "en": "Salads & soups",
+   "items": [
+    {
+     "name": "Rucola e Parmigiano",
+     "allergens": "G, L",
+     "price": "9,50",
+     "de": "Rucola mit laktosefreiem Parmesan, Olivenöl und Balsamico",
+     "en": "Rocket with lactose-free Parmesan, olive oil and balsamic vinegar"
+    },
+    {
+     "name": "Avocado-Lachs-Salat",
+     "allergens": "D, J",
+     "price": "18,90",
+     "de": "Gegrillter Lachs auf gemischtem Salat mit Avocado, Artischocken und Kirschtomaten, dazu Mango-Dressing und Senf",
+     "en": "Grilled salmon on mixed leaves with avocado, artichokes and cherry tomatoes, served with mango dressing and mustard"
+    },
+    {
+     "name": "Tomatencremesuppe",
+     "allergens": "G, I",
+     "price": "10,50",
+     "de": "Samtige Tomatensuppe mit Sellerie, Karotten, Zwiebeln und Knoblauch, verfeinert mit Sahne, Basilikum und Olivenöl",
+     "en": "Velvety tomato soup with celery, carrots, onions and garlic, finished with cream, basil and olive oil"
+    },
+    {
+     "name": "Fischsuppe Al Sole",
+     "allergens": "A, B, D, G, I, N",
+     "price": "18,90",
+     "de": "Fisch und Meeresfrüchte in unserer Suppe nach Art des Hauses, mit etwas Butter verfeinert",
+     "en": "Our house soup with fish and mixed seafood, finished with a touch of butter"
+    }
+   ]
+  },
+  {
+   "id": "pasta",
+   "title": "Pasta & Risotto",
+   "de": "Hauptgerichte",
+   "en": "Main courses",
+   "items": [
+    {
+     "name": "Spaghetti Carbonara",
+     "allergens": "A, C, G",
+     "price": "17,90",
+     "de": "Spaghetti mit Guanciale (luftgetrocknete Schweinebacke) und einer cremigen Sauce aus Ei, Pecorino und Parmesan",
+     "en": "Spaghetti with guanciale (cured pork cheek) in a silky sauce of egg, pecorino and Parmesan"
+    },
+    {
+     "name": "Spaghetti Frutti di Mare",
+     "allergens": "A, B, G, L, N",
+     "price": "19,90",
+     "de": "Spaghetti mit einer Auswahl an Meeresfrüchten und einem Hauch Butter",
+     "en": "Spaghetti with mixed seafood, finished with a touch of butter"
+    },
+    {
+     "name": "Tagliatelle mit Lachs",
+     "allergens": "A, D, G, L",
+     "price": "18,50",
+     "de": "Bandnudeln mit Lachs und Blattspinat in Tomatensauce mit Weißwein, Knoblauch, Sahne, Butter und Parmesan",
+     "en": "Tagliatelle with salmon and spinach in tomato sauce with white wine, garlic, cream, butter and Parmesan"
+    },
+    {
+     "name": "Paccheri mit Rinderragout",
+     "allergens": "A, G, I",
+     "price": "18,50",
+     "de": "Große Röhrennudeln mit Rinderragout, Sellerie, Karotten, Zwiebeln und Kräutern, verfeinert mit Butter, Sahne und Parmesan",
+     "en": "Wide pasta tubes with beef ragù, celery, carrots, onions and herbs, finished with butter, cream and Parmesan"
+    },
+    {
+     "name": "Trofie Ligure",
+     "allergens": "A, G",
+     "price": "17,90",
+     "de": "Kurze ligurische Nudeln mit Kartoffeln, grünen Bohnen und Pesto alla Genovese mit Pinienkernen",
+     "en": "Short Ligurian pasta with potatoes, green beans and Genoese basil pesto with pine nuts"
+    },
+    {
+     "name": "Risotto Zafferano e Gamberi",
+     "allergens": "B, G",
+     "price": "22,90",
+     "de": "Cremiges Safranrisotto mit Garnelen und feiner Butter",
+     "en": "Saffron risotto with tender prawns, finished with butter"
+    }
+   ]
+  },
+  {
+   "id": "carne",
+   "title": "Carne",
+   "de": "Fleisch",
+   "en": "Meat",
+   "items": [
+    {
+     "name": "Ribeye-Steak (300 g)",
+     "allergens": "G",
+     "price": "36,90",
+     "de": "Fein marmoriertes Ribeye (Entrecôte) mit Butter, dazu Kartoffeln, Karotten und grüne Bohnen",
+     "en": "Marbled ribeye steak (entrecôte) with butter, potatoes, carrots and green beans"
+    },
+    {
+     "name": "Saltimbocca vom Kalb",
+     "allergens": "A, G, L",
+     "price": "28,90",
+     "de": "Kalbsschnitzel nach Saltimbocca-Art mit Butter, Kartoffeln, Karotten und Brokkoli",
+     "en": "Veal saltimbocca with butter, potatoes, carrots and broccoli"
+    },
+    {
+     "name": "Scaloppina al Tartufo vom Kalb",
+     "allergens": "A, G",
+     "price": "26,90",
+     "de": "Dünnes Kalbsschnitzel mit Trüffel und Sahne, dazu Kartoffeln und Gemüse",
+     "en": "Thin veal escalope with truffle and cream, served with potatoes and vegetables"
+    }
+   ]
+  },
+  {
+   "id": "pesce",
+   "title": "Pesce",
+   "de": "Fisch",
+   "en": "Fish",
+   "items": [
+    {
+     "name": "Gegrilltes Lachsfilet",
+     "allergens": "D",
+     "price": "28,90",
+     "de": "Gegrilltes Lachsfilet mit Knoblauch auf Avocado-Limetten-Creme, dazu Kartoffeln und Gemüse",
+     "en": "Grilled salmon with garlic on avocado and lime cream, served with potatoes and vegetables"
+    },
+    {
+     "name": "Gegrillte Riesengarnelen",
+     "allergens": "B",
+     "price": "28,90",
+     "de": "Riesengarnelen vom Grill mit Knoblauch und einer Auswahl an Gemüse",
+     "en": "Grilled king prawns with garlic and a medley of vegetables"
+    },
+    {
+     "name": "Gebratener Polpo",
+     "allergens": "G, N",
+     "price": "29,90",
+     "de": "Gebratener Oktopus mit Kartoffeln, Spinat und Artischocken, dazu eine frische Limettencreme",
+     "en": "Pan-fried octopus with potatoes, spinach and artichokes, served with a zesty lime cream"
+    }
+   ]
+  },
+  {
+   "id": "pizza",
+   "title": "Pizza",
+   "de": "Frisch aus dem Steinofen",
+   "en": "Fresh from the stone oven",
+   "items": [
+    {
+     "name": "Margherita",
+     "allergens": "A, G",
+     "price": "12,50",
+     "de": "Fruchtige Tomatensauce, Fior di Latte (Kuhmilchmozzarella) und duftendes Basilikum",
+     "en": "A classic trio of tomato sauce, fior di latte mozzarella and fragrant basil"
+    },
+    {
+     "name": "Bufala e Pesto",
+     "allergens": "A, G",
+     "price": "15,90",
+     "de": "Büffelmozzarella, Pesto mit Pinienkernen, Rucola und Kirschtomaten",
+     "en": "Buffalo mozzarella, pesto with pine nuts, rocket and cherry tomatoes"
+    },
+    {
+     "name": "Salame Milano",
+     "allergens": "A, G",
+     "price": "15,50",
+     "de": "Mailänder Salami auf Tomatensauce und mildem Fior di Latte",
+     "en": "Milano salami over tomato sauce and mild fior di latte mozzarella"
+    },
+    {
+     "name": "Prosciutto e Funghi",
+     "allergens": "A, G",
+     "price": "15,50",
+     "de": "Kochschinken und Champignons auf Tomatensauce und Fior di Latte",
+     "en": "Cooked ham and mushrooms on a base of tomato sauce and fior di latte mozzarella"
+    },
+    {
+     "name": "Diavola",
+     "allergens": "A, G",
+     "price": "17,50",
+     "de": "Scharfe Salami und Chili auf Tomatensauce und mildem Fior di Latte",
+     "en": "Spicy salami and chilli balanced by tomato sauce and mild fior di latte mozzarella"
+    },
+    {
+     "name": "Pizza Al Sole",
+     "allergens": "A, G",
+     "price": "18,50",
+     "de": "Bresaola (luftgetrocknetes Rindfleisch), Champignons und Parmesan auf Trüffelcreme und Fior di Latte",
+     "en": "Bresaola (air-dried beef), mushrooms and Parmesan on truffle cream and fior di latte mozzarella"
+    },
+    {
+     "name": "Capricciosa",
+     "allergens": "A, G",
+     "price": "16,50",
+     "de": "Kochschinken, Salami, Artischocken, Champignons und Oliven auf Tomatensauce und Fior di Latte",
+     "en": "Ham, salami, artichokes, mushrooms and olives on tomato sauce and fior di latte mozzarella"
+    },
+    {
+     "name": "Tonno e Cipolla",
+     "allergens": "A, D, G",
+     "price": "16,50",
+     "de": "Thunfisch und würzige rote Zwiebeln auf Tomatensauce und Fior di Latte",
+     "en": "Tuna and red onions on a base of tomato sauce and fior di latte mozzarella"
+    },
+    {
+     "name": "Pizza Crudo & Rucola",
+     "allergens": "A, G",
+     "price": "18,50",
+     "de": "Luftgetrockneter Schinken mit Rucola, Parmesan und Fior di Latte",
+     "en": "Prosciutto crudo with peppery rocket, Parmesan and fior di latte mozzarella"
+    },
+    {
+     "name": "Quattro Formaggi",
+     "allergens": "A, G",
+     "price": "17,90",
+     "de": "Milder Fior di Latte mit würzigem Gorgonzola, Parmesan und Ziegenkäse",
+     "en": "Mild fior di latte mozzarella with bold Gorgonzola, Parmesan and goat’s cheese"
+    }
+   ]
+  },
+  {
+   "id": "dolci",
+   "title": "Dolci",
+   "de": "Desserts",
+   "en": "Desserts",
+   "items": [
+    {
+     "name": "Hausgemachter Cheesecake",
+     "allergens": "A, C, G",
+     "price": "6,50",
+     "de": "Cremiger Käsekuchen mit Beeren",
+     "en": "Creamy cheesecake with berries"
+    },
+    {
+     "name": "Hausgemachtes Tiramisù",
+     "allergens": "A, C, G",
+     "price": "10,50",
+     "de": "Kaffee, feine Creme und Kakao",
+     "en": "Layers of coffee, cream and cocoa"
+    },
+    {
+     "name": "Crème Brûlée",
+     "allergens": "C, G",
+     "price": "10,50",
+     "de": "Feine Creme mit knuspriger Karamellkruste",
+     "en": "Creamy custard with a crisp caramel crust"
+    },
+    {
+     "name": "Tartufo al Limoncello",
+     "allergens": "G",
+     "price": "6,50",
+     "de": "Eistrüffel mit feiner Limoncellonote",
+     "en": "Ice cream truffle with a hint of limoncello"
+    },
+    {
+     "name": "Tartufo Pistazien",
+     "allergens": "G, H",
+     "price": "8,50",
+     "de": "Eistrüffel mit feinen Pistazienstücken",
+     "en": "Ice cream truffle coated in pistachios"
+    },
+    {
+     "name": "Schoko-Soufflé",
+     "allergens": "A, C, G",
+     "price": "10,50",
+     "de": "Warmes Schokosoufflé mit Vanilleeis",
+     "en": "Warm chocolate soufflé with vanilla ice cream"
+    },
+    {
+     "name": "Panna Cotta",
+     "allergens": "G",
+     "price": "6,50",
+     "de": "Sahnecreme mit Waldfrüchten",
+     "en": "Silky panna cotta with mixed berries"
+    },
+    {
+     "name": "Affogato al Caffè",
+     "allergens": "G",
+     "price": "6,90",
+     "de": "Vanilleeis mit heißem Espresso übergossen",
+     "en": "Vanilla ice cream topped with hot espresso"
+    }
+   ]
+  },
+  {
+   "id": "kuchen",
+   "title": "Kuchenkarte",
+   "de": "Oma’s Land Kuchen",
+   "en": "Cakes",
+   "items": [
+    {
+     "name": "Apfelkuchen",
+     "allergens": "A, C, G",
+     "price": "5,90",
+     "de": "Saftige Äpfel mit cremigem Grießpudding",
+     "en": "Apple cake with creamy semolina pudding"
+    },
+    {
+     "name": "Pflaumenkuchen",
+     "allergens": "A, C, G",
+     "price": "5,90",
+     "de": "Fruchtige Pflaumen unter knusprigen Streuseln",
+     "en": "Plum cake with a crisp crumble topping"
+    },
+    {
+     "name": "Kirsch-Mandelkuchen",
+     "allergens": "A, C, G, H",
+     "price": "5,90",
+     "de": "Saftige Kirschen und feine Mandelblättchen",
+     "en": "Cherry cake topped with flaked almonds"
+    }
+   ]
+  }
+ ],
+ "drinks": [
+  {
+   "title": "Weißweine und Rosato",
+   "unit": "0,15 l / 0,70 l",
+   "items": [
+    {
+     "name": "Lugana",
+     "price": "8,50 / 38,00"
+    },
+    {
+     "name": "Chardonnay",
+     "price": "7,50 / 32,00"
+    },
+    {
+     "name": "Sauvignon Blanc",
+     "price": "6,50 / 29,00"
+    },
+    {
+     "name": "Rosato Toskana",
+     "price": "6,50 / 29,00"
+    }
+   ]
+  },
+  {
+   "title": "Rotweine",
+   "unit": "0,15 l / 0,70 l",
+   "items": [
+    {
+     "name": "Primitivo",
+     "price": "7,50 / 32,00"
+    },
+    {
+     "name": "Montepulciano",
+     "price": "7,90 / 33,00"
+    },
+    {
+     "name": "Merlot",
+     "price": "8,50 / 36,00"
+    }
+   ]
+  },
+  {
+   "title": "Aperitivi",
+   "unit": "0,25 l",
+   "items": [
+    {
+     "name": "Prosecco 0,1 l",
+     "price": "6,50"
+    },
+    {
+     "name": "Aperol Spritz",
+     "price": "9,50"
+    },
+    {
+     "name": "Sarti Spritz",
+     "price": "9,50"
+    },
+    {
+     "name": "Campari Spritz",
+     "price": "9,50"
+    },
+    {
+     "name": "Limoncello Spritz",
+     "price": "9,50"
+    },
+    {
+     "name": "Lillet Berry",
+     "price": "9,50"
+    },
+    {
+     "name": "Hugo",
+     "price": "9,50"
+    }
+   ]
+  },
+  {
+   "title": "Cocktails & Longdrinks",
+   "unit": "",
+   "items": [
+    {
+     "name": "Negroni",
+     "price": "12,50"
+    },
+    {
+     "name": "Whiskey Sour",
+     "price": "12,50"
+    },
+    {
+     "name": "Caipirinha",
+     "price": "12,50"
+    },
+    {
+     "name": "Mojito",
+     "price": "12,50"
+    },
+    {
+     "name": "Espresso Martini",
+     "price": "12,50"
+    },
+    {
+     "name": "Cuba Libre",
+     "price": "11,50"
+    },
+    {
+     "name": "Jack & Cola",
+     "price": "11,50"
+    }
+   ]
+  },
+  {
+   "title": "Alkoholfreie Cocktails",
+   "unit": "",
+   "items": [
+    {
+     "name": "San Bitter Orange",
+     "price": "7,50"
+    },
+    {
+     "name": "Crodino Spritz",
+     "price": "7,50"
+    },
+    {
+     "name": "Hugo Love",
+     "price": "7,50"
+    },
+    {
+     "name": "Ipanema",
+     "price": "7,50"
+    },
+    {
+     "name": "Wild Berry Dreams",
+     "price": "7,50"
+    }
+   ]
+  },
+  {
+   "title": "Hausgemachte Limo",
+   "unit": "0,5 l",
+   "items": [
+    {
+     "name": "Zitrone",
+     "price": "5,50"
+    },
+    {
+     "name": "Passion Fruit",
+     "price": "5,50"
+    },
+    {
+     "name": "Wassermelone",
+     "price": "5,50"
+    },
+    {
+     "name": "Ananas",
+     "price": "5,50"
+    },
+    {
+     "name": "Rose",
+     "price": "5,50"
+    }
+   ]
+  },
+  {
+   "title": "Bier",
+   "unit": "",
+   "items": [
+    {
+     "name": "Peroni Nastro Azzurro 0,3 l",
+     "price": "4,50"
+    },
+    {
+     "name": "Peroni Nastro Azzurro 0,0 % 0,3 l",
+     "price": "4,50"
+    },
+    {
+     "name": "Erdinger Hefeweizen 0,5 l",
+     "price": "5,90"
+    },
+    {
+     "name": "Erdinger Hefeweizen 0,0 % 0,5 l",
+     "price": "5,90"
+    },
+    {
+     "name": "Alster 0,3 l",
+     "price": "4,50"
+    }
+   ]
+  },
+  {
+   "title": "Softgetränke & Wasser",
+   "unit": "",
+   "items": [
+    {
+     "name": "Coca-Cola, Fanta, Mezzo Mix, Sprite 0,3 l",
+     "price": "4,50"
+    },
+    {
+     "name": "Apfel, Rhabarber, Maracuja (Saft oder Schorle) 0,4 l",
+     "price": "4,90"
+    },
+    {
+     "name": "Thomas Henry Tonic 0,2 l",
+     "price": "4,00"
+    },
+    {
+     "name": "Schweppes Wild Berry, Ginger Ale, Bitter Lemon 0,2 l",
+     "price": "4,00"
+    },
+    {
+     "name": "Acqua Panna still 0,75 l",
+     "price": "7,90"
+    },
+    {
+     "name": "San Pellegrino medium 0,75 l",
+     "price": "7,90"
+    },
+    {
+     "name": "Tafelwasser 0,25 l",
+     "price": "2,50"
+    }
+   ]
+  },
+  {
+   "title": "Caffè Pascucci",
+   "unit": "",
+   "items": [
+    {
+     "name": "Espresso",
+     "price": "3,00"
+    },
+    {
+     "name": "Espresso doppio",
+     "price": "4,50"
+    },
+    {
+     "name": "Espresso macchiato",
+     "price": "3,50"
+    },
+    {
+     "name": "Café Crema",
+     "price": "4,00"
+    },
+    {
+     "name": "Cappuccino",
+     "price": "4,50"
+    },
+    {
+     "name": "Latte macchiato",
+     "price": "5,00"
+    },
+    {
+     "name": "Tee",
+     "price": "3,50"
+    },
+    {
+     "name": "Heiße Schokolade",
+     "price": "4,00"
+    },
+    {
+     "name": "Freddo Cappuccino",
+     "price": "5,00"
+    }
+   ]
+  },
+  {
+   "title": "Gin",
+   "unit": "4 cl",
+   "items": [
+    {
+     "name": "Bombay Sapphire",
+     "price": "7,00"
+    },
+    {
+     "name": "Malfy Gin Rosa",
+     "price": "8,00"
+    },
+    {
+     "name": "Malfy Gin con Limone",
+     "price": "8,00"
+    },
+    {
+     "name": "Hendrick’s",
+     "price": "9,00"
+    },
+    {
+     "name": "Monkey 47",
+     "price": "11,00"
+    },
+    {
+     "name": "The Illusionist",
+     "price": "10,00"
+    },
+    {
+     "name": "Roku Gin",
+     "price": "10,00"
+    },
+    {
+     "name": "dazu Thomas Henry Tonic",
+     "price": "4,00"
+    }
+   ]
+  },
+  {
+   "title": "Whiskey",
+   "unit": "4 cl",
+   "items": [
+    {
+     "name": "Jack Daniel’s",
+     "price": "7,50"
+    },
+    {
+     "name": "Gentleman Jack",
+     "price": "9,50"
+    },
+    {
+     "name": "Jack Daniel’s Single Barrel",
+     "price": "11,00"
+    },
+    {
+     "name": "Jameson",
+     "price": "7,50"
+    },
+    {
+     "name": "Glenfiddich",
+     "price": "8,50"
+    },
+    {
+     "name": "Johnnie Walker Black",
+     "price": "7,50"
+    },
+    {
+     "name": "Chivas Regal 18",
+     "price": "15,50"
+    },
+    {
+     "name": "Lagavulin",
+     "price": "17,50"
+    }
+   ]
+  },
+  {
+   "title": "Rum & Cognac",
+   "unit": "4 cl",
+   "items": [
+    {
+     "name": "Havana Club 3 Años",
+     "price": "7,00"
+    },
+    {
+     "name": "Havana Club 7 Años",
+     "price": "9,00"
+    },
+    {
+     "name": "Don Papa Baroko",
+     "price": "12,00"
+    },
+    {
+     "name": "Botucal Reserva",
+     "price": "12,00"
+    },
+    {
+     "name": "Captain Morgan Spiced Gold",
+     "price": "7,00"
+    },
+    {
+     "name": "Hennessy",
+     "price": "11,00"
+    },
+    {
+     "name": "Vecchia Romagna",
+     "price": "7,00"
+    },
+    {
+     "name": "Metaxa 7",
+     "price": "7,00"
+    }
+   ]
+  },
+  {
+   "title": "Digestivi",
+   "unit": "2 cl",
+   "items": [
+    {
+     "name": "Grappa Riserva",
+     "price": "3,50"
+    },
+    {
+     "name": "Averna",
+     "price": "3,50"
+    },
+    {
+     "name": "Ramazzotti",
+     "price": "3,50"
+    },
+    {
+     "name": "Jägermeister",
+     "price": "3,50"
+    },
+    {
+     "name": "Sambuca Molinari",
+     "price": "3,50"
+    },
+    {
+     "name": "Helbing",
+     "price": "3,50"
+    },
+    {
+     "name": "Limoncello",
+     "price": "3,50"
+    },
+    {
+     "name": "Baileys",
+     "price": "3,50"
+    },
+    {
+     "name": "Amaretto",
+     "price": "3,50"
+    },
+    {
+     "name": "Amaro Montenegro",
+     "price": "3,50"
+    },
+    {
+     "name": "Vecchio Amaro del Capo",
+     "price": "3,50"
+    },
+    {
+     "name": "Fernet Branca",
+     "price": "3,50"
+    }
+   ]
+  }
+ ],
+ "allergens": {
+  "A": "Glutenhaltiges Getreide",
+  "B": "Krebstiere",
+  "C": "Eier",
+  "D": "Fisch",
+  "E": "Erdnüsse",
+  "F": "Sojabohnen",
+  "G": "Milch / Laktose",
+  "H": "Schalenfrüchte (Nüsse)",
+  "I": "Sellerie",
+  "J": "Senf",
+  "K": "Sesamsamen",
+  "L": "Schwefeldioxid / Sulfite",
+  "M": "Lupinen",
+  "N": "Weichtiere"
+ }
+}

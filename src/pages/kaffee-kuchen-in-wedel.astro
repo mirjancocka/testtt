@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import menu from '../data/menu.json';
+import { site } from '../data/site';
+import tisch from '../assets/photos/tisch-am-fenster.jpg';
+import espresso from '../assets/photos/espresso.webp';
+import lounge from '../assets/photos/lounge.jpg';
+import apfel from '../assets/photos/kuchen-apfel.png';
+import pflaume from '../assets/photos/kuchen-pflaume.png';
+import kirsch from '../assets/photos/kuchen-kirsch.png';
+const cakes = menu.sections.find((s) => s.id === 'kuchen')!.items, pics = [apfel, pflaume, kirsch];
+const coffee = menu.drinks.find((d) => d.title === 'Caffè Pascucci')!.items;
+const dolci = menu.sections.find((s) => s.id === 'dolci')!.items;
+---
+<Base title="Kaffee & Kuchen in Wedel – Genussmomente am Nachmittag im Al Sole" image={tisch} header="light"
+  description="Kaffee & Kuchen im Al Sole in Wedel: italienische Kaffeespezialitäten, wechselnde Kuchen und Blick auf die Elbe am Wedeler Strandbad.">
+  <section class="photo-hero">
+    <Image src={tisch} alt="Tisch am Fenster, draußen liegt ein Kreuzfahrtschiff auf der Elbe" widths={[800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap"><h1 data-lines>Kaffee & Kuchen in Wedel</h1><p class="lead">Eine Pause nach dem Spaziergang am Wasser, mit frisch gebrühtem Kaffee und Blick auf die Elbe.</p></div>
+  </section>
+  <section class="band wrap">
+    <div class="cakes-head"><h2 data-lines>Heute mit Streuseln oder Mandeln?</h2></div>
+    <div class="cakes" style="padding:0"><ul data-cakes>
+      {cakes.map((c, i) => <li><Image src={pics[i]} alt={c.name} /><h3><span>{c.name}</span><span>{c.price} €</span></h3><p>{c.de}</p></li>)}
+    </ul></div>
+    <p style="margin-top:2.5rem">Die Auswahl an Kuchen und Torten wechselt.</p>
+  </section>
+  <section class="band lemon"><div class="wrap two">
+    <div style="display:grid;gap:2rem"><h2 data-lines>Espresso wie in Italien</h2><ul class="coffee">{coffee.map((c) => <li><span>{c.name}</span><span>{c.price} €</span></li>)}</ul></div>
+    <div data-arch style="overflow:hidden;aspect-ratio:3/4"><Image src={espresso} alt="Espresso läuft aus der Siebträgermaschine in eine Tasse" style="width:100%;height:100%;object-fit:cover" /></div>
+  </div></section>
+  <section class="band wrap">
+    <h2 data-lines>Oder doch ein Dolce?</h2>
+    <ul class="dish-list">{dolci.slice(0, 4).map((d) => <li><a href="/speisekarte/#dolci"><strong>{d.name}</strong><b>{d.price} €</b><span>{d.de}</span></a></li>)}</ul>
+    <div class="actions"><a class="btn navy big" href={site.booking}>Tisch reservieren</a><a class="btn big line" href="/speisekarte/#dolci">Alle Desserts</a></div>
+  </section>
+  <div class="full-photo"><Image src={lounge} alt="Loungesessel auf der Terrasse mit Blick über das Hafenbecken" sizes="100vw" widths={[800, 1200]} data-drift="5" /></div>
+</Base>
