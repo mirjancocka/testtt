@@ -24,5 +24,4 @@ Inhalt von `dist/` auf den Webserver laden. `dist/.htaccess` leitet die alten Wo
 
 ## Vor dem Start klären
 
-- Öffnungszeiten: Die alte Seite nannte zwei verschiedene.
 - Impressum und Datenschutz rechtlich prüfen lassen (TMG-Verweise, OS-Plattform, Hosting-Anbieter, Umsatzsteuer-ID).

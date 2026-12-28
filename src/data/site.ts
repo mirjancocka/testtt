@@ -14,14 +14,12 @@ export const site = {
   route: 'https://www.google.com/maps/dir/?api=1&destination=Al+Sole%2C+Strandbaddamm+3%2C+22880+Wedel',
 };
 
-// ACHTUNG: Die alte Website nennt zwei verschiedene Zeiten. Übernommen sind die
-// Zeiten aus dem Seitenfuß (jede Seite); die Kontaktseite nannte täglich ab 12:00.
+// Vom Inhaber bestätigt: ab 12:00, Dienstag Ruhetag.
 // day: 0 = Sonntag … 6 = Samstag
 export const hours: { label: string; days: number[]; open: string | null; close: string | null }[] = [
-  { label: 'Montag', days: [1], open: '15:00', close: '23:00' },
+  { label: 'Montag', days: [1], open: '12:00', close: '23:00' },
   { label: 'Dienstag', days: [2], open: null, close: null },
-  { label: 'Mittwoch bis Freitag', days: [3, 4, 5], open: '15:00', close: '23:00' },
-  { label: 'Samstag und Sonntag', days: [6, 0], open: '13:00', close: '23:00' },
+  { label: 'Mittwoch bis Sonntag', days: [3, 4, 5, 6, 0], open: '12:00', close: '23:00' },
 ];
 
 export const nav = [
