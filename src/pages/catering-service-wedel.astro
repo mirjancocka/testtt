@@ -6,9 +6,9 @@ import buffet from '../assets/photos/buffet.jpg';
 import festtafel from '../assets/photos/festtafel.jpg';
 import dessert from '../assets/photos/dessert-glaeser.jpg';
 const faq = [
-  ['Wie weit im Voraus sollte ich buchen?', 'Für kleinere Veranstaltungen empfehlen wir vier bis sechs Wochen, für große Feiern oder Termine in der Hochsaison zwei bis drei Monate. Kürzere Zeiträume sind oft möglich, je nach Verfügbarkeit der Küche.'],
-  ['Liefern Sie auch außerhalb von Wedel?', 'Ja, in der gesamten Hamburger Metropolregion. Für entferntere Orte können Liefergebühren anfallen.'],
-  ['Für wie viele Gäste kochen Sie?', 'Vom Abendessen für zehn Personen bis zur großen Feier mit über 200 Gästen.'],
+  ['Wie weit im Voraus sollte ich buchen?', 'Für Hochzeiten und größere Feiern so früh wie möglich, beliebte Sommertermine sind oft Monate im Voraus vergeben. Für Fingerfood oder Lunch im Büro reichen meist wenige Tage.'],
+  ['Liefern Sie auch außerhalb von Wedel?', 'Ja, in ganz Hamburg und im Kreis Pinneberg. Weitere Orte auf Anfrage.'],
+  ['Für wie viele Gäste kochen Sie?', 'Fingerfood gibt es ab 15 Personen, das gesetzte Menü ab 20 und das Buffet ab 25. Nach oben kochen wir auch für Feiern mit über 200 Gästen.'],
   ['Gibt es vegetarische und vegane Menüs?', 'Ja, die mediterrane Küche bietet viele pflanzliche Gerichte. Wir stellen auch vollständige vegetarische oder vegane Menüs zusammen.'],
   ['Nehmen Sie Rücksicht auf Unverträglichkeiten?', 'Wir haben Erfahrung mit glutenfreier, laktosefreier und allergenbewusster Zubereitung. Bitte nennen Sie uns Ihre Anforderungen bei der Buchung.'],
   ['Empfehlen Sie passende Weine?', 'Gern. Wir schlagen italienische und mediterrane Weine passend zum Menü vor.'],
@@ -21,7 +21,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     <div class="feast-copy" style="padding-top:9rem">
       <h1 data-lines>Catering für Wedel und Hamburg</h1>
       <p class="lead">Wir bringen die Küche von Al Sole zu Ihnen. Oder Sie feiern bei uns, direkt am Wasser.</p>
-      <div class="actions"><a class="btn big" href={site.catering}>Angebot anfragen</a><a class="btn big line" href={site.phoneHref}>{site.phone}</a></div>
+      <div class="actions"><a class="btn big" href={`${site.catering}anfrage`}>Angebot anfragen</a><a class="btn big line" href={site.phoneHref}>{site.phone}</a></div>
     </div>
     <div class="feast-photo"><Image src={buffet} alt="Catering-Buffet mit frittierten Speisen, Pasta, Knoblauch und Zitronen" widths={[700, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading="eager" fetchpriority="high" data-drift="4" /></div>
   </div></section>
@@ -29,7 +29,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     <div style="display:grid;gap:1.5rem">
       <h2 data-lines>Drei Arten, Gäste satt zu machen</h2>
       <ul class="dish-list" style="margin:1rem 0">
-        {[['Fingerfood', 'Arancini, Bruschetta und gegrilltes Gemüse für Empfang und Stehparty.'], ['Buffet', 'Antipasti, Pasta, Fisch und Fleisch vom Grill, dazu Salate und Dolci.'], ['Menü am Tisch', 'Mehrere Gänge, auf Wunsch mit unserem Servicepersonal.']].map(([a, b]) => <li style="padding:1.15rem 0"><h3 style="font-size:clamp(1.45rem,2.6vw,2.3rem)">{a}</h3><p>{b}</p></li>)}
+        {[['Fingerfood', 'Vitello tonnato, Tomate-Mozzarella und gegrilltes Gemüse für Empfang und Stehparty. Ab 20 € pro Person, ab 15 Personen.'], ['Buffet', 'Antipasti, Saltimbocca, Lachs aus dem Ofen, Ravioli und Dolci. Ab 60 € pro Person, ab 25 Personen.'], ['Menü am Tisch', 'Vier Gänge, auf Wunsch mit unserem Servicepersonal. Ab 49,90 € pro Person, ab 20 Personen.']].map(([a, b]) => <li style="padding:1.15rem 0"><h3 style="font-size:clamp(1.45rem,2.6vw,2.3rem)">{a}</h3><p>{b}</p></li>)}
       </ul>
     </div>
     <Image src={dessert} alt="Dessertgläser mit Creme und Mango" style="justify-self:center" />
@@ -45,7 +45,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     </ol>
   </section>
   <section class="band lemon"><div class="wrap two" style="align-items:start">
-    <div style="display:grid;gap:1.5rem;justify-items:start"><h2 data-lines>Häufige Fragen</h2><p>Etwas offen geblieben? Rufen Sie an oder schreiben Sie an <a href={`mailto:${site.email}`}>{site.email}</a>.</p><a class="btn navy big" href={site.catering}>Angebot anfragen</a></div>
+    <div style="display:grid;gap:1.5rem;justify-items:start"><h2 data-lines>Häufige Fragen</h2><p>Etwas offen geblieben? Rufen Sie an oder schreiben Sie an <a href={`mailto:${site.email}`}>{site.email}</a>.</p><a class="btn navy big" href={`${site.catering}anfrage`}>Angebot anfragen</a></div>
     <div class="faq" style="margin:0">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
   </div></section>
 </Base>
