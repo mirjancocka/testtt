@@ -7,7 +7,8 @@ import { site } from '../data/site';
 import { gallery } from '../data/photos';
 import menu from '../data/menu.json';
 import terrasse from '../assets/photos/terrasse-schiff.jpg';
-import fenster from '../assets/photos/fenster.jpg';
+import blick from '../assets/photos/fenster-blick.jpg';
+import vorn from '../assets/photos/fenster-vorn.webp';
 import olive from '../assets/photos/terrasse-olivenbaum.jpg';
 import palme from '../assets/photos/palme-schiff.jpg';
 import modell from '../assets/photos/schiffsmodell.jpg';
@@ -37,12 +38,16 @@ const day = [
     <div class="hero-stage">
       <div class="hero-out"><Image src={terrasse} alt="Blick von der Terrasse: Ein Kreuzfahrtschiff fährt auf der Elbe vorbei" widths={[800, 1200, 1600]} sizes="100vw" loading="eager" /></div>
       <div class="hero-in">
-        <div class="hero-photo"><Image src={fenster} alt="Zwei Gäste am Fenstertisch sehen einem Kreuzfahrtschiff nach" widths={[700, 1000, 1536]} sizes="(max-width: 960px) 100svh, 102svh" loading="eager" fetchpriority="high" /></div>
-        <div class="hero-copy">
-          <h1>Italienisches Restaurant in Wedel, direkt an der Elbe</h1>
-          <p class="lead">Frische Pasta, Fisch, Steaks und Pizza aus dem Steinofen. Und ein Fenster, vor dem Schiffe vorbeifahren.</p>
-          <div class="actions"><a class="btn big" href={site.booking}>Tisch reservieren</a><a class="btn big line" href="/speisekarte/">Speisekarte</a></div>
+        <div class="hero-photo">
+          <Image class="hero-view" src={blick} alt="" widths={[700, 1000, 1536]} sizes="(max-width: 960px) 100svh, 102svh" loading="eager" />
+          <Image class="hero-front" src={vorn} alt="Zwei Gäste am Fenstertisch sehen einem Kreuzfahrtschiff nach" widths={[700, 1000, 1536]} sizes="(max-width: 960px) 100svh, 102svh" loading="eager" fetchpriority="high" quality={80} />
         </div>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <h1>Italienisches Restaurant in Wedel, direkt an der Elbe</h1>
+        <p class="lead">Frische Pasta, Fisch, Steaks und Pizza aus dem Steinofen. Und ein Fenster, vor dem Schiffe vorbeifahren.</p>
+        <div class="actions"><a class="btn big" href={site.booking}>Tisch reservieren</a><a class="btn big line" href="/speisekarte/">Speisekarte</a></div>
       </div>
       <p class="hero-after">Von unserer Terrasse winken Sie den Schiffen.</p>
     </div>
@@ -55,8 +60,8 @@ const day = [
 
   <section class="day" data-day aria-label="Ein Tag im Al Sole">
     <div class="day-stage">
+      {day.map(() => <span class="day-bg" aria-hidden="true"></span>)}
       <span class="day-sun" aria-hidden="true"></span>
-      <span class="day-arch" aria-hidden="true"></span>
       {day.map((d) => (
         <div class="day-item">
           <div class="day-shot"><Image src={d.i} alt={d.alt} widths={[600, 1000]} sizes="(max-width: 760px) 80vw, 50vw" /></div>
@@ -67,7 +72,7 @@ const day = [
   </section>
 
   <section class="card wrap">
-    <div class="card-photo"><Image src={kueche} alt="Zwei Köche richten Tagliata mit Rucola und Tomaten an" widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 40vw" data-drift="4" /></div>
+    <div class="card-photo" data-lift><Image src={kueche} alt="Zwei Köche richten Tagliata mit Rucola und Tomaten an" widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 40vw" data-drift="4" /></div>
     <div>
       <h2 data-lines>Frisch aus der Küche am Strandbad</h2>
       <p class="lead">Sechs Gerichte aus der aktuellen Karte.</p>
@@ -78,9 +83,10 @@ const day = [
     </div>
   </section>
 
-  <section class="cakes wrap">
+  <section class="cakes wrap" data-turn>
     <div class="cakes-head"><h2 data-lines>Drei Gründe für den Nachmittag</h2><a class="btn line" href="/kaffee-kuchen-in-wedel/">Kaffee und Kuchen</a></div>
-    <ul data-cakes>
+    <span class="cakes-sun" aria-hidden="true"></span>
+    <ul>
       {cakes.map((c, i) => <li><Image src={cakePics[i]} alt={c.name} /><h3><span>{c.name}</span><span>{c.price} €</span></h3><p>{c.de}</p></li>)}
     </ul>
   </section>
@@ -107,7 +113,7 @@ const day = [
 
   <section class="place">
     <h2 class="place-title" data-lines>Am Strandbad, wo Wedel auf die Elbe trifft</h2>
-    <div class="place-photo"><Image src={luftbild} alt="Luftbild vom Wedeler Strandbad in der Abenddämmerung, rechts das runde Gebäude mit dem Al Sole" widths={[800, 1024]} sizes="100vw" /></div>
+    <div class="place-photo" data-descend><div class="place-cam"><Image src={luftbild} alt="Luftbild vom Wedeler Strandbad in der Abenddämmerung, rechts das runde Gebäude mit dem Al Sole" widths={[800, 1024]} sizes="100vw" /><span class="place-pin" aria-hidden="true"><i></i><b>Al Sole</b></span></div></div>
     <div class="place-grid wrap">
       <p class="lead">Wer den Elbuferweg entlangkommt, steht nach dem Spaziergang direkt vor unserer Tür. Das Schulauer Fährhaus und der Yachthafen liegen wenige Minuten entfernt.</p>
       <div><h3>So finden Sie uns</h3><p>{site.street}<br />{site.zip} {site.city}</p><p style="margin-top:1.2rem"><a class="btn line" href={site.route}>Route planen</a></p></div>

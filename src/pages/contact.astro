@@ -14,11 +14,11 @@ import luftbild from '../assets/photos/luftbild.jpg';
       <div class="actions"><a class="btn navy big" href={site.booking}>Tisch reservieren</a><a class="btn big line" href={site.route}>Route planen</a></div>
       <div><h2 style="font-size:1.8rem;margin-bottom:.8rem">Öffnungszeiten</h2><Hours /></div>
     </div>
-    <div style="overflow:hidden;aspect-ratio:3/4;border-radius:50vw 50vw 0 0"><Image src={eingang} alt="Eingang des Al Sole am runden weißen Gebäude" widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 45vw" loading="eager" style="width:100%;height:100%;object-fit:cover" /></div>
+    <div data-lift style="overflow:hidden;aspect-ratio:3/4;border-radius:50vw 50vw 0 0"><Image src={eingang} alt="Eingang des Al Sole am runden weißen Gebäude" widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 45vw" loading="eager" style="width:100%;height:100%;object-fit:cover" /></div>
   </section>
   <section class="place" style="margin-top:4rem">
     <h2 class="place-title" data-lines>Das runde Haus am Wasser</h2>
-    <div class="place-photo"><Image src={luftbild} alt="Luftbild vom Wedeler Strandbad in der Abenddämmerung, rechts das runde Gebäude mit dem Al Sole" widths={[800, 1024]} sizes="100vw" /></div>
+    <div class="place-photo" data-descend><div class="place-cam"><Image src={luftbild} alt="Luftbild vom Wedeler Strandbad in der Abenddämmerung, rechts das runde Gebäude mit dem Al Sole" widths={[800, 1024]} sizes="100vw" /><span class="place-pin" aria-hidden="true"><i></i><b>Al Sole</b></span></div></div>
     <div class="wrap" style="padding-block:2rem 5rem"><p class="lead">Wer den Elbuferweg entlangkommt, steht direkt vor unserer Tür. Das Schulauer Fährhaus und der Yachthafen liegen wenige Minuten entfernt.</p></div>
   </section>
 </Base>

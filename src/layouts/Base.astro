@@ -46,6 +46,16 @@ const restaurant = {
     <meta property="og:image" content={new URL(share.src, site.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema ? [restaurant, schema] : restaurant).replace(/</g, '\\u003c')} />
+    <script is:inline define:vars={{ start: path === '/' }}>
+      // Der Bogen öffnet sich nur beim ersten Besuch der Startseite pro Sitzung.
+      (function (d) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('motion');
+if (!start) return;
+        var seen; try { seen = sessionStorage.offen; sessionStorage.offen = 1; } catch (e) {}
+        if (!seen && !location.hash) d.classList.add('opening');
+      })(document.documentElement);
+    </script>
   </head>
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -61,7 +71,7 @@ const restaurant = {
       <button type="button" class="menu-x" data-close>Schließen</button>
       <nav aria-label="Mobile Navigation">
         <a href="/">Start</a>
-        {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+        {nav.map((n, i) => <a href={n.href} style={`--i:${i + 1}`} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
       </nav>
       <p><a href={site.phoneHref}>{site.phone}</a><br />{site.street}, {site.zip} {site.city}</p>
       <a class="btn" href={site.booking}>Tisch reservieren</a>
