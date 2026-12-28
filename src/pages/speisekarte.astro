@@ -1,22 +1,19 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import menu from '../data/menu.json';
 import { site } from '../data/site';
-import zitronen from '../assets/photos/zitronen.png';
 const schema = {
   '@context': 'https://schema.org', '@type': 'Menu', name: 'Speisekarte Al Sole', url: site.url + '/speisekarte/', inLanguage: 'de',
   hasMenuSection: menu.sections.map((s) => ({ '@type': 'MenuSection', name: `${s.title} (${s.de})`, hasMenuItem: s.items.map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.de, offers: { '@type': 'Offer', price: i.price.replace(',', '.'), priceCurrency: 'EUR' } })) })),
 };
 ---
 <Base title="Speisekarte – Al Sole Restaurant Wedel" description="Die aktuelle Speisekarte des Al Sole in Wedel: Antipasti, Pasta, Risotto, Fisch, Fleisch, Pizza aus dem Steinofen, Dolci und Getränke mit Preisen und Allergenen." schema={schema}>
-  <div class="page-head wrap two">
+  <div class="page-head wrap">
     <div style="display:grid;gap:1.5rem">
       <h1 data-lines>Speisekarte</h1>
       <p class="lead">Alle Speisen werden frisch zubereitet. Bei vielen Gästen bitten wir deshalb um etwas Geduld.</p>
       <div class="actions"><a class="btn navy" href={site.booking}>Tisch reservieren</a><a class="btn line" href="/speisekarte.pdf">Karte als PDF</a></div>
     </div>
-    <Image src={zitronen} alt="" loading="eager" style="justify-self:end" data-swing />
   </div>
   <div class="menu-bar"><div class="wrap">
     <nav aria-label="Kategorien" data-tabs>{menu.sections.map((s) => <a href={'#' + s.id}>{s.title}</a>)}<a href="#getraenke">Getränke</a><a href="#allergene">Allergene</a><span class="pill" aria-hidden="true"></span></nav>

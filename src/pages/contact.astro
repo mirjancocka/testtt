@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Hours from '../components/Hours.astro';
 import { site } from '../data/site';
 import eingang from '../assets/photos/eingang.jpg';
-import luftbild from '../assets/photos/luftbild.jpg';
+import luftbild from '../assets/photos/luftbild-gross.jpg';
 ---
 <Base title="Kontakt & Anfahrt – Al Sole Wedel" image={eingang} description="Al Sole, Strandbaddamm 3, 22880 Wedel – am Wedeler Strandbad an der Elbe. Anfahrt und Öffnungszeiten. Telefon: 04103 9238406.">
   <section class="page-head wrap two">
@@ -18,7 +18,7 @@ import luftbild from '../assets/photos/luftbild.jpg';
   </section>
   <section class="place" style="margin-top:4rem">
     <h2 class="place-title" data-lines>Das runde Haus am Wasser</h2>
-    <div class="place-photo" data-descend><div class="place-cam"><Image src={luftbild} alt="Luftbild vom Wedeler Strandbad in der Abenddämmerung, rechts das runde Gebäude mit dem Al Sole" widths={[800, 1024]} sizes="100vw" /><span class="place-pin" aria-hidden="true"><i></i><b>Al Sole</b></span></div></div>
+    <div class="place-photo" data-descend><div class="place-cam"><Image src={luftbild} alt="Luftbild vom Wedeler Strandbad in der Abenddämmerung, rechts das runde Gebäude mit dem Al Sole" widths={[900, 1400, 2048]} sizes="100vw" /><span class="place-pin" aria-hidden="true"><i></i><b>Al Sole</b></span></div></div>
     <div class="wrap" style="padding-block:2rem 5rem"><p class="lead">Wer den Elbuferweg entlangkommt, steht direkt vor unserer Tür. Das Schulauer Fährhaus und der Yachthafen liegen wenige Minuten entfernt.</p></div>
   </section>
 </Base>

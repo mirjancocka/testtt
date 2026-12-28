@@ -3,7 +3,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { sunset } from './water';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
@@ -114,8 +113,6 @@ $$('[data-strip]').forEach((s) => {
   track.addEventListener('pointerup', drop); track.addEventListener('pointercancel', drop);
 });
 
-$$('[data-sunset]').forEach((el) => sunset(el, still));
-
 /* ---------- Bewegung ---------- */
 if (!still) {
   lenis = new Lenis({ anchors: true, lerp: 0.11 });
@@ -133,6 +130,7 @@ function start() {
   // Reihenfolge = Reihenfolge auf der Seite, damit die gepinnten Bühnen richtig vermessen werden.
   hero();
   day();
+  about();
   cakes();
   words();
   lines();
@@ -166,9 +164,6 @@ function start() {
   $$('[data-cakes]').forEach((el) => {
     gsap.from($$('img', el), { x: () => innerWidth * 0.5, rotation: 80, opacity: 0, duration: 1.5, ease: 'expo.out', stagger: 0.14, scrollTrigger: { trigger: el, start: 'top 78%' } });
   });
-  $$('[data-swing]').forEach((el) => {
-    gsap.fromTo(el, { rotation: 11 }, { rotation: -9, transformOrigin: '88% 0%', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1.6 } });
-  });
 
   // Gerichte: jede Zeile deckt sich selbst auf
   $$('.dish-list li').forEach((li) => {
@@ -191,7 +186,7 @@ function start() {
   // Anflug auf das Haus: die Lichter gehen an, der Marker setzt auf
   $$('[data-descend]').forEach((el) => {
     const cam = $('.place-cam', el)!, pin = $('.place-pin', el)!;
-    gsap.fromTo(cam, { scale: 1 }, { scale: 1.32, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom 20%', scrub: 0.5 } });
+    gsap.fromTo(cam, { scale: 1 }, { scale: 1.14, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom 20%', scrub: 0.5 } });
     gsap.fromTo($('img', cam), { filter: 'brightness(.35) saturate(.6)' }, { filter: 'brightness(1.08) saturate(1.1)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 10%', scrub: true } });
     gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top 62%', toggleActions: 'play none none reverse' } })
       .from($('i', pin), { scaleY: 0, duration: 0.5, ease: 'power3.out' })
@@ -204,6 +199,9 @@ function start() {
   document.documentElement.classList.add('ready');
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
+  // Sprungziel erst jetzt ansteuern: die Bühnen haben die Seite verlängert
+  const goal = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (goal) requestAnimationFrame(() => lenis?.scrollTo(goal, { immediate: true, force: true }));
 }
 
 /* Durchs Fenster. Drei Ebenen: Gastraum (freigestellt), Blick durchs Glas, Terrasse.
@@ -212,7 +210,7 @@ function start() {
 function hero() {
   const root = $('[data-hero]');
   if (!root) return;
-  const stage = $('.hero-stage', root)!, inside = $('.hero-in', root)!, photo = $('.hero-photo', root)!, view = $('.hero-view', root)!, front = $('.hero-front', root)!;
+  const stage = $('.hero-stage', root)!, inside = $('.hero-in', root)!, photo = $('.hero-photo', root)!, view = $('.hero-view', root)!, haze = $('.hero-haze', root)!, front = $('.hero-front', root)!;
   const shade = $('.hero-shade', root)!, copy = $('.hero-copy', root)!, after = $('.hero-after', root)!, out = $<HTMLImageElement>('.hero-out img', root)!;
   const wait = document.documentElement.classList.contains('opening') ? 0.95 : 0.1;
   const h1 = new SplitText($('h1', root)!, { type: 'lines', mask: 'lines', linesClass: 'ln' });
@@ -221,7 +219,7 @@ function hero() {
     .from($$('.hero-copy > :not(h1)', root), { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, 0.45);
   setTimeout(() => document.documentElement.classList.remove('opening'), 2600);
 
-  const PANE = [0.72, 0.52], SHIP = [0.517, 0.548, 0.553], WINDOW = [0.2, 0.84], TOP = 11; // Anteile im Fensterfoto
+  const PANE = [0.72, 0.52], SHIP = [0.517, 0.548, 0.553], WINDOW = [0.2, 0.845], TOP = 11, FIT = 1.05; // Anteile im Fensterfoto
   const OUT = [0.702, 0.55, 0.582], FOCUS = [0.7, 0.62]; // Schiff im Terrassenfoto, object-position
   let m = { W: 0, H: 0, x: 0, y: 0, w: 0, h: 0, iw: 0, ih: 0 }, p = 0;
   const measure = () => {
@@ -229,6 +227,8 @@ function hero() {
     m = { W, H, x: photo.offsetLeft, y: photo.offsetTop, w: photo.offsetWidth, h: photo.offsetHeight, iw: 1600 * c, ih: 1200 * c };
   };
   gsap.set([inside, out], { transformOrigin: '0 0' });
+  view.style.display = 'none';
+  const sway = { ship: 0, x: 0, y: 0 };
   const say = new SplitText(after, { type: 'lines', mask: 'lines', linesClass: 'ln' });
   gsap.set(after, { visibility: 'visible' });
   const line = gsap.from(say.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.1, paused: true });
@@ -240,18 +240,19 @@ function hero() {
     const tx = mix(px, m.W / 2, c) - px * s, ty = mix(py, m.H / 2, c) - py * s;
     const at = (u: number, v: number) => [tx + (m.x + m.w * u) * s, ty + (m.y + m.h * v) * s];
     gsap.set(inside, { x: tx, y: ty, scale: s, visibility: s > TOP - 0.05 ? 'hidden' : 'visible' });
-    gsap.set(view, { opacity: 1 - soft(span(s, 1.25, 2.3)) });
+    gsap.set(haze, { opacity: 1 - span(s, 1.2, 2.4) });
     gsap.set(shade, { opacity: 1 - span(s, 1.05, 1.9) });
     gsap.set(copy, { opacity: 1 - span(p, 0.03, 0.2), y: -m.H * 0.22 * span(p, 0, 0.24), visibility: p > 0.21 ? 'hidden' : 'visible' });
     // Terrasse: erst deckungsgleich mit dem Schiff, dann frei
     const free = soft(span(p, 0.3, 0.8)), ox = (m.W - m.iw) * FOCUS[0], oy = (m.H - m.ih) * FOCUS[1];
-    const k = Math.min(mix((SHIP[2] * m.w * s * 1.1) / (OUT[2] * m.iw), 1, free), 1.25) * (1 + 0.05 * span(p, 0.6, 1));
+    const k = Math.min(mix((SHIP[2] * m.w * s * FIT) / (OUT[2] * m.iw), 1, free), 1.25) * (1 + 0.05 * span(p, 0.6, 1));
     const g = at(SHIP[0], SHIP[1]);
     let x = mix(g[0], ox + OUT[0] * m.iw, free) - OUT[0] * m.iw * k, y = mix(g[1], oy + OUT[1] * m.ih, free) - OUT[1] * m.ih * k;
-    const l = Math.max(0, at(WINDOW[0], 0)[0]), rr = Math.min(m.W, at(WINDOW[1], 0)[0]), t = Math.max(0, at(0, 0.44)[1]), b = Math.min(m.H, at(0, 0.94)[1]);
+    const l = Math.max(0, at(WINDOW[0], 0)[0]), rr = Math.min(m.W, at(WINDOW[1], 0)[0]), t = Math.max(0, at(0, 0.44)[1]), b = Math.min(m.H, at(0, 0.76)[1]);
     x = Math.min(l, Math.max(rr - m.iw * k, x)); y = Math.min(t, Math.max(b - m.ih * k, y));
     // das Bild selbst ist per object-fit beschnitten; hier auf volle Größe gesetzt
-    gsap.set(out, { x, y, scale: k });
+    const calm = 1 - span(p, 0.05, 0.4);
+    gsap.set(out, { x: x + (sway.ship + sway.x) * calm, y: y + sway.y * calm, scale: k });
     if (p > 0.74) line.play(); else line.reverse();
   };
   const fit = () => { measure(); Object.assign(out.style, { width: m.iw + 'px', height: m.ih + 'px', maxWidth: 'none', inset: '0 auto auto 0' }); fly(); };
@@ -261,11 +262,23 @@ function hero() {
   gsap.to(state, { p: 1, ease: 'none', onUpdate: () => { p = state.p; fly(); }, scrollTrigger: { trigger: root, start: 'top top', end: '+=210%', scrub: 0.5 } });
 
   // Tiefe: Raum und Aussicht folgen dem Zeiger verschieden weit; das Schiff zieht langsam weiter
-  gsap.fromTo(view, { x: -9 }, { x: 11, duration: 14, ease: 'sine.inOut', yoyo: true, repeat: -1, scrollTrigger: { trigger: root, start: 'top top', end: '+=120%', toggleActions: 'play pause resume pause' } });
+  const idle = () => { if (p < 0.4) fly(); };
+  gsap.to(sway, { ship: () => m.w * 0.028, duration: 16, ease: 'sine.inOut', yoyo: true, repeat: -1, onUpdate: idle, scrollTrigger: { trigger: root, start: 'top top', end: '+=80%', toggleActions: 'play pause resume pause' } });
   if (matchMedia('(hover: hover)').matches) {
-    const vx = gsap.quickTo(view, 'xPercent', { duration: 1.1, ease: 'power3' }), fx = gsap.quickTo(front, 'xPercent', { duration: 1.1, ease: 'power3' }), fy = gsap.quickTo(photo, 'y', { duration: 1.3, ease: 'power3' });
-    stage.addEventListener('pointermove', (e) => { const a = e.clientX / m.W - 0.5, q = p > 0.12 ? 0 : 1; vx(a * 0.9 * q); fx(-a * 0.9 * q); fy((e.clientY / m.H - 0.5) * -10 * q); }, { passive: true });
+    const fx = gsap.quickTo(front, 'xPercent', { duration: 1.1, ease: 'power3' }), sx = gsap.quickTo(sway, 'x', { duration: 1.1, ease: 'power3' }), sy = gsap.quickTo(sway, 'y', { duration: 1.3, ease: 'power3' });
+    stage.addEventListener('pointermove', (e) => { const a = e.clientX / m.W, q = p > 0.12 ? 0 : 1; fx((0.5 - a) * 0.8 * q); sx(a * 12 * q); sy((e.clientY / m.H - 0.5) * 8 * q); }, { passive: true });
   }
+}
+
+/* Über uns: erst der Teller, dann die beiden, die ihn anrichten */
+function about() {
+  const root = $('[data-about]');
+  if (!root) return;
+  gsap.fromTo($('.about-photo img', root), { scale: 1.95 }, { scale: 1, transformOrigin: '46% 84%', ease: 'power1.inOut', scrollTrigger: { trigger: root, start: 'top 70%', end: () => (innerWidth > 760 ? 'bottom 108%' : 'top -10%'), scrub: 0.5 } });
+  gsap.from($('.about-photo', root), { yPercent: 18, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'top 15%', scrub: 0.4 } });
+  const say = $('.about-say', root)!;
+  SplitText.create(say, { type: 'lines', mask: 'lines', linesClass: 'ln', autoSplit: true, onSplit: (s) => gsap.from(s.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: say, start: 'top 82%' } }) });
+  gsap.from($$('.lead, .actions', root), { y: 34, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: say, start: 'top 72%' } });
 }
 
 /* Texte einer Bühne: immer genau einer ist an der Reihe */
@@ -300,22 +313,31 @@ function turns(items: HTMLElement[], hide: boolean) {
 function day() {
   const root = $('[data-day]');
   if (!root || innerHeight < 500) return; // zu flach für die Bühne: Inhalte stehen untereinander
-  const stage = $('.day-stage', root)!, sun = $('.day-sun', root)!;
+  const stage = $('.day-stage', root)!, sun = $('.day-sun', root)!, light = $('.day-light', root)!;
   const shots = $$('.day-shot', root), imgs = shots.map((s) => $('img', s)!), bgs = $$('.day-bg', root), texts = $$('.day-text', root);
   root.classList.add('live');
-  const bg = ['#f6c52e', '#e57a3c', '#12302a', '#111c52'], ink = ['#111c52', '#17102e', '#fbf8f1', '#fbf8f1'], glow = ['#ffffff', '#ffe08a', '#f08a3e', '#fff4c9'];
-  bgs.forEach((b, i) => (b.style.background = bg[i]));
+  const bg = ['#fbdc6a, #f6c52e', '#f3a24f, #e2693a', '#0d2230, #12302a', '#0a1138, #111c52'], ink = ['#111c52', '#17102e', '#fbf8f1', '#fbf8f1'];
+  // Farben von Kern, Rand und Schein: Nachmittag, goldene Stunde, Untergang, Mond
+  const core = ['#ffffff', '#fff6d2', '#ffd98a', '#fffdf0'], edge = ['#fff3bd', '#ffc64a', '#f2602a', '#f4e8bd'], halo = ['#ffffff', '#ffe2a0', '#ff8a4a', '#8fa3ee'], shine = [0.85, 0.8, 0.62, 0.34], lit = [0.3, 0.42, 0.34, 0.12];
+  bgs.forEach((b, i) => (b.style.background = `linear-gradient(${bg[i]})`));
   texts.forEach((t, i) => (t.style.color = ink[i]));
   const say = turns(texts, true);
   let W = 0, H = 0, w = 0, h = 0, d = 0;
   const state = { u: 0 };
   let begun = false, before = 0;
+  // Bahn in Bruchteilen des Fotos: links über der Schulter, über den Scheitel, rechts hinunter hinter das Foto; dort wird sie zum Mond und steigt wieder auf
+  const way = [[0, -0.46, -0.53], [1, 0.06, -0.57], [2, 0.47, -0.33], [2.62, 0.16, -0.06], [3.2, 0.47, -0.45], [3.45, 0.49, -0.49]];
+  const path = (u: number) => {
+    let i = 0;
+    while (i < way.length - 2 && u > way[i + 1][0]) i++;
+    const P = (k: number) => way[Math.max(0, Math.min(way.length - 1, k))], t = span(u, way[i][0], way[i + 1][0]);
+    return [1, 2].map((c) => { const [a, b, e, g] = [P(i - 1), P(i), P(i + 1), P(i + 2)].map((q) => q[c]); return 0.5 * (2 * b + (e - a) * t + (2 * a - 5 * b + 4 * e - g) * t * t + (3 * b - a - 3 * e + g) * t * t * t); });
+  };
   const draw = () => {
-    const u = state.u, a = u / 3.45, t = Math.PI * (0.76 - a * 0.58);
-    const x = Math.cos(t) * w * 0.88, y = h * 0.14 - Math.sin(t) * h * 0.64;
+    const u = state.u, [px, py] = path(u), x = px * w, y = py * h;
     const cx = W / 2 + x, cy = H - h / 2 + y;
     const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 40;
-    let n = 0, colour = glow[0];
+    let n = 0;
     for (let i = 0; i < 4; i++) {
       const v = i ? span(u, i - 0.42, i + 0.2) : 1, e = v * v * (2 - v), r = i ? d * 0.42 * Math.min(1, v * 8) + e * far : far * 2;
       if (i) {
@@ -323,12 +345,15 @@ function day() {
         gsap.set(bgs[i], { clipPath: `circle(${r}px at ${cx}px ${cy}px)`, visibility: on });
         gsap.set(shots[i], { clipPath: `circle(${r}px at ${cx - (W - w) / 2}px ${cy - (H - h)}px)`, visibility: on });
         if (v > 0.32) n = v > 0.6 ? i : -1; // Lücke, während der Lichtkreis über den Text läuft
-        if (v > 0) colour = mix(glow[i - 1], glow[i], clamp(v * 1.6));
       }
       // jedes Foto bleibt in Bewegung, solange es zu sehen ist
       gsap.set(imgs[i], { scale: 1.32 - 0.24 * clamp((u - i + 0.42) / 1.4), yPercent: 3 - 6 * clamp((u - i + 0.42) / 1.4) });
     }
-    gsap.set(sun, { x, y, scale: 1 - 0.32 * span(u, 2.6, 3.2) + 0.1 * Math.sin(span(u % 1, 0.45, 0.85) * Math.PI), backgroundColor: colour, '--moon': soft(span(u, 2.75, 3.3)) });
+    // Farbe läuft mit der Uhrzeit; zum Mond wird sie erst, wenn das Foto sie verdeckt
+    const k = u < 2 ? Math.floor(u) : 2, f = u < 1 ? soft(span(u, 0.56, 1)) : u < 2 ? soft(u - 1) : span(u, 2.5, 2.72);
+    const tone = (c: string[]) => mix(c[k], c[k + 1], f), num = (c: number[]) => c[k] + (c[k + 1] - c[k]) * f;
+    gsap.set(sun, { x, y, scale: u < 2.62 ? 1 + 0.2 * soft(u / 2) : 0.62, '--moon': u < 2.62 ? 0 : 1, '--core': tone(core), '--edge': tone(edge), '--halo': tone(halo), '--shine': num(shine) });
+    gsap.set(light, { '--lx': `${50 + px * 100}%`, '--ly': `${50 + py * 100}%`, '--halo': tone(halo), opacity: num(lit) });
     say(begun ? n : -1, u >= before ? 1 : -1);
     before = u;
   };

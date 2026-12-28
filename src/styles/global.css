@@ -51,6 +51,7 @@ a:hover { text-decoration-thickness: 2px; }
 .top.away { transform: translateY(-101%); }
 .top > a:first-child { text-decoration: none; margin-right: auto; }
 .top nav { display: flex; gap: clamp(1rem, 2.2vw, 2.2rem); }
+.top nav a, .top .btn, .logo-word { white-space: nowrap; }
 .top nav a { text-decoration: none; padding: 0.7rem 0; font-weight: 500; background: linear-gradient(currentColor, currentColor) no-repeat 0 82% / 0 1.5px; transition: background-size 0.45s var(--ease); }
 .top nav a:hover, .top nav a[aria-current] { background-size: 100% 1.5px; }
 .logo { display: inline-flex; align-items: center; gap: 0.7rem; }
@@ -67,7 +68,7 @@ a:hover { text-decoration-thickness: 2px; }
 .menu nav a[aria-current] { color: var(--lemon); }
 .menu-x { align-self: flex-end; min-height: 3rem; border: 0; background: none; color: inherit; font: 600 1rem var(--sans); cursor: pointer; }
 @keyframes up { from { transform: translateY(1.6em); opacity: 0; } }
-@media (max-width: 960px) { .top nav { display: none; } .burger { display: block; } .top { gap: 0.5rem; padding-block: 0.7rem; } }
+@media (max-width: 1120px) { .top nav { display: none; } .burger { display: block; } .top { gap: 0.5rem; padding-block: 0.7rem; } }
 @media (max-width: 420px) { .top .btn { padding-inline: 1rem; font-size: 0.92rem; } .logo svg { display: none; } }
 
 /* Start: Fenster */
@@ -78,7 +79,10 @@ a:hover { text-decoration-thickness: 2px; }
 .hero-out::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(7 14 40 / 0.78)); }
 .hero-in { will-change: transform; }
 .hero-photo { position: absolute; right: clamp(-14vw, (100vw - 160svh) * 0.6, 12rem); top: -31svh; height: 136svh; aspect-ratio: 3 / 4; }
-.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo .hero-front { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Terrassenfoto maßgenau hinter der Scheibe; ab dem Start übernimmt die Ebene .hero-out dieselbe Lage */
+.hero-photo .hero-view { position: absolute; left: -15.3%; top: 24%; width: 99.8%; max-width: none; height: auto; }
+.hero-haze { position: absolute; inset: 40% 12% 22% 17%; background: linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.08)); }
 /* Raum links und rechts vom Foto; verdeckt bis zum Durchflug die Terrasse dahinter */
 .hero-photo::before, .hero-photo::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; width: 120vw; }
 .hero-photo::before { right: 83%; background: linear-gradient(270deg, transparent, var(--night) 17svh); }
@@ -108,26 +112,29 @@ a:hover { text-decoration-thickness: 2px; }
 
 .intro { padding-block: var(--space); position: relative; }
 .intro p { font: 400 clamp(1.75rem, 3.9vw, 3.6rem)/1.17 var(--display); max-width: 23em; letter-spacing: -0.01em; }
-.intro img { width: clamp(6.5rem, 16vw, 14rem); float: right; margin: calc(var(--space) * -0.72) 0 1rem 2rem; }
 
-@media (max-width: 760px) { .intro { padding-top: 8rem; } .intro img { float: none; position: absolute; right: 0; top: -1.5rem; margin: 0; } }
 
 /* Tagesverlauf */
 .day { background: var(--lemon); color: var(--navy); }
 .day-stage { padding: var(--space) var(--gut); }
-.day-sun, .cakes-sun { display: none; }
+.day-sun, .day-light, .cakes-sun { display: none; }
 .day-item { display: grid; gap: 1.5rem; margin-bottom: 4rem; }
 .day-shot { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 50vw 50vw 0 0; max-width: 28rem; }
 .day-shot img { width: 100%; height: 100%; object-fit: cover; }
 .day-text { display: grid; gap: 1rem; justify-items: start; }
 .day.live .day-stage { position: relative; height: 100svh; min-height: 34rem; padding: 0; overflow: hidden; }
 .day.live .day-item { display: contents; }
-.day.live { --h: min(76svh, 62vw); --sun: clamp(6rem, 14vw, 13rem); }
+.day.live { --h: min(76svh, 62vw); --sun: clamp(6.5rem, 15vw, 15rem); }
 .day.live .day-bg { position: absolute; inset: 0; }
 .day.live .day-shot { position: absolute; left: 50%; bottom: 0; height: var(--h); aspect-ratio: 3 / 4; translate: -50% 0; max-width: none; border-radius: 50vw 50vw 0 0; }
 .day.live .day-shot div { position: absolute; inset: 0; }
-.day.live .day-sun { display: block; position: absolute; left: 50%; bottom: calc(var(--h) / 2); width: var(--sun); aspect-ratio: 1; margin: 0 0 calc(var(--sun) / -2) calc(var(--sun) / -2); border-radius: 50%; background: #fff; overflow: hidden; }
-.day.live .day-sun::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--navy); transform: translate(calc(100% - var(--moon, 0) * 68%), calc(-40% + var(--moon, 0) * 28%)); }
+/* Sonne hinter dem Foto: heller Kern, weicher Schein; nachts schneidet die Maske die Mondsichel aus */
+.day.live .day-sun { display: block; position: absolute; left: 50%; bottom: calc(var(--h) / 2); width: var(--sun); aspect-ratio: 1; margin: 0 0 calc(var(--sun) / -2) calc(var(--sun) / -2); will-change: transform; }
+.day.live .day-sun::before { content: ''; position: absolute; inset: -130%; border-radius: 50%; opacity: var(--shine, 1); background: radial-gradient(closest-side, var(--halo, #fff) 24%, color-mix(in srgb, var(--halo, #fff) 42%, transparent) 42%, color-mix(in srgb, var(--halo, #fff) 13%, transparent) 68%, transparent); }
+.day.live .day-sun i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 46%, var(--core, #fff) 30%, var(--edge, #ffe98a) 72%);
+  --cut: radial-gradient(circle calc(var(--sun) * 0.47) at calc(190% - var(--moon, 0) * 112%) calc(-60% + var(--moon, 0) * 94%), transparent 98%, #000); -webkit-mask: var(--cut); mask: var(--cut); }
+/* ihr Licht auf dem Foto */
+.day.live .day-light { display: block; position: absolute; left: 50%; bottom: 0; height: var(--h); aspect-ratio: 3 / 4; translate: -50% 0; border-radius: 50vw 50vw 0 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(circle calc(var(--h) * 0.85) at var(--lx, 0%) var(--ly, 0%), var(--halo, #fff), transparent); }
 .day.live .day-text { position: absolute; inset: 0 var(--gut); pointer-events: none; display: block; }
 .day.live .day-text > * { pointer-events: auto; }
 .day.live .day-text h2 { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: calc(50vw - min(28.5svh, 23.25vw) - var(--gut) - 1.5rem); font-size: clamp(2rem, 4.5vw, 4.4rem); }
@@ -141,11 +148,26 @@ a:hover { text-decoration-thickness: 2px; }
   .day-text div p + a { margin-top: 0.5rem; }
 }
 
+/* Über uns: schließt an die Nacht des Tagesverlaufs an */
+.about { background: var(--navy); color: #fff; scroll-margin-top: -7rem; }
+.about-stage { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: var(--space); }
+.about-copy { display: grid; gap: 1.5rem; justify-items: start; }
+.about-copy h2 { font-size: clamp(3rem, 7.4vw, 7rem); }
+.about-say { font: 400 clamp(1.5rem, 2.5vw, 2.3rem)/1.2 var(--display); color: var(--lemon); max-width: 19em; }
+.about-photo { overflow: hidden; aspect-ratio: 3 / 4; border-radius: 50vw 50vw 0 0; width: 100%; max-height: 82svh; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 761px) and (min-height: 600px) {
+  .motion .about { height: 165svh; }
+  .motion .about-stage { position: sticky; top: 0; height: 100svh; padding-block: 5rem 0; align-items: end; }
+  .motion .about-copy { padding-bottom: 5rem; align-self: center; }
+  .motion .about-photo { height: 100%; max-height: none; width: auto; max-width: 100%; justify-self: end; }
+}
+@media (max-width: 760px) { .about-stage { grid-template-columns: 1fr; } .about-photo { order: -1; } }
+
 /* Karte auf der Startseite */
 .card { padding-block: var(--space); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.card-photo { position: sticky; top: 6rem; overflow: hidden; aspect-ratio: 4 / 5; max-height: calc(100svh - 8rem); width: 100%; }
-.card-photo img { width: 100%; height: 118%; margin-top: -9%; object-fit: cover; }
-.card h2 { margin-bottom: 1.2rem; }
+.card-head { position: sticky; top: 7rem; display: grid; gap: 1.4rem; justify-items: start; }
+.card .dish-list { margin: 0; }
 .dish-list { margin: clamp(2rem, 4vw, 3.5rem) 0; }
 .dish-list li { --rule: 1; position: relative; }
 .dish-list li::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--navy); scale: var(--rule) 1; transform-origin: 0; }
@@ -155,7 +177,7 @@ a:hover { text-decoration-thickness: 2px; }
 .dish-list b { font: 400 clamp(1.2rem, 1.8vw, 1.6rem)/1.4 var(--display); }
 .dish-list span { grid-column: 1 / -1; color: var(--soft); max-width: 55ch; }
 .dish-list a:hover span { color: var(--navy); }
-@media (max-width: 760px) { .card { grid-template-columns: 1fr; } .card-photo { position: relative; top: 0; aspect-ratio: 1; } }
+@media (max-width: 760px) { .card { grid-template-columns: 1fr; } .card-head { position: static; } }
 
 /* Kuchen */
 .cakes { padding-bottom: var(--space); }
@@ -228,11 +250,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Fuß */
 .foot { background: var(--navy); color: #fff; overflow: hidden; }
-.sunset { position: relative; height: 100svh; min-height: 34rem; background: linear-gradient(#0c1440, #7a3f55 42%, #f0a83c 59.8%, #a3574a 60.2%, var(--navy)); }
-.sunset canvas { opacity: 0; transition: opacity 0.6s; position: absolute; inset: 0; width: 100%; height: 100%; }
-.sunset-copy h2 { max-width: 9.5em; }
-.sunset-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: clamp(5rem, 13svh, 8rem) var(--gut) 12svh; }
-.foot-grid { display: grid; grid-template-columns: 1fr 1.5fr 1fr 1fr; gap: 2.5rem clamp(2rem, 4vw, 4rem); padding-block: 4rem; }
+.foot-grid { display: grid; grid-template-columns: 1fr 1.5fr 1fr 1fr; gap: 2.5rem clamp(2rem, 4vw, 4rem); padding-block: clamp(4.5rem, 9vw, 8rem) 4rem; }
 .foot-grid h3 { font-size: 1.35rem; margin-bottom: 0.9rem; color: var(--lemon); }
 .foot-grid p + p { margin-top: 0.8rem; }
 .foot-grid li a, .foot-grid p a { display: inline-block; padding: 0.2rem 0; }

@@ -64,7 +64,8 @@ export function sunset(root: HTMLElement, still: boolean) {
   };
   const kick = () => { if (visible && !document.hidden && !raf) raf = requestAnimationFrame(draw); };
   new ResizeObserver(() => {
-    const d = Math.min(devicePixelRatio, 1.5) * (innerWidth > 1600 ? 0.75 : 1);
+    // volle Schärfe, aber höchstens rund 4 Millionen Bildpunkte
+    const d = Math.min(devicePixelRatio, 2, Math.sqrt(4e6 / (root.clientWidth * root.clientHeight)));
     cv.width = root.clientWidth * d; cv.height = root.clientHeight * d;
     gl.viewport(0, 0, cv.width, cv.height); kick();
   }).observe(root);

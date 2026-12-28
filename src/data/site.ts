@@ -26,6 +26,7 @@ export const nav = [
   { href: '/speisekarte/', label: 'Speisekarte' },
   { href: '/kaffee-kuchen-in-wedel/', label: 'Kaffee & Kuchen' },
   { href: '/catering-service-wedel/', label: 'Catering' },
+  { href: '/#ueber-uns', label: 'Über uns' },
   { href: '/gallery/', label: 'Galerie' },
   { href: '/contact/', label: 'Kontakt' },
 ];

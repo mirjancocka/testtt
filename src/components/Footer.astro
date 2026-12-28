@@ -3,13 +3,6 @@ import Hours from './Hours.astro';
 import { site, nav } from '../data/site';
 ---
 <footer class="foot">
-  <div class="sunset" data-sunset>
-    <canvas aria-hidden="true"></canvas>
-    <div class="sunset-copy">
-      <h2 data-lines>Wir halten Ihnen den Platz am Wasser frei.</h2>
-      <a class="btn big" href={site.booking}>Tisch reservieren</a>
-    </div>
-  </div>
   <div class="foot-grid wrap">
     <div>
       <h3>Besuchen</h3>
@@ -22,7 +15,7 @@ import { site, nav } from '../data/site';
     </div>
     <div>
       <h3>Kontakt</h3>
-      <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.instagram}>Instagram</a></p>
+      <p><a href={site.booking}>Tisch reservieren</a><br /><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.instagram}>Instagram</a></p>
     </div>
     <nav aria-label="Fußzeile">
       <h3>Seiten</h3>
