@@ -1,6 +1,9 @@
 # Weiterleitungen der alten WordPress-Adressen (Apache / LiteSpeed)
 ErrorDocument 404 /404.html
 RedirectMatch 301 ^/our-menus/?$ /speisekarte/
+# Die alte Pizza-Seite rankt für „pizza wedel“: Kraft auf die neue Bestellseite lenken
+RedirectMatch 301 ^/menucats/pizza/?$ /pizza-lieferservice-wedel/
+RedirectMatch 301 ^/menus/pizza[^/]*/?$ /pizza-lieferservice-wedel/
 RedirectMatch 301 ^/menus(/.*)?$ /speisekarte/
 RedirectMatch 301 ^/menucats(/.*)?$ /speisekarte/
 RedirectMatch 302 ^/reservations/?$ https://alsole.resos.com/booking

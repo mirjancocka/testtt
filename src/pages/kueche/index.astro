@@ -1,0 +1,43 @@
+---
+import '@fontsource/gloock/latin.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../../styles/kueche.css';
+import { karte } from '../../data/lieferung';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Küche – Al Sole Bestellungen</title><meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <form class="tor" data-tor hidden>
+      <h1>Küche</h1>
+      <label>Passwort<input id="password" type="password" autocomplete="current-password" required /></label>
+      <p class="fehler" role="alert" data-tor-fehler></p>
+      <button>Anmelden und Ton einschalten</button>
+    </form>
+    <div data-innen hidden>
+      <header>
+        <h1>Bestellungen</h1>
+        <p data-netz role="status"></p>
+        <button type="button" data-ton aria-pressed="false">Ton ist aus</button>
+        <button type="button" data-pause>30 Min. Pause</button>
+        <button type="button" data-karte-auf>Ausverkauft</button>
+        <button type="button" data-raus>Abmelden</button>
+      </header>
+      <p class="demo" data-demo hidden>Vorschau mit Beispieldaten. Bestellungen kommen aus diesem Browser.</p>
+      <main>
+        <section><h2>Neu <b data-n="neu"></b></h2><div data-spalte="neu"></div></section>
+        <section><h2>In Arbeit <b data-n="arbeit"></b></h2><div data-spalte="arbeit"></div></section>
+        <section><h2>Unterwegs und bereit <b data-n="raus"></b></h2><div data-spalte="raus"></div></section>
+      </main>
+      <details class="heute"><summary>Heute erledigt <b data-n="fertig"></b></summary><div data-spalte="fertig"></div></details>
+    </div>
+    <dialog data-aus><h2>Ausverkauft</h2><p>Angekreuzte Speisen sind online nicht bestellbar.</p><div data-aus-liste></div><button type="button" data-aus-zu>Fertig</button></dialog>
+    <dialog data-nein><form method="dialog"><h2>Bestellung ablehnen</h2><label>Grund für den Gast<input id="reason" maxlength="160" value="Die Küche ist gerade ausgelastet." /></label><p>Rufen Sie bei Ablehnung am besten kurz an: <b data-nein-tel></b></p><div class="reihe"><button value="nein" class="rot">Ablehnen</button><button value="">Zurück</button></div></form></dialog>
+    <script is:inline type="application/json" id="karte" set:html={JSON.stringify(karte).replace(/</g, '\\u003c')} />
+    <script>import '../../scripts/bestellung/kueche';</script>
+  </body>
+</html>

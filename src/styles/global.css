@@ -68,7 +68,7 @@ a:hover { text-decoration-thickness: 2px; }
 .menu nav a[aria-current] { color: var(--lemon); }
 .menu-x { align-self: flex-end; min-height: 3rem; border: 0; background: none; color: inherit; font: 600 1rem var(--sans); cursor: pointer; }
 @keyframes up { from { transform: translateY(1.6em); opacity: 0; } }
-@media (max-width: 1120px) { .top nav { display: none; } .burger { display: block; } .top { gap: 0.5rem; padding-block: 0.7rem; } }
+@media (max-width: 1290px) { .top nav { display: none; } .burger { display: block; } .top { gap: 0.5rem; padding-block: 0.7rem; } }
 @media (max-width: 420px) { .top .btn { padding-inline: 1rem; font-size: 0.92rem; } .logo svg { display: none; } }
 
 /* Start: Fenster */

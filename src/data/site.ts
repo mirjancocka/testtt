@@ -24,6 +24,7 @@ export const hours: { label: string; days: number[]; open: string | null; close:
 
 export const nav = [
   { href: '/speisekarte/', label: 'Speisekarte' },
+  { href: '/pizza-lieferservice-wedel/', label: 'Pizza bestellen' },
   { href: '/kaffee-kuchen-in-wedel/', label: 'Kaffee & Kuchen' },
   { href: '/catering-service-wedel/', label: 'Catering' },
   { href: '/#ueber-uns', label: 'Über uns' },

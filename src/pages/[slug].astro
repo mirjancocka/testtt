@@ -10,7 +10,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'Article', headline:
   <article>
     <header class="page-head wrap"><h1 style="font-size:clamp(2.2rem,5vw,4.4rem);max-width:19em;overflow-wrap:break-word;hyphens:auto">{p.title}</h1><p>{when(p.date)}, {p.minutes} Min. Lesezeit</p></header>
     {p.photo && <Image class="article-photo" src={p.photo} alt="" widths={[800, 1408]} sizes="100vw" loading="eager" />}
-    <div class="wrap"><div class="prose" set:html={p.body} /></div>
+    <div class="wrap"><div class="prose" set:html={p.body} />
+      {/wedel/.test(p.slug) && <p class="prose" style="margin-top:2.5rem">Lieber zu Hause essen? Unser <a href="/pizza-lieferservice-wedel/">Pizza-Lieferservice in Wedel</a> bringt Steinofenpizza zu Ihnen.</p>}</div>
   </article>
   <section class="band wrap" style="padding-bottom:0"><h2 style="margin-bottom:2.5rem">Weiterlesen</h2><div class="posts">
     {more.map((m) => <a href={`/${m.slug}/`}><div class="ph">{m.photo && <Image src={m.photo} alt="" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 33vw" />}</div><h2>{m.title}</h2></a>)}

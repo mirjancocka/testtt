@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import '../styles/bestellen.css';
+import { site } from '../data/site';
+import menu from '../data/menu.json';
+import { pizzas, dazu, karte, lieferung, euro } from '../data/lieferung';
+import kueche from '../assets/photos/kueche.jpg';
+
+const url = site.url + '/pizza-lieferservice-wedel/';
+const zone = lieferung.zones[0];
+const orte = lieferung.zones.map((z) => `${z.ort} (${z.plz})`).join(', ');
+const tage = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const ruhe = lieferung.hours.flatMap((h, i) => (h ? [] : [tage[i]]));
+const [auf, zu] = lieferung.hours.find((h) => h)!;
+const codes = [...new Set([...pizzas, ...dazu].flatMap((i) => i.allergens.split(', ').filter(Boolean)))].sort();
+const faq = [
+  ['Wohin liefert Al Sole Pizza?', `Wir liefern nach ${orte}. Sie wohnen weiter weg? Dann bestellen Sie online und holen am Strandbaddamm 3 ab.`],
+  ['Was kostet die Lieferung?', `Die Lieferung kostet ${euro(zone.fee)}, bestellt werden kann ab ${euro(zone.min)}. Bei Abholung gibt es keinen Mindestbestellwert.`],
+  ['Wann kann ich Pizza bestellen?', `Von ${auf} bis ${zu} Uhr. Am ${ruhe.join(' und ')} ist Ruhetag. Für später oder die nächsten Tage wählen Sie eine Wunschzeit.`],
+  ['Wie bezahle ich?', 'Bar oder mit Karte, wenn die Pizza bei Ihnen ist oder Sie sie abholen. Online zahlen Sie nichts im Voraus.'],
+  ['Woran sehe ich, dass meine Bestellung angekommen ist?', 'Nach dem Bestellen öffnet sich eine Seite mit dem aktuellen Stand. Dort steht die Uhrzeit, sobald die Küche angenommen hat.'],
+];
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Service', '@id': url + '#lieferung', name: 'Pizza-Lieferservice in Wedel', serviceType: 'Pizza-Lieferservice', url, provider: { '@id': site.url + '/#restaurant' },
+    areaServed: lieferung.zones.map((z) => ({ '@type': 'City', name: z.ort, address: { '@type': 'PostalAddress', postalCode: z.plz, addressLocality: z.ort, addressCountry: 'DE' } })),
+    hoursAvailable: lieferung.hours.flatMap((h, i) => (h ? [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][i], opens: h[0], closes: h[1] }] : [])),
+    potentialAction: { '@type': 'OrderAction', target: url, deliveryMethod: ['http://purl.org/goodrelations/v1#DeliveryModeOwnFleet', 'http://purl.org/goodrelations/v1#DeliveryModePickUp'] } },
+  { '@type': 'Menu', name: 'Pizza zum Bestellen', url, inLanguage: 'de', hasMenuItem: pizzas.map((p) => ({ '@type': 'MenuItem', name: p.name, description: p.de, offers: { '@type': 'Offer', price: (p.cents / 100).toFixed(2), priceCurrency: 'EUR' } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Al Sole', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name: 'Pizza-Lieferservice Wedel', item: url }] },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+] };
+---
+<Base title="Pizza-Lieferservice in Wedel: Steinofenpizza bestellen | Al Sole" schema={schema}
+  description={`Steinofenpizza vom Italiener direkt nach Hause: ${pizzas.length} Pizzen ab ${euro(Math.min(...pizzas.map((p) => p.cents)))} online bestellen. Lieferung in Wedel oder Abholung am Strandbad.`}>
+  <section class="ofen" data-ofen>
+    <div class="ofen-copy">
+      <h1 data-lines>Pizza-Liefer&shy;service in Wedel</h1>
+      <p class="lead">Unsere Pizza kommt aus dem Steinofen am Strandbad und dann zu Ihnen nach Hause. Bestellt wird direkt bei uns.</p>
+      <div class="actions"><a class="btn navy big" href="#pizza">Pizza aussuchen</a><a class="btn big line" href={site.phoneHref}>{site.phone}</a></div>
+      <p class="lage" data-lage role="status"></p>
+    </div>
+    <div class="ofen-bild" aria-hidden="true"><span class="ofen-bogen"><i></i></span><img class="ofen-pizza" src="/pizza/bufala-e-pesto.svg" alt="" width="412" height="412" fetchpriority="high" /></div>
+  </section>
+
+  <div class="laden wrap" id="pizza">
+    <div class="auswahl">
+      <h2 data-lines>Zehn Pizzen aus dem Steinofen</h2>
+      <ul class="pizzen">
+        {pizzas.map((p, i) => (
+          <li data-item={p.id}>
+            <img src={`/pizza/${p.id}.svg`} alt={`Zeichnung: ${p.name}`} width="412" height="412" loading={i < 2 ? 'eager' : 'lazy'} />
+            <div><h3>{p.name}</h3><p>{p.de} {p.allergens && <span class="algs"><span class="vh">Allergene </span>{p.allergens}</span>}</p>
+            <div class="kauf"><b>{euro(p.cents)}</b><button type="button" class="btn navy" data-add={p.id}>In den Karton<span class="vh">: {p.name}</span></button></div></div>
+          </li>
+        ))}
+      </ul>
+      <h2 class="klein">Dazu</h2>
+      <ul class="dazu">
+        {dazu.map((p) => (
+          <li data-item={p.id}><div><h3>{p.name}</h3><p>{p.de} {p.allergens && <span class="algs"><span class="vh">Allergene </span>{p.allergens}</span>}</p></div>
+          <div class="kauf"><b>{euro(p.cents)}</b><button type="button" class="btn navy" data-add={p.id}>Dazulegen<span class="vh">: {p.name}</span></button></div></li>
+        ))}
+      </ul>
+      <p class="fein">Alle Preise inklusive Mehrwertsteuer, zuzüglich Lieferung. Allergene: {codes.map((c) => `${c} ${(menu.allergens as Record<string, string>)[c]}`).join(', ')}. Fragen dazu beantworten wir unter <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+
+    <aside class="karton" aria-label="Ihre Bestellung" data-karton tabindex="-1">
+      <h2 class="klein">Ihr Karton</h2>
+      <div data-leer class="leer"><p>Noch leer. Welche Pizza darf es sein?</p></div>
+      <ul data-posten class="posten"></ul>
+      <div data-summe hidden>
+        <fieldset class="wahl"><legend class="vh">Lieferung oder Abholung</legend>
+          <label><input type="radio" name="type" value="lieferung" checked /><span>Lieferung</span></label>
+          <label><input type="radio" name="type" value="abholung" /><span>Abholung</span></label>
+        </fieldset>
+        <dl class="rechnung" data-rechnung></dl>
+        <p class="fehlt" data-fehlt role="status"></p>
+        <button type="button" class="btn big" data-kasse>Zur Bestellung</button>
+      </div>
+    </aside>
+  </div>
+  <button type="button" class="leiste btn navy big" data-leiste hidden><span data-leiste-n></span><span>Karton ansehen</span><b data-leiste-sum></b></button>
+
+  <section class="ablauf"><div class="wrap">
+    <h2 data-lines>So kommt die Pizza zu Ihnen</h2>
+    <ol class="steps">
+      <li><h3>Aussuchen</h3><p>Pizza in den Karton legen und Lieferung oder Abholung wählen.</p></li>
+      <li><h3>Zeit wählen</h3><p>So schnell wie möglich oder zu einer Wunschzeit, bis zu {lieferung.days - 1} Tage im Voraus.</p></li>
+      <li><h3>Zusage abwarten</h3><p>Die Küche nimmt an und nennt Ihnen die Uhrzeit.</p></li>
+      <li><h3>Essen</h3><p>Sie zahlen an der Tür, bar oder mit Karte.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="band wrap two hand">
+    <div class="hand-text">
+      <h2 data-lines>Vom Restaurant, nicht von der Kette</h2>
+      <p class="lead">Ihre Pizza kommt aus derselben Küche wie das Essen für unsere Gäste am Wedeler Strandbad. Fior di Latte, Büffelmozzarella, Bresaola: Auf der Karte steht, was drauf ist.</p>
+      <p class="lead">Lieber bei uns essen, mit Blick auf die Elbe?</p>
+      <div class="actions"><a class="btn navy" href={site.booking}>Tisch reservieren</a><a class="btn line" href="/speisekarte/">Ganze Speisekarte</a></div>
+    </div>
+    <div class="hand-foto"><Image src={kueche} alt="Zwei Köche in der Küche des Al Sole in Wedel" widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 45vw" /></div>
+  </section>
+
+  <section class="band lemon"><div class="wrap two" style="align-items:start">
+    <div style="display:grid;gap:1.5rem;justify-items:start"><h2 data-lines>Lieferung in Wedel: gut zu wissen</h2><p>Etwas offen? Rufen Sie an: <a href={site.phoneHref}>{site.phone}</a>.</p></div>
+    <div class="faq" style="margin:0">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div></section>
+
+  <dialog class="kasse" data-dialog aria-labelledby="kasse-titel">
+    <form novalidate data-form>
+      <div class="kasse-kopf"><h2 id="kasse-titel">Fast fertig</h2><button type="button" class="menu-x" data-zu>Schließen</button></div>
+      <p class="demo-satz" data-demo hidden>Dies ist eine Vorschau. Es wird nichts bestellt und nichts verschickt.</p>
+      <fieldset data-adresse><legend>Wohin?</legend>
+        <label class="feld breit">Straße und Hausnummer<input id="street" name="street" autocomplete="street-address" maxlength="120" required /></label>
+        <label class="feld breit">Ort<select id="plz" name="plz">{lieferung.zones.map((z) => <option value={z.plz}>{z.plz} {z.ort}</option>)}</select></label>
+      </fieldset>
+      <p data-abholort hidden>Abholung bei Al Sole, {site.street}, {site.zip} {site.city}.</p>
+      <fieldset><legend>Für wen?</legend>
+        <label class="feld">Name<input id="name" name="name" autocomplete="name" maxlength="80" required /></label>
+        <label class="feld">Telefon<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required /></label>
+        <label class="feld breit">E-Mail für die Bestätigung (freiwillig)<input id="email" name="email" type="email" autocomplete="email" maxlength="120" /></label>
+        <label class="feld breit">Hinweis (freiwillig)<input id="note" name="note" maxlength="300" placeholder="Klingel, Stockwerk, ohne Basilikum" /></label>
+        <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      </fieldset>
+      <fieldset><legend>Wann?</legend>
+        <label class="feld">Tag<select id="day" name="day"></select></label>
+        <label class="feld">Uhrzeit<select id="time" name="time"></select></label>
+      </fieldset>
+      <fieldset class="wahl"><legend data-zahltitel>Zahlung bei Lieferung</legend>
+        {lieferung.pay.map((p, i) => <label><input type="radio" name="pay" value={p.id} checked={i === 0} /><span>{p.label}</span></label>)}
+      </fieldset>
+      <div class="kasse-ende">
+        <ul data-kasse-posten class="kurz"></ul>
+        <dl class="rechnung" data-kasse-rechnung></dl>
+        <p class="fehler" data-fehler role="alert"></p>
+        <button class="btn big" data-senden>Zahlungspflichtig bestellen</button>
+        <p class="fein">Vertragspartner ist die Al Sole GbR. Frisch zubereitete Speisen sind vom Widerruf ausgenommen. <a href="/impressum/#datenschutz" target="_blank">Datenschutz</a></p>
+      </div>
+    </form>
+  </dialog>
+  <a href="/bestellung/" data-stand hidden>Bestellstand</a>
+  <script is:inline type="application/json" id="karte" set:html={JSON.stringify(karte).replace(/</g, '\\u003c')} />
+  <script>import '../scripts/bestellung/laden';</script>
+</Base>

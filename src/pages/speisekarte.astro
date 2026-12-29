@@ -22,7 +22,7 @@ const schema = {
   <div class="wrap food">
     {menu.sections.map((s) => (
       <section class="course" id={s.id}>
-        <div class="course-head"><h2 data-lines>{s.title}</h2><p class="de">{s.de}</p><p lang="en">{s.en}</p></div>
+        <div class="course-head"><h2 data-lines>{s.title}</h2><p class="de">{s.de}</p><p lang="en">{s.en}</p>{s.id === 'pizza' && <a class="btn navy" href="/pizza-lieferservice-wedel/" style="margin-top:1.2rem">Pizza nach Hause bestellen</a>}</div>
         <ul class="dishes">
           {s.items.map((d) => <li><h3>{d.name}{d.allergens && <span class="algs"><span class="vh">Allergene </span>{d.allergens}</span>}</h3><b>{d.price} €</b><p class="de">{d.de}</p><p lang="en">{d.en}</p></li>)}
         </ul>

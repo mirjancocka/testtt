@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/bestellen.css';
+import { site } from '../../data/site';
+import { karte } from '../../data/lieferung';
+---
+<Base title="Ihre Bestellung – Al Sole" description="Aktueller Stand Ihrer Pizza-Bestellung bei Al Sole in Wedel." noindex>
+  <div class="stand wrap" data-stand-seite>
+    <div class="stand-kopf" aria-live="polite">
+      <p class="lead" data-nr></p>
+      <h1 data-titel>Einen Moment</h1>
+      <p class="lead" data-satz>Wir suchen Ihre Bestellung.</p>
+      <ol class="weg" data-weg hidden></ol>
+      <div class="actions"><a class="btn navy" href={site.phoneHref}>{site.phone}</a><a class="btn line" href="/pizza-lieferservice-wedel/">Neue Bestellung</a></div>
+      <p class="demo-satz" data-demo hidden>Vorschau: Nehmen Sie die Bestellung in der <a href="/kueche/" target="_blank">Küchenansicht</a> an, dann ändert sich diese Seite.</p>
+    </div>
+    <div class="zettel" data-zettel hidden><h2 class="klein">Ihr Karton</h2><ul class="kurz" data-liste></ul><dl class="rechnung" data-rechnung></dl></div>
+  </div>
+  <script is:inline type="application/json" id="karte" set:html={JSON.stringify(karte).replace(/</g, '\\u003c')} />
+  <script>import '../../scripts/bestellung/stand';</script>
+</Base>
